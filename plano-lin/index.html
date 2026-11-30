@@ -113,7 +113,7 @@ main section.block:first-child .sec{border-top:0}
 details.trocas{margin-top:18px;background:var(--superficie);border:1px solid var(--linha);border-radius:var(--radius-md)}
 details.trocas summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;min-height:52px}
 details.trocas summary::-webkit-details-marker{display:none}
-details.trocas summary span{font:500 22px/1.2 var(--font-display);color:var(--texto);white-space:nowrap}
+details.trocas summary span{font:500 22px/1.2 var(--font-display);color:var(--texto);flex:1}
 details.trocas summary small{font-size:13px;color:var(--texto-meta)}
 details.trocas summary::after{content:"";flex:none;width:10px;height:10px;border-right:1.5px solid var(--terra);border-bottom:1.5px solid var(--terra);transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}
 details.trocas[open] summary::after{transform:rotate(225deg)}
@@ -139,10 +139,12 @@ details.trocas[open] summary::after{transform:rotate(225deg)}
 .rule.out{background:var(--suave-terra);box-shadow:none}
 .rule.go{background:var(--suave-sage);box-shadow:none}
 .rule a.ver{display:inline-flex;align-items:center;min-height:40px;margin-top:8px;font-weight:600;font-size:14px}
-.manuais{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:12px}
-.manual{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-radius:var(--radius-md);border:1.5px solid var(--terra);text-decoration:none;color:var(--texto);min-height:64px}
-.manual span{font:600 20px/1.2 var(--font-display)}
-.manual small{font:400 12px/1 var(--font-mono);color:var(--acento-texto);white-space:nowrap}
+.manuais{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.manual{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;border-radius:var(--radius-md);background:var(--superficie);box-shadow:var(--sombra-card);text-decoration:none;color:var(--texto);min-height:72px}
+.manual span{display:flex;flex-direction:column;gap:4px}
+.manual b{font:600 23px/1.2 var(--font-display)}
+.manual small{font-size:14px;line-height:1.45;color:var(--texto-corpo)}
+.manual i{font-style:normal;flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--acento);color:var(--sobre-acento);font-size:18px}
 
 footer{margin-top:56px;padding-block:28px 44px;border-top:1px solid var(--linha);text-align:center}
 footer .assina{font:italic 400 26px/1.3 var(--font-display);color:var(--texto)}
@@ -199,7 +201,7 @@ footer .cred{font-size:12px;color:var(--texto-meta);max-width:70ch;margin:16px a
     <li><b>2x ao dia</b><span>Água de coco</span><small>1 copo de 200 ml de manhã e outro à tarde (400 ml no dia). Natural ou de caixinha com menos conservantes.</small></li>
     <li><b>3x por semana</b><span>Treino</span><small>Com o acompanhamento do personal.</small></li>
     <li><b>21h</b><span>Jantar</span><small>Morno e simples.</small></li>
-    <li><b>Antes de dormir</b><span>Chá calmante</span><small>Hortelã-pimenta ou gengibre, com o magnésio. Siga o manual de higiene do sono.</small></li>
+    <li><b>Antes de dormir</b><span>Chá calmante</span><small>Hortelã-pimenta ou gengibre, com o magnésio. Siga o <a href="manuais/sono/">manual de higiene do sono</a>.</small></li>
   </ul>
 </section>
 
@@ -212,12 +214,17 @@ footer .cred{font-size:12px;color:var(--texto-meta);max-width:70ch;margin:16px a
     <div class="rule go"><h3>Água</h3><p>Some 500 ml ao que você bebe hoje, chegando perto de 2 litros, mais os 2 copos de água de coco. Em dia de treino, um pouco mais.</p></div>
     <div class="rule"><h3>Sabor sem alho e cebola</h3><p>Aqueça o azeite com alho amassado por 2 a 3 minutos e retire o alho. Use ervas frescas e a parte verde da cebolinha.</p></div>
     <div class="rule"><h3>Comendo fora</h3><p>Evite marmitas de rua com embutidos, linguiça e comida gordurosa, legumes cheios de óleo e salada crua. Prefira prato feito na cozinha a self-service.</p></div>
-    <div class="rule"><h3>Sobras na geladeira</h3><p>Comida temperada guardada por muito tempo fermenta e pode fazer mal. Siga os prazos do manual de armazenamento.</p><a class="ver" href="manuais/manual-armazenamento.pdf">Abrir o manual de armazenamento</a></div>
+    <div class="rule"><h3>Sobras na geladeira</h3><p>Comida temperada guardada por muito tempo fermenta e pode fazer mal. Siga os prazos do manual de armazenamento.</p><a class="ver" href="manuais/armazenamento/">Abrir o manual de armazenamento</a></div>
     <div class="rule"><h3>Nos dias de dor</h3><p>Prefira as opções mornas e macias, como o caldo de abóbora. Fome pequena? A vitamina desce mais fácil que um prato.</p></div>
   </div>
+</section>
+
+<section class="block wrap" id="manuais">
+  <div class="sec"><span class="num">09</span><h2>Seus manuais</h2></div>
+  <p class="lead">Os materiais que combinamos na consulta. Toque para abrir: cada um tem o botão de baixar em PDF.</p>
   <div class="manuais">
-    <a class="manual" href="manuais/manual-armazenamento.pdf"><span>Manual de armazenamento</span><small>PDF</small></a>
-    <a class="manual" href="manuais/manual-higiene-do-sono.pdf"><span>Manual de higiene do sono</span><small>PDF</small></a>
+    <a class="manual" href="manuais/armazenamento/"><span><b>Manual de armazenamento</b><small>Quanto tempo dura cada alimento e como organizar a semana</small></span><i aria-hidden="true">→</i></a>
+    <a class="manual" href="manuais/sono/"><span><b>Manual de higiene do sono</b><small>O relógio do dia, o ritual da noite e o checklist</small></span><i aria-hidden="true">→</i></a>
   </div>
 </section>
 </main>
@@ -301,7 +308,7 @@ function picture(o){
 const swapHTML=k=>{const s=SW[k];return `<div class="swap"><h3><i style="background:${col(k)}"></i>${s.t}</h3><p class="base">${esc(s.base)}</p><ul>${s.i.map(([f,q])=>`<li><span>${esc(f)}</span><em>${esc(q)}</em></li>`).join("")}</ul>${s.note?`<p class="note">${esc(s.note)}</p>`:""}</div>`};
 
 document.getElementById("legend").innerHTML=Object.values(G).map(([n,v])=>`<span><i style="background:var(${v})"></i>${n}</span>`).join("");
-document.getElementById("tabs").innerHTML=`<a href="#suplementos" data-id="suplementos">Suplementos</a>`+MEALS.map(m=>`<a href="#${m.id}" data-id="${m.id}">${m.short} <b>${m.time}</b></a>`).join("")+`<a href="#dia" data-id="dia">O seu dia</a><a href="#lembretes" data-id="lembretes">Para lembrar</a>`;
+document.getElementById("tabs").innerHTML=`<a href="#suplementos" data-id="suplementos">Suplementos</a>`+MEALS.map(m=>`<a href="#${m.id}" data-id="${m.id}">${m.short} <b>${m.time}</b></a>`).join("")+`<a href="#dia" data-id="dia">O seu dia</a><a href="#lembretes" data-id="lembretes">Para lembrar</a><a href="#manuais" data-id="manuais">Manuais</a>`;
 
 document.getElementById("meals").innerHTML=MEALS.map((m,mi)=>`
 <section class="block wrap" id="${m.id}">
@@ -316,7 +323,7 @@ document.getElementById("meals").innerHTML=MEALS.map((m,mi)=>`
         ${o.tip?`<p class="tip">${esc(o.tip)}</p>`:""}
       </div>
     </article>`).join("")}</div>
-  ${m.sw.length?`<details class="trocas"${WIDE?" open":""}><summary><span>Trocas do ${m.short==="Café"?"café":m.short.toLowerCase()}</span><small>${m.sw.map(k=>SW[k].t.toLowerCase()).join(" · ")}</small></summary><div class="swaps">${m.sw.map(swapHTML).join("")}</div></details>`:""}
+  ${m.sw.length?`<details class="trocas"${WIDE?" open":""}><summary><span>Trocas para o ${m.name.charAt(0).toLowerCase()+m.name.slice(1)}</span></summary><div class="swaps">${m.sw.map(swapHTML).join("")}</div></details>`:""}
 </section>`).join("");
 
 for(const img of document.querySelectorAll(".ph img")){
