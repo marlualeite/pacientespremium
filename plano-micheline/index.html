@@ -384,9 +384,7 @@ const MEALS=[
  {id:"sobremesa",name:"Sobremesa",short:"Sobremesa",time:"13h30",sw:[],note:"Para a vontade de doce, sem passar dessas quantidades. Escolha 1 e acompanhe com o chá Xô TPM (Hábito Vida: amora, erva-doce, camomila e hortelã), 1 col. chá (2 g).",opts:[
   {t:"Ameixa seca",i:[["fruta","Ameixa seca","4 médias · 20 g"],["liq","Chá Xô TPM","1 col. chá · 2 g"]]},
   {t:"Uva itália",i:[["fruta","Uva itália","13 médias · 107 g"],["liq","Chá Xô TPM","1 col. chá · 2 g"]]},
-  {t:"Chocolate meio amargo",i:[["carb","Chocolate meio amargo","½ barra pequena · 16 g"],["liq","Chá Xô TPM","1 col. chá · 2 g"]]},
-  {t:"Paçoca de amendoim",i:[["gord","Paçoca natural","0,7 unidade pequena · 13 g"],["liq","Chá Xô TPM","1 col. chá · 2 g"]]},
-  {t:"Doce de leite",i:[["carb","Doce de leite cremoso","1 col. sobremesa cheia · 27 g"],["liq","Chá Xô TPM","1 col. chá · 2 g"]]}
+  {t:"Chocolate meio amargo",i:[["carb","Chocolate meio amargo","½ barra pequena · 16 g"],["liq","Chá Xô TPM","1 col. chá · 2 g"]]}
  ]},
  {id:"lanche",name:"Lanche da tarde",short:"Lanche",time:"16h",sw:["lanFruta","lanSem","lanBanana"],note:"Entre 16h e 16h30, para não passar tanto tempo sem comer. Nas opções com fruta, escolha 1 fruta e 1 semente ou castanha.",opts:[
   {t:"Iogurte com morango",glass:1,i:[["prot","Iogurte natural desnatado sem lactose","1 médio · 170 g"],["fruta","Morango congelado","6 médios · 72 g"],["gord","Chia","2 col. chá cheias · 12 g"]],tip:"Misture ou bata o iogurte com a fruta. Se quiser, 1 col. sopa de psyllium (4 g) e canela, sem precisar de açúcar."},
@@ -408,7 +406,7 @@ const MEALS=[
 ];
 
 /* Fotos de apoio, até a pasta fotos/ ter as fotos certas (ver fotos/LEIA-ME.md) */
-const PHOTO={"cafe-1":4725660,"cafe-2":"https://commons.wikimedia.org/wiki/Special:FilePath/Cuscuz_nordestino_(77719).jpg?width=700","almoco-1":1624487,"almoco-2":21822134,"almoco-3":5956828,"sobremesa-1":3872350,"sobremesa-2":13672739,"sobremesa-3":6261618,"sobremesa-4":5865653,"sobremesa-5":128399,"lanche-1":3212808,"lanche-2":20175010,"lanche-3":4725658,"lanche-4":4114141,"jantar-1":"https://commons.wikimedia.org/wiki/Special:FilePath/Cuscuz_nordestino.jpg?width=700","jantar-2":"https://commons.wikimedia.org/wiki/Special:FilePath/Cuscuz_nordestino_(77719).jpg?width=700","jantar-3":6718705,"jantar-4":10934498,"jantar-5":28247014,"ceia-1":5947029,"ceia-2":6823327};
+const PHOTO={"cafe-1":4725660,"cafe-2":"https://commons.wikimedia.org/wiki/Special:FilePath/Cuscuz_nordestino_(77719).jpg?width=700","almoco-1":1624487,"almoco-2":21822134,"almoco-3":5956828,"sobremesa-1":3872350,"sobremesa-2":13672739,"sobremesa-3":6261618,"lanche-1":3212808,"lanche-2":20175010,"lanche-3":4725658,"lanche-4":4114141,"jantar-1":"https://commons.wikimedia.org/wiki/Special:FilePath/Cuscuz_nordestino.jpg?width=700","jantar-2":"https://commons.wikimedia.org/wiki/Special:FilePath/Cuscuz_nordestino_(77719).jpg?width=700","jantar-3":6718705,"jantar-4":10934498,"jantar-5":28247014,"ceia-1":5947029,"ceia-2":6823327};
 const PX=id=>typeof id==="string"?id:`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=700`;
 const src=k=>`fotos/${k}.jpg`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));

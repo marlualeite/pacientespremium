@@ -12,8 +12,6 @@ Envie aqui uma foto por opção, em .jpg, com o nome exato da tabela. A foto que
 | sobremesa-1.jpg | Ameixa seca | Pexels |
 | sobremesa-2.jpg | Uva itália | Pexels |
 | sobremesa-3.jpg | Chocolate meio amargo | Pexels |
-| sobremesa-4.jpg | Paçoca de amendoim | Pexels |
-| sobremesa-5.jpg | Doce de leite | Pexels |
 | lanche-1.jpg | Iogurte com morango | Pexels |
 | lanche-2.jpg | Fruta com sementes | Pexels |
 | lanche-3.jpg | Panqueca de banana | Pexels |
