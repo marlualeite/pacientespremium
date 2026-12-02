@@ -75,6 +75,7 @@ main section.block:first-child .sec{border-top:0}
 .srow{padding:10px 0;border-bottom:1px dotted var(--linha)}
 .srow strong{display:block;color:var(--texto);font-weight:600;font-size:16px;line-height:1.35}
 .srow .med{display:inline-block;vertical-align:2px;margin-left:6px;font:600 11px/1 var(--font-body);letter-spacing:.06em;text-transform:uppercase;color:var(--acento-texto);background:var(--suave-terra);padding:4px 8px;border-radius:var(--radius-full)}
+.srow .off{text-align:center;color:var(--linha);font-size:18px}
 .srow small{display:block;font-size:14px;line-height:1.45;color:var(--texto-corpo);margin-top:2px}
 .srow label{display:flex;justify-content:center;cursor:pointer;min-height:40px;align-items:center}
 .srow input{appearance:none;width:30px;height:30px;margin:0;border:1.5px solid var(--sage);border-radius:var(--radius-sm);background:var(--superficie);cursor:pointer;transition:background .15s}
@@ -218,7 +219,7 @@ footer .cred{font-size:12px;color:var(--texto-meta);max-width:70ch;margin:16px a
 <main>
 <section class="block wrap" id="suplementos">
   <div class="sec" style="border-top:0"><span class="num">01</span><h2>Remédios e suplementos da semana</h2></div>
-  <p class="lead">Seus remédios da manhã e os suplementos, juntos num lugar só. Marque cada dia em que tomou. A coluna de hoje fica destacada, e na segunda-feira a tabela começa limpa de novo.</p>
+  <p class="lead">Seus remédios e suplementos, juntos num lugar só. Marque cada dia em que tomou. A coluna de hoje fica destacada, e na segunda-feira a tabela começa limpa de novo.</p>
   <div class="sup">
     <div class="days" id="days" aria-hidden="true"></div>
     <div id="suprows"></div>
@@ -235,12 +236,12 @@ footer .cred{font-size:12px;color:var(--texto-meta);max-width:70ch;margin:16px a
   <ul class="day">
     <li><b>Ao acordar</b><span>Em jejum</span><small>Rybelsus 14 mg e Puran T4 50 mcg juntos, 1 hora antes do café da manhã.</small></li>
     <li><b>7h30</b><span>Café da manhã</span><small>Com bastante proteína, para segurar a fome da manhã.</small></li>
-        <li><b>13h</b><span>Almoço</span><small>Depois dele, a coenzima Q10 e 1 cápsula de ômega-3.</small></li>
+        <li><b>13h</b><span>Almoço</span><small>Depois dele, a coenzima Q10.</small></li>
     <li><b>13h30</b><span>Sobremesa</span><small>O chá Xô TPM e o doce do dia, na quantidade do cartão.</small></li>
     <li><b>16h a 16h30</b><span>Lanche</span><small>Para não chegar com muita fome no fim do dia.</small></li>
-    <li><b>18h</b><span>Psyllium</span><small>5 g em 300 a 400 ml de água, 30 minutos antes do jantar.</small></li>
-    <li><b>Depois do treino</b><span>Creatina</span><small>Musculação e vôlei. Nos dias sem treino, junto com uma refeição.</small></li>
-    <li><b>18h30</b><span>Jantar</span><small>Depois dele, a 2ª cápsula de ômega-3.</small></li>
+    <li><b>18h</b><span>Psyllium e creatina</span><small>5 g de cada, no mesmo copo de 300 a 400 ml de água, 30 minutos antes do jantar.</small></li>
+        <li><b>18h30</b><span>Jantar</span><small>Depois dele, a cápsula de ômega-3.</small></li>
+    <li><b>À noite</b><span>Testosterona</span><small>1 pump, como a médica prescreveu.</small></li>
     <li><b>Antes de dormir</b><span>Ceia</span><small>Iogurte sem lactose com chia ou castanha-do-pará.</small></li>
     <li><b>O dia todo</b><span>Água</span><small>De 2,5 a 3 litros, espalhados ao longo do dia.</small></li>
   </ul>
@@ -350,10 +351,11 @@ const SUP=[
  ["rybelsus","Ao acordar · em jejum","Rybelsus · 14 mg","Em jejum, 1 hora antes do café da manhã, como o seu médico prescreveu.",1],
  ["puran","Ao acordar · em jejum","Puran T4 · 50 mcg","Junto com o Rybelsus, em jejum, como o seu médico prescreveu.",1],
  ["coq10","Depois do almoço","Coenzima Q10 · 400 mg","Junto de uma refeição com gordura. Marcas: Essential Nutrition, Puravida, Vitafor, NOW Foods ou Doctor's Best."],
- ["omega1","Depois do almoço","Ômega-3 · 1ª cápsula","Meta de 1,5 a 2 g de EPA + DHA por dia, somando as 2 cápsulas (ajustar à concentração do produto). Marcas: Essential Nutrition Super Ômega TG, Vitafor TG, Nordic Naturals, Carlson ou Wiley's Finest."],
- ["creatina","Depois do treino","Creatina monohidratada · 5 g","Qualquer horário, de preferência junto com uma refeição. Marcas: Essential Nutrition (Creapure®), DUX, Nutrify ou Vitafor."],
  ["psyllium","18h · antes do jantar","Psyllium · 5 g","Só à noite. Em 300 a 400 ml de água, 30 min antes do jantar."],
- ["omega2","Depois do jantar","Ômega-3 · 2ª cápsula","A segunda cápsula do dia."]
+ ["creatina","18h · antes do jantar","Creatina monohidratada · 5 g","No mesmo copo do psyllium. Marcas: Essential Nutrition (Creapure®), DUX, Nutrify ou Vitafor."],
+ ["omega","Depois do jantar","Ômega-3 · 1 cápsula","Uma cápsula por dia. Marcas: Essential Nutrition Super Ômega TG, Vitafor TG, Nordic Naturals, Carlson ou Wiley's Finest."],
+ ["testo","À noite","Testosterona · 3 mg","1 pump por dia, como a sua médica prescreveu.",1],
+ ["antrofi","Segunda e sexta","Antrofi (promestrieno) · 10 mg/g","Só segunda e sexta, como a sua médica prescreveu.",1,[0,4]]
 ];
 
 /* Trocas: cada uma com o seu grupo (cor) */
@@ -459,13 +461,13 @@ const KEY="micheline-sup-semana";
 let st={};try{const v=JSON.parse(localStorage.getItem(KEY)||"{}");if(v.w===mon)st=v.c||{}}catch(e){}
 document.getElementById("days").innerHTML=`<span class="lbl">Item</span>`+DN.map((d,i)=>`<span class="${i===todayIdx?"hoje":""}">${i===todayIdx?"Hoje":d}</span>`).join("");
 let last="";
-document.getElementById("suprows").innerHTML=SUP.map(([id,slot,name,how,med])=>{
+document.getElementById("suprows").innerHTML=SUP.map(([id,slot,name,how,med,dias])=>{
   const h=slot!==last?`<p class="shead">${esc(slot)}</p>`:"";last=slot;
-  return h+`<div class="srow"><div><strong>${esc(name)}${med?` <span class="med">Medicamento</span>`:""}</strong><small>${esc(how)}</small></div>${DN.map((d,i)=>`<label title="${d}"><input type="checkbox" data-k="${id}-${i}" class="${i===todayIdx?"hoje":""}" aria-label="${esc(name)}: ${d}"></label>`).join("")}</div>`;
+  return h+`<div class="srow"><div><strong>${esc(name)}${med?` <span class="med">Medicamento</span>`:""}</strong><small>${esc(how)}</small></div>${DN.map((d,i)=>dias&&!dias.includes(i)?`<span class="off" aria-hidden="true">–</span>`:`<label title="${d}"><input type="checkbox" data-k="${id}-${i}" class="${i===todayIdx?"hoje":""}" aria-label="${esc(name)}: ${d}"></label>`).join("")}</div>`;
 }).join("");
 const boxes=[...document.querySelectorAll("#suprows input")];
 const count=()=>{
-  document.getElementById("cHoje").textContent=`${boxes.filter(b=>b.checked&&b.dataset.k.endsWith("-"+todayIdx)).length} de ${SUP.length}`;
+  document.getElementById("cHoje").textContent=`${boxes.filter(b=>b.checked&&b.dataset.k.endsWith("-"+todayIdx)).length} de ${boxes.filter(b=>b.dataset.k.endsWith("-"+todayIdx)).length}`;
   document.getElementById("cSemana").textContent=`${boxes.filter(b=>b.checked).length} de ${boxes.length}`;
 };
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({w:mon,c:st}))}catch(e){}};
