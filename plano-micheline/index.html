@@ -223,30 +223,30 @@ footer .cred{font-size:12px;color:var(--texto-meta);max-width:70ch;margin:16px a
     <div id="suprows"></div>
     <div class="supfoot"><span>Hoje: <b id="cHoje">0</b></span><span>Na semana: <b id="cSemana">0</b></span><button type="button" class="btn" id="supreset">Limpar a semana</button></div>
   </div>
-  <p class="aviso"><strong>Psyllium:</strong> fique pelo menos 2 horas longe do Puran T4 e beba mais água ao longo do dia. <strong>Maca peruana:</strong> é opcional.</p>
+  <p class="aviso"><strong>Psyllium:</strong> fique pelo menos 2 horas longe do Puran T4 e beba mais água ao longo do dia.</p>
   <p class="aviso ok"><strong>Reavaliação em cerca de 90 dias:</strong> vitamina B12, ferritina, perfil lipídico, glicemia, insulina e HbA1c, tireoide e composição corporal. Assim mantemos só o que continuar fazendo diferença.</p>
 </section>
 
 <div id="meals"></div>
 
 <section class="block wrap" id="dia">
-  <div class="sec"><span class="num">07</span><h2>O seu dia</h2></div>
+  <div class="sec"><span class="num">08</span><h2>O seu dia</h2></div>
   <ul class="day">
     <li><b>Ao acordar</b><span>Em jejum</span><small>Seu Puran T4, como de costume, e o probiótico.</small></li>
-    <li><b>7h30</b><span>Café da manhã</span><small>Depois dele, a vitamina B12 (e a maca, se for usar).</small></li>
-    <li><b>12h30</b><span>Psyllium</span><small>5 g em 300 a 400 ml de água, 30 minutos antes do almoço.</small></li>
-    <li><b>13h</b><span>Almoço</span><small>Depois dele, a coenzima Q10 e 1 cápsula de ômega-3.</small></li>
+    <li><b>7h30</b><span>Café da manhã</span><small>Com bastante proteína, para segurar a fome da manhã.</small></li>
+        <li><b>13h</b><span>Almoço</span><small>Depois dele, a coenzima Q10 e 1 cápsula de ômega-3.</small></li>
     <li><b>13h30</b><span>Sobremesa</span><small>O chá Xô TPM e o doce do dia, na quantidade do cartão.</small></li>
     <li><b>16h a 16h30</b><span>Lanche</span><small>Para não chegar com muita fome no fim do dia.</small></li>
+    <li><b>18h</b><span>Psyllium</span><small>5 g em 300 a 400 ml de água, 30 minutos antes do jantar.</small></li>
     <li><b>Depois do treino</b><span>Whey e creatina</span><small>Musculação e vôlei. Se não treinar, o whey entra no jantar.</small></li>
     <li><b>18h30</b><span>Jantar</span><small>Depois dele, a 2ª cápsula de ômega-3.</small></li>
-    <li><b>Antes de dormir</b><span>Magnésio</span><small>30 a 60 minutos antes de deitar.</small></li>
+    <li><b>Antes de dormir</b><span>Ceia</span><small>Iogurte sem lactose com chia ou castanha-do-pará.</small></li>
     <li><b>O dia todo</b><span>Água</span><small>De 2,5 a 3 litros, espalhados ao longo do dia.</small></li>
   </ul>
 </section>
 
 <section class="block wrap" id="lembretes">
-  <div class="sec"><span class="num">08</span><h2>Para lembrar</h2></div>
+  <div class="sec"><span class="num">09</span><h2>Para lembrar</h2></div>
   <div class="rules">
     <div class="rule out"><h3>Lactose</h3><p>O teste indicou intolerância. Prefira leite e iogurte sem lactose.</p></div>
     <div class="rule out"><h3>Glúten em investigação</h3><p>Enquanto investigamos, priorize alimentos naturalmente sem glúten e diminua os produtos à base de trigo.</p></div>
@@ -260,7 +260,7 @@ footer .cred{font-size:12px;color:var(--texto-meta);max-width:70ch;margin:16px a
   </div>
 </section>
 <section class="block wrap" id="evolucao">
-  <div class="sec"><span class="num">09</span><h2>Sua evolução</h2></div>
+  <div class="sec"><span class="num">10</span><h2>Sua evolução</h2></div>
   <p class="lead">Do começo do tratamento até hoje. A pesagem de hoje foi feita na sua balança de casa, na consulta online; as outras são das bioimpedâncias.</p>
 
   <div class="hero">
@@ -347,15 +347,12 @@ const G={prot:["Proteína","--g-prot"],carb:["Carboidrato","--g-carb"],leg:["Leg
 /* Suplementos: [id, horário (grupo), nome · dose, como tomar] */
 const SUP=[
  ["probio","Ao acordar · em jejum","Probiótico manipulado · 1 cápsula","5 bilhões de UFC por cápsula. De preferência em jejum; se esquecer, pode tomar antes de dormir. Sugestão de manipulação: Phitofarma."],
- ["b12","Manhã · depois do café","Metilcobalamina (B12) · 1.000 mcg","Sublingual ou cápsula, como preferir. Marcas: Essential Nutrition, Puravida, NOW Foods, Jarrow ou Thorne."],
- ["maca","Manhã · depois do café","Maca peruana gelatinizada · opcional","1.500 mg por dia nas 2 primeiras semanas. Depois, 3.000 mg por dia, se cair bem. Pela manhã ou no início da tarde."],
- ["psyllium","12h30 · antes do almoço","Psyllium · 5 g","Em 300 a 400 ml de água, 30 min antes do almoço. Após 7 a 10 dias, se precisar: mais 5 g antes do jantar (10 g no dia)."],
  ["coq10","Depois do almoço","Coenzima Q10 · 400 mg","Junto de uma refeição com gordura. Marcas: Essential Nutrition, Puravida, Vitafor, NOW Foods ou Doctor's Best."],
  ["omega1","Depois do almoço","Ômega-3 · 1ª cápsula","Meta de 1,5 a 2 g de EPA + DHA por dia, somando as 2 cápsulas (ajustar à concentração do produto). Marcas: Essential Nutrition Super Ômega TG, Vitafor TG, Nordic Naturals, Carlson ou Wiley's Finest."],
  ["whey","Depois do treino","Whey protein · 30 g","Depois do treino ou como complemento do jantar. Marcas: Essential Nutrition, DUX, Nutrify ou Puravida."],
  ["creatina","Depois do treino","Creatina monohidratada · 5 g","Qualquer horário, de preferência junto com o whey ou uma refeição. Marcas: Essential Nutrition (Creapure®), DUX, Nutrify ou Vitafor."],
- ["omega2","Depois do jantar","Ômega-3 · 2ª cápsula","A segunda cápsula do dia."],
- ["magnesio","Antes de dormir","Magnésio bisglicinato · 300 mg","300 mg de magnésio elementar, 30 a 60 min antes de dormir. Marcas: Essential Nutrition, Ocean Drop, Puravida ou Vitafor."]
+ ["psyllium","18h · antes do jantar","Psyllium · 5 g","Só à noite. Em 300 a 400 ml de água, 30 min antes do jantar."],
+ ["omega2","Depois do jantar","Ômega-3 · 2ª cápsula","A segunda cápsula do dia."]
 ];
 
 /* Trocas: cada uma com o seu grupo (cor) */
@@ -378,7 +375,7 @@ const MEALS=[
   {t:"Panqueca de banana",i:[["prot","Ovos","3 unidades · 135 g"],["fruta","Banana","1 grande · 55 g"],["carb","Farelo de aveia","1½ col. sopa · 15 g"],["liq","Café coado suave","1 xícara · 200 ml"],["liq","Leite sem lactose no café","½ copo pequeno · 82,5 ml"]],tip:"Amasse a banana e misture com os ovos e o farelo de aveia. Se quiser, 1 col. café de canela. Frigideira antiaderente, fogo baixo, dourando dos dois lados. Coma ainda morna."},
   {t:"Ovos com banana e farelo",i:[["prot","Ovos cozidos","3 unidades · 135 g"],["fruta","Banana","1 grande · 55 g"],["carb","Farelo de aveia por cima","1½ col. sopa · 15 g"],["liq","Café coado suave","1 xícara · 200 ml"],["liq","Leite sem lactose no café","½ copo pequeno · 82,5 ml"]],tip:"Para os dias sem tempo de fazer a panqueca: os mesmos alimentos, separados. Canela na banana, se quiser."}
  ]},
- {id:"almoco",name:"Almoço",short:"Almoço",time:"13h",sw:["almProt","almCarb","almLeg"],note:"A refeição mais completa do dia. Escolha 1 proteína e 1 carboidrato, e complete o prato com salada e legumes. Tome o psyllium 30 minutos antes.",opts:[
+ {id:"almoco",name:"Almoço",short:"Almoço",time:"13h",sw:["almProt","almCarb","almLeg"],note:"A refeição mais completa do dia. Escolha 1 proteína e 1 carboidrato, e complete o prato com salada e legumes.",opts:[
   {t:"Carne, arroz integral e feijão",i:[["prot","Carne bovina magra","1 pedaço médio · 110 g"],["carb","Arroz integral","1 col. servir cheia · 55 g"],["carb","Feijão","1 col. servir cheia · 35 g"],["leg","Alface","à vontade"],["leg","Cenoura e beterraba cozidas","à vontade"],["gord","Azeite extravirgem","1 col. sopa · 8 ml"]]},
   {t:"Frango com mandioca e feijão",i:[["prot","Peito de frango sem pele","1 filé médio · 110 g"],["carb","Mandioca cozida","1½ col. sopa cheia · 45 g"],["carb","Feijão","1 col. servir cheia · 35 g"],["leg","Folhas verdes","à vontade"],["leg","Abobrinha cozida","à vontade"],["gord","Azeite extravirgem","1 col. sopa · 8 ml"]]},
   {t:"Sobrecoxa assada com batata",i:[["prot","Sobrecoxa de frango assada","2 pequenas · 100 g"],["carb","Batata inglesa","4 col. sopa cheias · 96 g"],["carb","Feijão","1 col. servir cheia · 35 g"],["leg","Folhas verdes","à vontade"],["leg","Legumes cozidos variados","à vontade"],["gord","Azeite extravirgem","1 col. sopa · 8 ml"]]}
@@ -402,6 +399,10 @@ const MEALS=[
   {t:"Macarrão sem glúten com frango",i:[["carb","Macarrão sem glúten","1½ col. servir cheia · 75 g"],["prot","Frango desfiado ou em cubos","6 col. sopa cheias · 120 g"],["leg","Molho de tomate sem açúcar","2 col. sopa cheias · 40 g"],["leg","Legumes no vapor","à vontade"]],tip:"Molho: Fugini, Passata Mutti, Passata La Pastina, Passata Pomarola, ou de vidro só com tomate, sal e temperos naturais. Pode trocar o frango por ovos."},
   {t:"Omelete com legumes",i:[["prot","Ovos","3 unidades · 150 g"],["leg","Espinafre, abobrinha ou cogumelos","à vontade"]],tip:"Cebola, alho, tomate, cheiro-verde, orégano e cúrcuma dão sabor. Nesta opção, não precisa de carboidrato."},
   {t:"Refeição tradicional",i:[["carb","Arroz branco ou integral","2 col. sopa cheias · 50 g"],["prot","Carne magra ou peito de frango","1 pedaço médio · 110 g"],["leg","Legumes cozidos variados","à vontade"],["leg","Folhas verdes","à vontade"]],tip:"No lugar do arroz, pode ser mandioca cozida (2 col. sopa cheias, 60 g)."}
+ ]},
+ {id:"ceia",name:"Ceia",short:"Ceia",time:"Antes de dormir",sw:[],note:"Um iogurte antes de dormir, sempre com uma gordura boa. Escolha 1 das opções.",opts:[
+  {t:"Iogurte com chia",glass:1,i:[["prot","Iogurte natural desnatado sem lactose","1 médio · 170 g"],["gord","Chia","2 col. chá cheias · 12 g"]]},
+  {t:"Iogurte com castanha-do-pará",glass:1,i:[["prot","Iogurte natural desnatado sem lactose","1 médio · 170 g"],["gord","Castanha-do-pará","4 unidades · 16 g"]],tip:"Pode picar a castanha por cima do iogurte."}
  ]}
 ];
 

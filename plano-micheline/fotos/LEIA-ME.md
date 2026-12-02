@@ -23,5 +23,7 @@ Envie aqui uma foto por opção, em .jpg, com o nome exato da tabela. A foto que
 | jantar-3.jpg | Macarrão sem glúten com frango | Pexels |
 | jantar-4.jpg | Omelete com legumes | prato desenhado |
 | jantar-5.jpg | Refeição tradicional | Pexels |
+| ceia-1.jpg | Iogurte com chia | copo desenhado |
+| ceia-2.jpg | Iogurte com castanha-do-pará | copo desenhado |
 
 Fotos na horizontal (4:3), com até 300 KB, carregam rápido no celular.
