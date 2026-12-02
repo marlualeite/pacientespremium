@@ -74,6 +74,7 @@ main section.block:first-child .sec{border-top:0}
 .shead{font:400 12px/1.4 var(--font-mono);color:var(--acento-texto);margin:18px 0 2px;text-transform:uppercase;letter-spacing:.04em}
 .srow{padding:10px 0;border-bottom:1px dotted var(--linha)}
 .srow strong{display:block;color:var(--texto);font-weight:600;font-size:16px;line-height:1.35}
+.srow .med{display:inline-block;vertical-align:2px;margin-left:6px;font:600 11px/1 var(--font-body);letter-spacing:.06em;text-transform:uppercase;color:var(--acento-texto);background:var(--suave-terra);padding:4px 8px;border-radius:var(--radius-full)}
 .srow small{display:block;font-size:14px;line-height:1.45;color:var(--texto-corpo);margin-top:2px}
 .srow label{display:flex;justify-content:center;cursor:pointer;min-height:40px;align-items:center}
 .srow input{appearance:none;width:30px;height:30px;margin:0;border:1.5px solid var(--sage);border-radius:var(--radius-sm);background:var(--superficie);cursor:pointer;transition:background .15s}
@@ -216,8 +217,8 @@ footer .cred{font-size:12px;color:var(--texto-meta);max-width:70ch;margin:16px a
 
 <main>
 <section class="block wrap" id="suplementos">
-  <div class="sec" style="border-top:0"><span class="num">01</span><h2>Seus suplementos da semana</h2></div>
-  <p class="lead">Marque cada dia em que tomou. A coluna de hoje fica destacada, e na segunda-feira a tabela começa limpa de novo.</p>
+  <div class="sec" style="border-top:0"><span class="num">01</span><h2>Remédios e suplementos da semana</h2></div>
+  <p class="lead">Seus remédios da manhã e os suplementos, juntos num lugar só. Marque cada dia em que tomou. A coluna de hoje fica destacada, e na segunda-feira a tabela começa limpa de novo.</p>
   <div class="sup">
     <div class="days" id="days" aria-hidden="true"></div>
     <div id="suprows"></div>
@@ -346,6 +347,8 @@ const G={prot:["Proteína","--g-prot"],carb:["Carboidrato","--g-carb"],leg:["Leg
 
 /* Suplementos: [id, horário (grupo), nome · dose, como tomar] */
 const SUP=[
+ ["rybelsus","Ao acordar · em jejum","Rybelsus · 14 mg","Em jejum, 1 hora antes do café da manhã, como o seu médico prescreveu.",1],
+ ["puran","Ao acordar · em jejum","Puran T4 · 50 mcg","Junto com o Rybelsus, em jejum, como o seu médico prescreveu.",1],
  ["coq10","Depois do almoço","Coenzima Q10 · 400 mg","Junto de uma refeição com gordura. Marcas: Essential Nutrition, Puravida, Vitafor, NOW Foods ou Doctor's Best."],
  ["omega1","Depois do almoço","Ômega-3 · 1ª cápsula","Meta de 1,5 a 2 g de EPA + DHA por dia, somando as 2 cápsulas (ajustar à concentração do produto). Marcas: Essential Nutrition Super Ômega TG, Vitafor TG, Nordic Naturals, Carlson ou Wiley's Finest."],
  ["creatina","Depois do treino","Creatina monohidratada · 5 g","Qualquer horário, de preferência junto com uma refeição. Marcas: Essential Nutrition (Creapure®), DUX, Nutrify ou Vitafor."],
@@ -456,11 +459,11 @@ const now=new Date(),todayIdx=(now.getDay()+6)%7;
 const mon=new Date(now.getFullYear(),now.getMonth(),now.getDate()-todayIdx).toLocaleDateString("sv-SE");
 const KEY="micheline-sup-semana";
 let st={};try{const v=JSON.parse(localStorage.getItem(KEY)||"{}");if(v.w===mon)st=v.c||{}}catch(e){}
-document.getElementById("days").innerHTML=`<span class="lbl">Suplemento</span>`+DN.map((d,i)=>`<span class="${i===todayIdx?"hoje":""}">${i===todayIdx?"Hoje":d}</span>`).join("");
+document.getElementById("days").innerHTML=`<span class="lbl">Item</span>`+DN.map((d,i)=>`<span class="${i===todayIdx?"hoje":""}">${i===todayIdx?"Hoje":d}</span>`).join("");
 let last="";
-document.getElementById("suprows").innerHTML=SUP.map(([id,slot,name,how])=>{
+document.getElementById("suprows").innerHTML=SUP.map(([id,slot,name,how,med])=>{
   const h=slot!==last?`<p class="shead">${esc(slot)}</p>`:"";last=slot;
-  return h+`<div class="srow"><div><strong>${esc(name)}</strong><small>${esc(how)}</small></div>${DN.map((d,i)=>`<label title="${d}"><input type="checkbox" data-k="${id}-${i}" class="${i===todayIdx?"hoje":""}" aria-label="${esc(name)}: ${d}"></label>`).join("")}</div>`;
+  return h+`<div class="srow"><div><strong>${esc(name)}${med?` <span class="med">Medicamento</span>`:""}</strong><small>${esc(how)}</small></div>${DN.map((d,i)=>`<label title="${d}"><input type="checkbox" data-k="${id}-${i}" class="${i===todayIdx?"hoje":""}" aria-label="${esc(name)}: ${d}"></label>`).join("")}</div>`;
 }).join("");
 const boxes=[...document.querySelectorAll("#suprows input")];
 const count=()=>{
