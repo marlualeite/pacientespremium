@@ -372,9 +372,9 @@ const SW={
 };
 
 const MEALS=[
- {id:"cafe",name:"Café da manhã",short:"Café",time:"7h30",sw:["cafeFruta","cafeLiq"],note:"Uma refeição que você já faz bem. Agora com mais proteína e fibra, para segurar a fome e a vontade de doce ao longo do dia.",opts:[
+ {id:"cafe",name:"Café da manhã",short:"Café",time:"7h30",sw:["cafeFruta","cafeLiq"],note:"Uma refeição que você já faz bem. Agora com mais proteína e fibra, para segurar a fome e a vontade de doce ao longo do dia. Escolha a panqueca ou o cuscuz.",opts:[
   {t:"Panqueca de banana",i:[["prot","Ovos","3 unidades · 135 g"],["fruta","Banana","1 grande · 55 g"],["carb","Farelo de aveia","1½ col. sopa · 15 g"],["liq","Café coado suave","1 xícara · 200 ml"],["liq","Leite sem lactose no café","½ copo pequeno · 82,5 ml"]],tip:"Amasse a banana e misture com os ovos e o farelo de aveia. Se quiser, 1 col. café de canela. Frigideira antiaderente, fogo baixo, dourando dos dois lados. Coma ainda morna."},
-  {t:"Ovos com banana e farelo",i:[["prot","Ovos cozidos","3 unidades · 135 g"],["fruta","Banana","1 grande · 55 g"],["carb","Farelo de aveia por cima","1½ col. sopa · 15 g"],["liq","Café coado suave","1 xícara · 200 ml"],["liq","Leite sem lactose no café","½ copo pequeno · 82,5 ml"]],tip:"Para os dias sem tempo de fazer a panqueca: os mesmos alimentos, separados. Canela na banana, se quiser."}
+  {t:"Cuscuz com ovos ou frango",i:[["carb","Cuscuz de milho","1 porção média · 70 g"],["prot","Ovos mexidos ou cozidos","2 unidades · 90 g"],["fruta","Fruta: banana, mamão, melão ou jabuticaba","1 porção da lista de trocas"],["liq","Café coado suave","1 xícara · 200 ml"],["liq","Leite sem lactose no café","½ copo pequeno · 82,5 ml"]],tip:"No lugar dos 2 ovos, pode ser frango desfiado: 4 col. sopa cheias (80 g)."}
  ]},
  {id:"almoco",name:"Almoço",short:"Almoço",time:"13h",sw:["almProt","almCarb","almLeg"],note:"A refeição mais completa do dia. Escolha 1 proteína e 1 carboidrato, e complete o prato com salada e legumes.",opts:[
   {t:"Carne, arroz integral e feijão",i:[["prot","Carne bovina magra","1 pedaço médio · 110 g"],["carb","Arroz integral","1 col. servir cheia · 55 g"],["carb","Feijão","1 col. servir cheia · 35 g"],["leg","Alface","à vontade"],["leg","Cenoura e beterraba cozidas","à vontade"],["gord","Azeite extravirgem","1 col. sopa · 8 ml"]]},
@@ -408,7 +408,7 @@ const MEALS=[
 ];
 
 /* Fotos de apoio, até a pasta fotos/ ter as fotos certas (ver fotos/LEIA-ME.md) */
-const PHOTO={"cafe-1":4725660,"cafe-2":806457,"almoco-1":1624487,"almoco-2":21822134,"almoco-3":5956828,"sobremesa-1":3872350,"sobremesa-2":13672739,"sobremesa-3":6261618,"sobremesa-4":5865653,"sobremesa-5":128399,"lanche-1":3212808,"lanche-2":20175010,"lanche-3":4725658,"lanche-4":4114141,"jantar-1":"https://commons.wikimedia.org/wiki/Special:FilePath/Cuscuz_nordestino.jpg?width=700","jantar-2":"https://commons.wikimedia.org/wiki/Special:FilePath/Cuscuz_nordestino_(77719).jpg?width=700","jantar-3":6718705,"jantar-4":10934498,"jantar-5":28247014,"ceia-1":5947029,"ceia-2":6823327};
+const PHOTO={"cafe-1":4725660,"cafe-2":"https://commons.wikimedia.org/wiki/Special:FilePath/Cuscuz_nordestino_(77719).jpg?width=700","almoco-1":1624487,"almoco-2":21822134,"almoco-3":5956828,"sobremesa-1":3872350,"sobremesa-2":13672739,"sobremesa-3":6261618,"sobremesa-4":5865653,"sobremesa-5":128399,"lanche-1":3212808,"lanche-2":20175010,"lanche-3":4725658,"lanche-4":4114141,"jantar-1":"https://commons.wikimedia.org/wiki/Special:FilePath/Cuscuz_nordestino.jpg?width=700","jantar-2":"https://commons.wikimedia.org/wiki/Special:FilePath/Cuscuz_nordestino_(77719).jpg?width=700","jantar-3":6718705,"jantar-4":10934498,"jantar-5":28247014,"ceia-1":5947029,"ceia-2":6823327};
 const PX=id=>typeof id==="string"?id:`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=700`;
 const src=k=>`fotos/${k}.jpg`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
