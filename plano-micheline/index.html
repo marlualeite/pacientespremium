@@ -149,12 +149,47 @@ details.trocas[open] summary::after{transform:rotate(225deg)}
 .manual small{font-size:14px;line-height:1.45;color:var(--texto-corpo)}
 .manual i{font-style:normal;flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--acento);color:var(--sobre-acento);font-size:18px}
 
+/* Evolução */
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-bottom:18px}
+.stat{background:var(--superficie);border-radius:var(--radius-md);box-shadow:var(--sombra-card);padding:18px 20px;display:flex;flex-direction:column;gap:2px}
+.stat small{font:600 12px/1.4 var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--texto-meta)}
+.stat b{font:500 40px/1.1 var(--font-display);color:var(--texto)}
+.stat span{font-size:14px;line-height:1.45}
+.stat.ok{background:var(--suave-sage);box-shadow:none}
+.stat.ok b{color:var(--texto-sage)}
+.painel{background:var(--superficie);border-radius:var(--radius-md);box-shadow:var(--sombra-card);padding:20px 22px;margin-bottom:18px}
+.painel h3{font-size:24px;font-weight:600;margin-bottom:4px}
+.painel>p{font-size:14px;color:var(--texto-meta);margin-bottom:12px}
+.chart{width:100%;max-width:560px;margin:0 auto;height:auto;display:block;overflow:visible}
+.chart text{font-family:var(--font-body);fill:var(--texto-meta);font-size:14px}
+.chart .v{fill:var(--texto);font-weight:600;font-size:16px}
+.chart .bar{fill:var(--terra)}
+.chart .bar.hoje{fill:var(--sage)}
+.chart .meta{fill:var(--suave-sage)}
+.chart .grid{stroke:var(--linha);stroke-width:1}
+.tab-wrap{overflow-x:auto}
+table.evo{width:100%;border-collapse:collapse;font-size:15px;min-width:520px}
+.evo th,.evo td{padding:10px 8px;border-bottom:1px dotted var(--linha);text-align:right;white-space:nowrap}
+.evo th:first-child,.evo td:first-child{text-align:left;white-space:normal}
+.evo thead th{font:600 12px/1.3 var(--font-body);letter-spacing:.06em;text-transform:uppercase;color:var(--texto-meta);border-bottom:1px solid var(--linha)}
+.evo td{color:var(--texto)}
+.evo td.hj{color:var(--texto-sage);font-weight:700}
+.evo .nota{font-size:13px;color:var(--texto-meta);white-space:normal;text-align:left}
+.metas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}
+.metas li{border-radius:var(--radius-sm);padding:12px 14px;background:var(--neutro);font-size:14px;line-height:1.5}
+.metas li b{display:block;font:600 19px/1.3 var(--font-display);color:var(--texto)}
+.metas li em{font-style:normal;display:inline-block;margin-top:4px;font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--texto-meta)}
+.metas li.ok{background:var(--suave-sage)}
+.metas li.ok em{color:var(--texto-sage)}
+.rodape-evo{font-size:13px;color:var(--texto-meta);max-width:80ch}
+
 footer{margin-top:56px;padding-block:28px 44px;border-top:1px solid var(--linha);text-align:center}
 footer .assina{font:italic 400 26px/1.3 var(--font-display);color:var(--texto)}
 footer .dados{font-size:13px;color:var(--texto-meta);margin-top:4px}
 footer .cred{font-size:12px;color:var(--texto-meta);max-width:70ch;margin:16px auto 0}
 
 @media(max-width:640px){
+  .chart text{font-size:21px}.chart .v{font-size:23px}
   .sup{padding:4px 14px 16px}
   .days,.srow{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
   .days .lbl{display:none}
@@ -223,6 +258,79 @@ footer .cred{font-size:12px;color:var(--texto-meta);max-width:70ch;margin:16px a
     <div class="rule"><h3>Com calma</h3><p>Mastigue bem e coma sem pressa, respeitando a fome e a saciedade.</p></div>
     <div class="rule"><h3>Vamos reduzindo aos poucos</h3><p>Açúcar e doces concentrados, ultraprocessados, frituras, bebidas açucaradas e farinha refinada.</p></div>
   </div>
+</section>
+<section class="block wrap" id="evolucao">
+  <div class="sec"><span class="num">09</span><h2>Sua evolução</h2></div>
+  <p class="lead">Do começo do tratamento até hoje. A pesagem de hoje foi feita na sua balança de casa, na consulta online; as outras são das bioimpedâncias.</p>
+
+  <div class="hero">
+    <div class="stat ok"><small>Hoje · 02/12</small><b>87,85 kg</b><span>Dentro da meta de peso de 86 a 88 kg.</span></div>
+    <div class="stat"><small>Desde o início · março</small><b>−7,95 kg</b><span>Eram 95,8 kg na primeira avaliação.</span></div>
+    <div class="stat"><small>Desde agosto</small><b>−4,45 kg</b><span>De 92,3 kg em 19/08 para 87,85 kg hoje.</span></div>
+  </div>
+
+  <div class="painel">
+    <h3>Peso ao longo do tratamento</h3>
+    <p>Em kg. A faixa verde é a meta de 86 a 88 kg combinada em agosto.</p>
+    <svg class="chart" viewBox="0 0 420 240" role="img" aria-label="Peso: 95,8 kg em março, 89,8 kg em julho, 92,3 kg em 19 de agosto e 87,85 kg em 2 de dezembro">
+      <rect class="meta" x="50" y="141.4" width="350" height="24.3" rx="4"/>
+      <line class="grid" x1="50" x2="400" y1="165.7" y2="165.7"/><text x="42" y="170.7" text-anchor="end">86</text>
+      <line class="grid" x1="50" x2="400" y1="117.1" y2="117.1"/><text x="42" y="122.1" text-anchor="end">90</text>
+      <line class="grid" x1="50" x2="400" y1="68.6" y2="68.6"/><text x="42" y="73.6" text-anchor="end">94</text>
+      <line class="grid" x1="50" x2="400" y1="20" y2="20"/><text x="42" y="25" text-anchor="end">98</text>
+      <polyline points="60,46.7 220,119.6 263,89.2 390,143.3" fill="none" stroke="var(--terra)" stroke-width="2" stroke-linejoin="round"/>
+      <g stroke="var(--superficie)" stroke-width="2">
+        <circle class="bar" cx="60" cy="46.7" r="5.5"><title>Março: 95,8 kg</title></circle>
+        <circle class="bar" cx="220" cy="119.6" r="5.5"><title>Julho: 89,8 kg</title></circle>
+        <circle class="bar" cx="263" cy="89.2" r="5.5"><title>19/08: 92,3 kg</title></circle>
+        <circle class="bar hoje" cx="390" cy="143.3" r="7"><title>Hoje, 02/12: 87,85 kg (balança de casa)</title></circle>
+      </g>
+      <text class="v" x="72" y="40">95,8</text>
+      <text class="v" x="214" y="140" text-anchor="end">89,8</text>
+      <text class="v" x="263" y="76" text-anchor="middle">92,3</text>
+      <text class="v" x="390" y="128" text-anchor="end">87,85</text>
+      <text x="60" y="222" text-anchor="middle">Mar</text>
+      <text x="220" y="222" text-anchor="middle">Jul</text>
+      <text x="263" y="222" text-anchor="middle">Ago</text>
+      <text x="390" y="222" text-anchor="end">Hoje</text>
+    </svg>
+  </div>
+
+  <div class="painel">
+    <h3>Comparativo das avaliações</h3>
+    <p>Março no Fitmass/Bioscan; julho e agosto no Fitdays; hoje, só o peso, na balança de casa.</p>
+    <div class="tab-wrap">
+    <table class="evo">
+      <thead><tr><th>Indicador</th><th>Mar</th><th>Jul</th><th>19/08</th><th>02/12</th></tr></thead>
+      <tbody>
+        <tr><td>Peso</td><td>95,8 kg</td><td>89,8 kg</td><td>92,3 kg</td><td class="hj">87,85 kg</td></tr>
+        <tr><td>IMC</td><td>33,1</td><td>31,1</td><td>31,9</td><td>—</td></tr>
+        <tr><td>Gordura corporal*</td><td>38,5%</td><td>34,5%</td><td>35,4%</td><td>—</td></tr>
+        <tr><td>Massa de gordura</td><td>36,8 kg</td><td>~31,0 kg</td><td>~32,6 kg</td><td>—</td></tr>
+        <tr><td>Massa muscular**</td><td>33,5 kg</td><td>46,7 kg</td><td>47,3 kg</td><td>—</td></tr>
+        <tr><td>Gordura visceral</td><td>—</td><td>médio risco</td><td>12 (médio risco)</td><td>—</td></tr>
+        <tr><td>Água corporal</td><td>43,5%</td><td>42,1%</td><td>41,6%</td><td>—</td></tr>
+        <tr><td>Proteína corporal</td><td>—</td><td>—</td><td>9,6%</td><td>—</td></tr>
+        <tr><td>Taxa metabólica basal</td><td>1.599 kcal</td><td>1.567 kcal</td><td>1.593 kcal</td><td>—</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+
+  <div class="painel">
+    <h3>Metas para os próximos 90 dias</h3>
+    <p>Combinadas na avaliação de 19/08.</p>
+    <ul class="metas">
+      <li class="ok"><b>Peso de 86 a 88 kg</b>Hoje: 87,85 kg na balança de casa.<br><em>✓ Na faixa da meta</em></li>
+      <li><b>Gordura corporal de 30 a 32%</b>Agosto: 35,4%.<br><em>Medir na próxima bioimpedância</em></li>
+      <li><b>Gordura visceral abaixo de 9</b>Agosto: 12, médio risco.<br><em>Medir na próxima bioimpedância</em></li>
+      <li><b>Água: 2,5 a 3 L por dia</b>Agosto: água corporal em 41,6%.<br><em>Todo dia</em></li>
+      <li><b>Proteína corporal acima de 12%</b>Agosto: 9,6%. Proteína em todas as refeições.<br><em>Medir na próxima bioimpedância</em></li>
+      <li><b>Massa muscular acima de 47 kg</b>Agosto: 47,3 kg.<br><em>Medir na próxima bioimpedância</em></li>
+    </ul>
+  </div>
+
+  <p class="rodape-evo">* Gordura corporal de julho e agosto corrigida (Fitdays −10%). ** A diferença de massa muscular entre março e as outras datas não é ganho real: os aparelhos e métodos foram diferentes. Como os equipamentos mudaram, o comparativo é orientativo.</p>
 </section>
 </main>
 
@@ -318,7 +426,7 @@ function picture(o){
 const swapHTML=k=>{const s=SW[k];return `<div class="swap"><h3><i style="background:${col(s.g)}"></i>${s.t}</h3><p class="base">${esc(s.base)}</p><ul>${s.i.map(([f,q])=>`<li><span>${esc(f)}</span><em>${esc(q)}</em></li>`).join("")}</ul>${s.note?`<p class="note">${esc(s.note)}</p>`:""}</div>`};
 
 document.getElementById("legend").innerHTML=Object.values(G).map(([n,v])=>`<span><i style="background:var(${v})"></i>${n}</span>`).join("");
-document.getElementById("tabs").innerHTML=`<a href="#suplementos" data-id="suplementos">Suplementos</a>`+MEALS.map(m=>`<a href="#${m.id}" data-id="${m.id}">${m.short} <b>${m.time}</b></a>`).join("")+`<a href="#dia" data-id="dia">O seu dia</a><a href="#lembretes" data-id="lembretes">Para lembrar</a>`;
+document.getElementById("tabs").innerHTML=`<a href="#suplementos" data-id="suplementos">Suplementos</a>`+MEALS.map(m=>`<a href="#${m.id}" data-id="${m.id}">${m.short} <b>${m.time}</b></a>`).join("")+`<a href="#dia" data-id="dia">O seu dia</a><a href="#lembretes" data-id="lembretes">Para lembrar</a><a href="#evolucao" data-id="evolucao">Evolução</a>`;
 
 document.getElementById("meals").innerHTML=MEALS.map((m,mi)=>`
 <section class="block wrap" id="${m.id}">
