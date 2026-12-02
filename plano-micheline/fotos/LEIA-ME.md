@@ -5,7 +5,7 @@ Envie aqui uma foto por opção, em .jpg, com o nome exato da tabela. A foto que
 | Arquivo | Opção | Hoje |
 |---|---|---|
 | cafe-1.jpg | Panqueca de banana | Pexels |
-| cafe-2.jpg | Cuscuz com ovos ou frango | Wikimedia |
+| cafe-2.jpg | Cuscuz com ovos ou carne seca | Wikimedia |
 | almoco-1.jpg | Carne, arroz integral e feijão | Pexels |
 | almoco-2.jpg | Frango com mandioca e feijão | Pexels |
 | almoco-3.jpg | Sobrecoxa assada com batata | Pexels |
