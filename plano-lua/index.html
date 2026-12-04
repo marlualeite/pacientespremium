@@ -240,7 +240,7 @@ footer .cred{font-size:12px;color:var(--texto-meta);max-width:70ch;margin:16px a
   <div class="sup">
     <div class="days" id="days" aria-hidden="true"></div>
     <div id="suprows"></div>
-    <div class="supfoot"><span>Hoje: <b id="cHoje">0 de 8</b></span><span>Na semana: <b id="cSemana">0 de 56</b></span><button type="button" class="btn" id="supreset">Limpar a semana</button></div>
+    <div class="supfoot"><span>Hoje: <b id="cHoje">0 de 6</b></span><span>Na semana: <b id="cSemana">0 de 42</b></span><button type="button" class="btn" id="supreset">Limpar a semana</button></div>
   </div>
   <p class="aviso"><strong>Puran:</strong> só com água, e ferro e cálcio só 4 horas depois. <strong>Neutrofer:</strong> longe de leite, café e chá, com vitamina C. <strong>Folato:</strong> começar já, antes das tentativas.</p>
 </section>
@@ -254,9 +254,9 @@ footer .cred{font-size:12px;color:var(--texto-meta);max-width:70ch;margin:16px a
     <li><b>8h30</b><span>Café da manhã</span><small>Com o Mecobe e a castanha-do-pará.</small></li>
     <li><b>12h30</b><span>Neutrofer</span><small>Dia sim, dia não, com laranja ou acerola.</small></li>
     <li><b>13h</b><span>Almoço</span><small>Com o folato, a vitamina D e o ômega-3.</small></li>
-    <li><b>16h</b><span>Lanche</span><small>Com a creatina. Em dia de treino à noite, 1 hora antes.</small></li>
+    <li><b>16h</b><span>Lanche</span><small>Em dia de treino à noite, 1 hora antes.</small></li>
     <li><b>19h30 até 20h</b><span>Jantar</span><small>Depois das 20h, só água e chá.</small></li>
-    <li><b>21h30</b><span>Chá da noite</span><small>Camomila ou erva-cidreira, com o magnésio.</small></li>
+    <li><b>21h30</b><span>Chá da noite</span><small>Camomila ou erva-cidreira.</small></li>
     <li><b>O dia todo</b><span>Água</span><small>2,5 litros. A urina clara mostra que está bom.</small></li>
   </ul>
 </section>
@@ -322,9 +322,7 @@ const SUP=[
  ["ferro","12h30 · antes do almoço","Neutrofer · 300 mg","Dia sim, dia não. Com ½ copo de suco de laranja ou acerola, longe de leite, café e chá."],
  ["folato","13h · no almoço","Metilfolato ou ácido fólico","Dose da ginecologista. Essencial antes de engravidar."],
  ["vitd","13h · no almoço","Vitamina D3 · 2.000 UI","Com a refeição, que tem gordura."],
- ["omega","13h · no almoço","Ômega-3 · 1 g de EPA+DHA","Marca com laudo de metais pesados."],
- ["creatina","16h · no lanche","Creatina · 3 g","1 colher de chá rasa, pode ir misturada no iogurte."],
- ["magnesio","21h30 · com o chá","Magnésio glicinato · 200 a 300 mg","Opcional. Ajuda no intestino e no sono."]
+ ["omega","13h · no almoço","Ômega-3 · 1 g de EPA+DHA","Marca com laudo de metais pesados."]
 ];
 
 /* Trocas por grupo */
@@ -351,7 +349,7 @@ const MEALS=[
   {t:"Carne com arroz e batata",i:[["prot","Patinho grelhado","1 bife médio · 90 g"],["carb","Arroz branco","1½ col. sopa · 38 g"],["carb","Batata inglesa cozida","1 pequena · 90 g"],["carb","Feijão","1 concha pequena · 80 g"],["leg","Legumes cozidos","1 xícara"],["gord","Azeite extravirgem","1 col. chá"]],tip:"Carne vermelha magra 3 vezes na semana, por causa da ferritina."},
   {t:"Lombo com mandioquinha",i:[["prot","Lombo suíno assado","1 fatia média · 90 g"],["carb","Mandioquinha cozida","1 média · 100 g"],["carb","Feijão","1 concha pequena · 80 g"],["leg","Legumes cozidos","1 xícara"],["leg","Folhas e tomate","à vontade"],["gord","Azeite extravirgem","1 col. chá"]]}
  ]},
- {id:"lanche",name:"Lanche da tarde",short:"Lanche",time:"16h",sw:["prot","fruta","gord","liq"],note:"Em dia de treino à noite, faça o lanche 1 hora antes. A creatina pode ir aqui.",opts:[
+ {id:"lanche",name:"Lanche da tarde",short:"Lanche",time:"16h",sw:["prot","fruta","gord","liq"],note:"Em dia de treino à noite, faça o lanche 1 hora antes.",opts:[
   {t:"Iogurte com morango",i:[["prot","Iogurte natural desnatado","1 pote · 170 g"],["prot","Leite em pó desnatado","2 col. sopa cheias · 30 g"],["fruta","Morango","6 unidades"],["gord","Chia","1 col. sobremesa · 6 g"]],tip:"Misture o leite em pó no iogurte até ficar cremoso. Quando tiver whey, ½ medida (15 g) no lugar do leite em pó."},
   {t:"Biscoito de arroz com patê",i:[["carb","Biscoito de arroz integral","2 unidades"],["prot","Frango desfiado (ou ½ lata de sardinha)","3 col. sopa · 60 g"],["gord","Requeijão light","1 col. sopa · 15 g"],["leg","Palitos de cenoura ou pepino","à vontade"]]},
   {t:"Vitamina",glass:1,i:[["liq","Leite desnatado ou bebida vegetal","200 ml"],["prot","Leite em pó desnatado","2 col. sopa cheias · 30 g"],["fruta","Banana congelada","½ unidade"],["gord","Canela","a gosto"]]},
@@ -364,7 +362,7 @@ const MEALS=[
   {t:"O almoço, um pouco menor",i:[["prot","Frango, carne ou peixe","100 g"],["carb","Arroz branco","2 col. sopa · 50 g"],["leg","Legumes cozidos","1 xícara"],["gord","Azeite extravirgem","1 col. chá"]],tip:"Sem feijão à noite: ajuda no inchaço."},
   {t:"Torta de frango",i:[["prot","Torta de frango com farinha de arroz (receita)","1 pedaço · ⅙ da forma"],["leg","Salada","à vontade"]],tip:"A receita está na seção Receitas. Dura 3 dias na geladeira."}
  ]},
- {id:"cha",name:"Chá da noite",short:"Chá",time:"21h30",sw:[],note:"Depois do jantar, só água e chá. O magnésio entra aqui.",opts:[
+ {id:"cha",name:"Chá da noite",short:"Chá",time:"21h30",sw:[],note:"Depois do jantar, só água e chá.",opts:[
   {t:"Chá calmante",glass:1,i:[["liq","Camomila ou erva-cidreira (melissa)","1 xícara · 200 ml"]],tip:"1 col. sopa da erva para 200 ml de água quente, tampado por 5 a 7 minutos, sem açúcar."}
  ]}
 ];
@@ -470,7 +468,7 @@ const SHOP=[
  ["Mercearia sem glúten",["Arroz branco e integral","Feijão carioca e lentilha","Goma de tapioca – 500 g","Macarrão de arroz – 500 g","Biscoito de arroz integral – 1 pacote","Sardinha em lata – 5 latas","Molho de tomate caseiro ou passata","Aveia sem glúten certificada","Polvilho doce – 500 g","Fermento sem glúten","Cacau 100% em pó","Chocolate 70% sem glúten","Azeite extravirgem","Farinha de arroz (já tem)"]],
  ["Oleaginosas e sementes",["Castanha-do-pará – 10 un","Amêndoas – 150 g","Chia ou linhaça dourada – 200 g","Pasta de amendoim integral"]],
  ["Chás",["Chá verde ou matcha","Hortelã","Gengibre","Erva-doce","Rooibos","Camomila","Erva-cidreira"]],
- ["Farmácia",["Metilfolato ou ácido fólico","Vitamina D3","Ômega-3 concentrado","Creatina monohidratada","Magnésio glicinato (opcional)","Whey isolado sem glúten (opcional)"]]
+ ["Farmácia",["Metilfolato ou ácido fólico","Vitamina D3","Ômega-3 concentrado","Whey isolado sem glúten (opcional)"]]
 ];
 const SKEY="lua-compras";let sh={};try{sh=JSON.parse(localStorage.getItem(SKEY)||"{}")||{}}catch(e){}
 document.getElementById("shop").innerHTML=SHOP.map(([g,its],gi)=>`<div class="swap"><h3>${esc(g)}</h3><ul class="shop">${its.map((x,ii)=>`<li><label><input type="checkbox" data-k="${gi}-${ii}"><span>${esc(x)}</span></label></li>`).join("")}</ul></div>`).join("");
