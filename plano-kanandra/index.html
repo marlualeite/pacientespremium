@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Avaliação do caso · Kanandra · Lua Leite Nutricionista</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ── DESIGN SYSTEM · LUA LEITE v2.0 ── */
+  :root {
+    --terra:#C4845A; --terra-light:#D9A07E; --terra-muted:#EDD5C2; --terra-texto:#9A5F38;
+    --sage:#8A9E7F; --sage-light:#B5C7AC; --sage-muted:#DAE5D5; --sage-texto:#5E7354;
+    --creme:#FAF6F0; --white:#FFFFFF; --line:#E8DDD4;
+    --ink:#2C2420; --ink-soft:#5C4F48; --ink-muted:#9C8E86;
+    --sombra-card:0 2px 16px rgba(44,36,32,0.08);
+    --radius-sm:6px; --radius-md:12px; --radius-full:999px;
+    --font-display:'Cormorant Garamond', serif;
+    --font-body:'DM Sans', sans-serif;
+    --font-mono:'DM Mono', monospace;
+  }
+  *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:var(--font-body); background:var(--creme); color:var(--ink); -webkit-font-smoothing:antialiased; }
+
+  /* HEADER */
+  .site-header { border-bottom:1px solid var(--line); padding:28px 24px 24px; text-align:center; }
+  .logo-wrap img { height:62px; width:auto; margin-bottom:18px; }
+  .header-eyebrow { font-family:var(--font-mono); font-size:10px; font-weight:500; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-muted); margin-bottom:8px; }
+  .header-title { font-family:var(--font-display); font-size:clamp(26px,6vw,36px); font-weight:600; line-height:1.15; }
+  .header-title em { font-style:italic; color:var(--terra); }
+  .header-sub { font-size:14px; color:var(--ink-muted); margin-top:8px; }
+
+  /* INTRO */
+  .intro { max-width:560px; margin:48px auto 0; padding:0 20px; text-align:center; }
+  .intro-saudacao { font-family:var(--font-display); font-size:30px; font-style:italic; color:var(--terra); margin-bottom:16px; }
+  .intro p { color:var(--ink-soft); line-height:1.7; }
+
+  .chips { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; max-width:600px; margin:22px auto 0; padding:0 20px; }
+  .chip { font-family:var(--font-mono); font-size:10.5px; letter-spacing:.05em; padding:5px 12px; border-radius:var(--radius-full); background:var(--sage-muted); color:var(--sage-texto); }
+  .chip.terra { background:var(--terra-muted); color:var(--terra-texto); }
+
+  /* SEÇÃO */
+  .sep { max-width:640px; margin:44px auto 0; padding:0 20px; }
+  .sep hr { border:none; border-top:1px solid var(--line); }
+  .secao { max-width:640px; margin:32px auto 0; padding:0 20px; }
+  .secao-titulo { display:flex; align-items:center; gap:10px; margin-bottom:16px; }
+  .secao-titulo .eyebrow { font-family:var(--font-mono); font-size:10px; font-weight:500; letter-spacing:.1em; color:var(--terra-texto); text-transform:uppercase; white-space:nowrap; }
+  .secao-titulo h2 { font-family:var(--font-display); font-size:24px; font-weight:600; }
+  .secao-titulo::after { content:''; flex:1; height:1px; background:var(--line); }
+  .secao > p, .texto { font-size:15px; color:var(--ink-soft); line-height:1.7; margin-bottom:12px; }
+  .secao strong { color:var(--ink); font-weight:600; }
+
+  /* CARD GENÉRICO */
+  .card { background:var(--white); border:1.5px solid var(--line); border-radius:var(--radius-md); padding:18px 20px; box-shadow:var(--sombra-card); margin-bottom:12px; }
+  .card h3 { font-family:var(--font-display); font-size:20px; font-weight:700; margin-bottom:6px; }
+  .card p { font-size:14px; color:var(--ink-soft); line-height:1.6; }
+  .card p + p { margin-top:8px; }
+  .rotulo { font-family:var(--font-mono); font-size:9.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-muted); margin-bottom:6px; display:block; }
+
+  .relato { list-style:none; display:grid; gap:8px; }
+  .relato li { font-size:14px; color:var(--ink-soft); line-height:1.5; display:flex; gap:10px; }
+  .relato li::before { content:''; width:6px; height:6px; border-radius:50%; background:var(--terra-light); flex-shrink:0; margin-top:7px; }
+
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+  .tag { font-size:12px; padding:4px 11px; border-radius:var(--radius-full); border:1px solid var(--line); color:var(--ink-soft); background:var(--creme); }
+  .tag.nao { border-color:var(--terra-muted); color:var(--terra-texto); background:#FBF1EA; }
+
+  /* GRÁFICO */
+  .grafico { width:100%; height:auto; display:block; }
+  .legenda { display:flex; gap:16px; flex-wrap:wrap; margin-top:8px; font-family:var(--font-mono); font-size:10.5px; color:var(--ink-muted); }
+  .legenda span { display:inline-flex; align-items:center; gap:6px; }
+  .legenda i { width:14px; height:3px; border-radius:2px; display:inline-block; }
+
+  .tabela-sopro { width:100%; border-collapse:collapse; margin-top:14px; font-family:var(--font-mono); font-size:11px; }
+  .tabela-sopro th, .tabela-sopro td { padding:6px 4px; text-align:center; border-bottom:1px solid var(--line); }
+  .tabela-sopro th { color:var(--ink-muted); font-weight:500; }
+  .tabela-sopro td:first-child, .tabela-sopro th:first-child { text-align:left; color:var(--ink); }
+  .tabela-sopro .alto { color:var(--terra-texto); font-weight:500; }
+  .scroll-x { overflow-x:auto; }
+
+  .veredito { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; }
+  .ver { border-radius:var(--radius-md); padding:14px 16px; }
+  .ver.pos { background:var(--terra-muted); }
+  .ver.neg { background:var(--sage-muted); }
+  .ver b { font-family:var(--font-display); font-size:19px; display:block; }
+  .ver.pos b { color:var(--terra-texto); }
+  .ver.neg b { color:var(--sage-texto); }
+  .ver span { font-size:12.5px; color:var(--ink-soft); line-height:1.45; display:block; margin-top:2px; }
+
+  /* AVISO */
+  .aviso { background:var(--sage-muted); border-radius:var(--radius-md); padding:14px 18px; display:flex; gap:12px; align-items:flex-start; margin:12px 0; }
+  .aviso.terra { background:var(--terra-muted); }
+  .aviso svg { flex-shrink:0; margin-top:2px; color:var(--sage-texto); }
+  .aviso.terra svg { color:var(--terra-texto); }
+  .aviso strong { font-family:var(--font-mono); font-size:10px; font-weight:500; letter-spacing:.1em; text-transform:uppercase; color:var(--sage-texto); display:block; margin-bottom:3px; }
+  .aviso.terra strong { color:var(--terra-texto); }
+  .aviso p { font-size:13.5px; color:var(--ink-soft); line-height:1.55; }
+
+  /* EXAMES */
+  .grupo { background:var(--white); border:1.5px solid var(--line); border-radius:var(--radius-md); box-shadow:var(--sombra-card); margin-bottom:12px; overflow:hidden; }
+  .grupo-head { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:14px 18px; border-bottom:1px solid var(--line); }
+  .grupo-head h3 { font-family:var(--font-display); font-size:19px; font-weight:700; }
+  .pill { font-family:var(--font-mono); font-size:9.5px; letter-spacing:.08em; text-transform:uppercase; padding:4px 10px; border-radius:var(--radius-full); white-space:nowrap; }
+  .pill.ok { background:var(--sage-muted); color:var(--sage-texto); }
+  .pill.at { background:var(--terra-muted); color:var(--terra-texto); }
+  .linha { display:grid; grid-template-columns:1.3fr .9fr 1fr; gap:8px; padding:9px 18px; border-bottom:1px solid #F2EAE3; font-size:13px; align-items:baseline; }
+  .linha:last-of-type { border-bottom:none; }
+  .linha .nome { color:var(--ink); }
+  .linha .val { font-family:var(--font-mono); font-size:12.5px; color:var(--ink); }
+  .linha .val.at { color:var(--terra-texto); font-weight:500; }
+  .linha .ref { font-family:var(--font-mono); font-size:10.5px; color:var(--ink-muted); }
+  .leitura { background:#FCF9F5; padding:12px 18px 14px; font-size:13.5px; color:var(--ink-soft); line-height:1.6; border-top:1px solid var(--line); }
+  .leitura b { color:var(--ink); font-weight:600; }
+  @media (max-width:520px){ .linha { grid-template-columns:1.2fr .9fr; } .linha .ref { grid-column:1 / -1; margin-top:-4px; } .veredito { grid-template-columns:1fr; } }
+
+  /* LITERATURA */
+  .evid { display:grid; gap:10px; }
+  .evid .card { margin-bottom:0; }
+  .evid .card h3 { font-size:18px; }
+  .fonte { font-family:var(--font-mono); font-size:10px; color:var(--ink-muted); margin-top:8px; letter-spacing:.02em; line-height:1.5; }
+  .fonte a { color:var(--terra-texto); }
+
+  /* FASES */
+  .fases { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  .fase { background:var(--white); border:1.5px solid var(--line); border-radius:var(--radius-md); padding:16px; box-shadow:var(--sombra-card); }
+  .fase .n { font-family:var(--font-mono); font-size:10px; letter-spacing:.1em; color:var(--terra-texto); text-transform:uppercase; }
+  .fase h4 { font-family:var(--font-display); font-size:19px; font-weight:700; margin:4px 0 2px; }
+  .fase .dur { font-family:var(--font-mono); font-size:10.5px; color:var(--ink-muted); margin-bottom:8px; }
+  .fase p { font-size:12.5px; color:var(--ink-soft); line-height:1.5; }
+  @media (max-width:560px){ .fases { grid-template-columns:1fr; } }
+
+  .lista-check { list-style:none; display:grid; gap:8px; }
+  .lista-check li { font-size:14px; color:var(--ink-soft); line-height:1.5; display:flex; gap:10px; }
+  .lista-check li svg { flex-shrink:0; margin-top:2px; color:var(--terra); }
+
+  /* PLANOS (modelo Micheline/Rita) */
+  .planos-grid { display:grid; gap:10px; grid-template-columns:repeat(3,1fr); }
+  @media (max-width:560px){ .planos-grid { grid-template-columns:1fr; } }
+  .card-plano { background:var(--white); border:1.5px solid var(--line); border-radius:var(--radius-md); padding:20px 18px 18px; display:flex; flex-direction:column; box-shadow:var(--sombra-card); position:relative; transition:box-shadow .2s, transform .2s; }
+  .card-plano:hover { box-shadow:0 6px 24px rgba(196,132,90,.16); transform:translateY(-1px); }
+  .card-plano.destaque { background:var(--terra); border-color:var(--terra); }
+  .badge-rec { position:absolute; top:12px; right:12px; background:var(--white); color:var(--terra-texto); font-family:var(--font-mono); font-size:9px; font-weight:500; letter-spacing:.08em; padding:3px 9px; border-radius:var(--radius-full); text-transform:uppercase; }
+  .card-nome { font-family:var(--font-display); font-size:21px; font-weight:700; margin-bottom:2px; }
+  .card-sub { font-family:var(--font-mono); font-size:10.5px; color:var(--ink-muted); margin-bottom:10px; letter-spacing:.04em; }
+  .card-preco { font-family:var(--font-display); font-size:30px; font-weight:700; color:var(--terra-texto); line-height:1; margin-bottom:2px; }
+  .card-preco-mes { font-family:var(--font-mono); font-size:10.5px; color:var(--ink-muted); margin-bottom:12px; }
+  .card-divider { height:1px; background:var(--line); margin-bottom:12px; }
+  .card-bullets { list-style:none; display:flex; flex-direction:column; gap:5px; margin-bottom:16px; flex:1; }
+  .card-bullets li { font-size:12px; color:var(--ink-soft); display:flex; gap:7px; line-height:1.45; }
+  .card-bullets li::before { content:'·'; color:var(--terra-light); font-size:18px; line-height:1; flex-shrink:0; }
+  .card-plano.destaque .card-nome, .card-plano.destaque .card-preco { color:var(--white); }
+  .card-plano.destaque .card-sub, .card-plano.destaque .card-preco-mes, .card-plano.destaque .card-bullets li { color:#FBEEE4; }
+  .card-plano.destaque .card-divider { background:rgba(255,255,255,.25); }
+  .card-plano.destaque .card-bullets li::before { color:rgba(255,255,255,.6); }
+  .btn-pag { display:block; text-align:center; padding:10px 16px; border-radius:var(--radius-full); font-size:11px; font-family:var(--font-mono); letter-spacing:.03em; text-decoration:none; background:var(--line); color:var(--ink-muted); }
+  .card-plano.destaque .btn-pag { background:rgba(255,255,255,.2); color:#fff; }
+  .card-avulsa { background:var(--white); border:1.5px solid var(--line); border-radius:var(--radius-md); padding:16px 20px; display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; box-shadow:var(--sombra-card); margin-top:10px; }
+  .card-avulsa h3 { font-family:var(--font-display); font-size:19px; font-weight:700; }
+  .card-avulsa p { font-family:var(--font-mono); font-size:11px; color:var(--ink-muted); }
+  .avulsa-preco { font-family:var(--font-display); font-size:27px; font-weight:700; color:var(--terra-texto); }
+
+  /* PASSOS */
+  .passos { display:flex; flex-direction:column; gap:16px; }
+  .passo { display:flex; gap:14px; }
+  .passo-num { width:32px; height:32px; background:var(--terra); border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-size:16px; font-weight:700; color:#fff; flex-shrink:0; }
+  .passo h4 { font-size:14px; font-weight:600; margin-bottom:2px; }
+  .passo p { font-size:13px; color:var(--ink-soft); line-height:1.5; }
+
+  .cta-final { background:var(--terra); border-radius:16px; padding:32px 24px; text-align:center; max-width:640px; margin:40px auto 0; }
+  .cta-final h2 { font-family:var(--font-display); font-size:25px; font-weight:600; font-style:italic; color:#fff; line-height:1.3; margin-bottom:8px; }
+  .cta-final p { font-family:var(--font-mono); font-size:11px; letter-spacing:.06em; color:#FBEEE4; }
+
+  .refs { list-style:none; counter-reset:r; display:grid; gap:7px; }
+  .refs li { counter-increment:r; font-size:11.5px; color:var(--ink-muted); line-height:1.5; display:flex; gap:8px; }
+  .refs li::before { content:counter(r); font-family:var(--font-mono); color:var(--terra-texto); min-width:14px; }
+  .refs a { color:var(--ink-soft); }
+
+  footer { text-align:center; padding:28px 20px 40px; font-family:var(--font-mono); font-size:10.5px; color:var(--ink-muted); margin-top:40px; border-top:1px solid var(--line); letter-spacing:.04em; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="logo-wrap">
+    <picture><source srcset="logo-lua-clara.png" media="(prefers-color-scheme: dark)"><img src="logo-lua.png" alt="Lua Leite Nutricionista"></picture>
+  </div>
+  <div class="header-eyebrow">Avaliação do caso · Dezembro 2026</div>
+  <div class="header-title">Um intestino <em>mais tranquilo</em>, passo a passo</div>
+  <div class="header-sub">@lualeitenutri · Online para todo o Brasil · Presencial em Brasília/DF</div>
+</header>
+
+<div class="intro">
+  <div class="intro-saudacao">Olá, Kanandra!</div>
+  <p>Li com calma tudo o que você me mandou: o teste do sopro, as 37 páginas de exames do Sabin e o que você me contou sobre a sua rotina com a comida. Aqui está a minha leitura do seu caso, o que a ciência mais recente diz sobre SII e SIBO, e como eu posso te acompanhar.</p>
+</div>
+
+<div class="chips">
+  <span class="chip terra">SIBO por hidrogênio</span>
+  <span class="chip terra">Síndrome do intestino irritável</span>
+  <span class="chip">Intolerância à lactose</span>
+  <span class="chip">30 anos</span>
+</div>
+
+<!-- ══ RELATO ══ -->
+<div class="sep"><hr></div>
+<div class="secao">
+  <div class="secao-titulo"><span class="eyebrow">01</span><h2>O que você me contou</h2></div>
+  <div class="card">
+    <span class="rotulo">Seu relato</span>
+    <ul class="relato">
+      <li>Muitos gases e distensão abdominal.</li>
+      <li>Diarreia forte e dor de estômago dependendo do que come, principalmente com lactose e comida muito gordurosa.</li>
+      <li>Repolho não cai bem.</li>
+      <li>Whey dá muitos gases, mesmo depois de testar vários tipos.</li>
+      <li>Frutas e verduras em geral você come de tudo.</li>
+    </ul>
+    <span class="rotulo" style="margin-top:16px;">Hoje fora do seu prato</span>
+    <div class="tags">
+      <span class="tag nao">Leite e derivados com lactose</span>
+      <span class="tag nao">Queijo</span>
+      <span class="tag nao">Ovo</span>
+      <span class="tag nao">Quiabo</span>
+      <span class="tag nao">Jiló</span>
+      <span class="tag nao">Carne muito gordurosa</span>
+      <span class="tag nao">Repolho</span>
+      <span class="tag nao">Whey</span>
+    </div>
+  </div>
+  <p class="texto">Esse padrão (gases, distensão e diarreia que pioram com lactose e gordura) combina muito com o que os exames mostraram. E um ponto que eu levo a sério: a sua lista de exclusões já é grande. Por isso o plano vai ser feito para <strong>tirar o mínimo necessário e devolver comida ao seu prato</strong>, e não para restringir ainda mais.</p>
+</div>
+
+<!-- ══ TESTE DO SOPRO ══ -->
+<div class="sep"><hr></div>
+<div class="secao">
+  <div class="secao-titulo"><span class="eyebrow">02</span><h2>O teste do sopro</h2></div>
+  <div class="card">
+    <span class="rotulo">Lactulose · 02/12/2026 · H₂ e CH₄ em ppm</span>
+    <svg class="grafico" viewBox="0 0 560 210" role="img" aria-label="Curva de hidrogênio subindo de 10 para 38 ppm aos 90 minutos; metano estável perto de zero">
+      <g font-family="DM Mono, monospace" font-size="10" fill="#9C8E86">
+        <line x1="48" y1="176" x2="548" y2="176" stroke="#E8DDD4"/>
+        <line x1="48" y1="142.7" x2="548" y2="142.7" stroke="#F2EAE3"/>
+        <line x1="48" y1="109.3" x2="548" y2="109.3" stroke="#F2EAE3"/>
+        <line x1="48" y1="76" x2="548" y2="76" stroke="#F2EAE3"/>
+        <line x1="48" y1="42.7" x2="548" y2="42.7" stroke="#F2EAE3"/>
+        <text x="40" y="179" text-anchor="end">0</text>
+        <text x="40" y="146" text-anchor="end">10</text>
+        <text x="40" y="112" text-anchor="end">20</text>
+        <text x="40" y="79" text-anchor="end">30</text>
+        <text x="40" y="46" text-anchor="end">40</text>
+        <text x="48" y="194" text-anchor="middle">0</text>
+        <text x="110.5" y="194" text-anchor="middle">15</text>
+        <text x="173" y="194" text-anchor="middle">30</text>
+        <text x="235.5" y="194" text-anchor="middle">45</text>
+        <text x="298" y="194" text-anchor="middle">60</text>
+        <text x="360.5" y="194" text-anchor="middle">75</text>
+        <text x="423" y="194" text-anchor="middle">90</text>
+        <text x="548" y="194" text-anchor="middle">120 min</text>
+      </g>
+      <!-- limite: basal + 20 ppm até 90 min -->
+      <rect x="48" y="20" width="375" height="156" fill="#DAE5D5" opacity=".25"/>
+      <line x1="48" y1="76" x2="423" y2="76" stroke="#8A9E7F" stroke-width="1.5" stroke-dasharray="5 4"/>
+      <line x1="423" y1="20" x2="423" y2="176" stroke="#8A9E7F" stroke-width="1" stroke-dasharray="3 4"/>
+      <text x="54" y="70" font-family="DM Mono, monospace" font-size="9.5" fill="#5E7354">limite: basal + 20 ppm (30 ppm) até 90 min</text>
+      <!-- metano -->
+      <polyline fill="none" stroke="#B5C7AC" stroke-width="2.5" stroke-linejoin="round" points="48,172.7 110.5,172.7 173,172.7 235.5,176 298,169.3 360.5,172.7 423,169.3 548,172.7"/>
+      <!-- hidrogênio -->
+      <polyline fill="none" stroke="#C4845A" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="48,142.7 110.5,152.7 173,146 235.5,126 298,86 360.5,106 423,49.3 548,42.7"/>
+      <g fill="#C4845A">
+        <circle cx="48" cy="142.7" r="3.5"/><circle cx="110.5" cy="152.7" r="3.5"/><circle cx="173" cy="146" r="3.5"/><circle cx="235.5" cy="126" r="3.5"/><circle cx="298" cy="86" r="3.5"/><circle cx="360.5" cy="106" r="3.5"/><circle cx="548" cy="42.7" r="3.5"/>
+      </g>
+      <circle cx="423" cy="49.3" r="6" fill="#9A5F38" stroke="#fff" stroke-width="2"/>
+      <text x="410" y="38" text-anchor="end" font-family="DM Mono, monospace" font-size="10.5" fill="#9A5F38" font-weight="500">38 ppm · +28</text>
+    </svg>
+    <div class="legenda">
+      <span><i style="background:#C4845A"></i>Hidrogênio (H₂)</span>
+      <span><i style="background:#B5C7AC"></i>Metano (CH₄)</span>
+      <span><i style="background:#8A9E7F;height:2px"></i>Ponto de corte</span>
+    </div>
+    <div class="scroll-x">
+    <table class="tabela-sopro">
+      <tr><th>min</th><th>0</th><th>15</th><th>30</th><th>45</th><th>60</th><th>75</th><th>90</th><th>120</th></tr>
+      <tr><td>H₂</td><td>10</td><td>7</td><td>9</td><td>15</td><td>27</td><td>21</td><td class="alto">38</td><td>40</td></tr>
+      <tr><td>CH₄</td><td>1</td><td>1</td><td>1</td><td>0</td><td>2</td><td>1</td><td>2</td><td>1</td></tr>
+    </table>
+    </div>
+    <div class="veredito">
+      <div class="ver pos"><b>SIBO positivo</b><span>O hidrogênio subiu 28 ppm acima do basal até os 90 minutos. O critério é subir 20 ou mais.</span></div>
+      <div class="ver neg"><b>IMO negativo</b><span>O metano não passou de 2 ppm. Combina com o seu quadro de diarreia, e não de intestino preso.</span></div>
+    </div>
+  </div>
+  <p class="texto">A subida mais clara do hidrogênio aconteceu entre 75 e 90 minutos. Isso quer dizer que as bactérias fermentaram o açúcar do teste cedo, antes do que seria esperado. É esse gás produzido no intestino que vira distensão, cólica e diarreia no seu dia a dia.</p>
+  <div class="aviso">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+    <div><strong>Um detalhe importante</strong><p>O teste com lactulose também sofre influência da velocidade do intestino. Quem tem diarreia costuma ter trânsito mais rápido, e isso pode antecipar a subida do hidrogênio. Por isso o resultado é lido junto com os sintomas, e o tratamento medicamentoso do SIBO fica com a Dra. Samara. A minha parte é a alimentação que acalma o intestino e evita que o quadro volte.</p></div>
+  </div>
+</div>
+
+<!-- ══ EXAMES ══ -->
+<div class="sep"><hr></div>
+<div class="secao">
+  <div class="secao-titulo"><span class="eyebrow">03</span><h2>Seus exames de sangue e fezes</h2></div>
+  <p class="texto">Coleta de 25 e 26/11/2026 no Sabin. A boa notícia vem primeiro: a maior parte está muito bem, e alguns exames ajudam a descartar coisas que preocupam.</p>
+
+  <div class="grupo">
+    <div class="grupo-head"><h3>Inflamação intestinal</h3><span class="pill ok">Afastada</span></div>
+    <div class="linha"><span class="nome">Calprotectina fecal</span><span class="val">17,5 mcg/g</span><span class="ref">normal &lt; 50</span></div>
+    <div class="linha"><span class="nome">PCR ultrassensível</span><span class="val">0,46 mg/L</span><span class="ref">&lt; 5 · estável desde 2025</span></div>
+    <div class="leitura">A calprotectina normal mostra que <b>não há inflamação ativa na parede do intestino</b>, o que torna doença inflamatória intestinal (como Crohn ou retocolite) bem improvável. Isso reforça o diagnóstico de SII.</div>
+  </div>
+
+  <div class="grupo">
+    <div class="grupo-head"><h3>Doença celíaca</h3><span class="pill ok">Muito improvável</span></div>
+    <div class="linha"><span class="nome">Anti-transglutaminase IgA</span><span class="val">1,5 U/mL</span><span class="ref">não reagente &lt; 7</span></div>
+    <div class="linha"><span class="nome">Anti-gliadina deaminada IgA</span><span class="val">1,3 U/mL</span><span class="ref">não reagente &lt; 7</span></div>
+    <div class="linha"><span class="nome">Anti-gliadina IgG</span><span class="val">0,8 U/mL</span><span class="ref">não reagente &lt; 7</span></div>
+    <div class="linha"><span class="nome">IgA total</span><span class="val at">372 mg/dL</span><span class="ref">adultos 40 a 350</span></div>
+    <div class="linha"><span class="nome">HLA DQ2 / DQ8</span><span class="val">só DQB1*02</span><span class="ref">sem DQA1*05 e sem DQ8</span></div>
+    <div class="leitura">Os anticorpos estão negativos desde 2024, e a IgA total está normal a levemente alta, então o resultado é confiável (a IgA baixa é que poderia esconder um falso negativo). Na genética, você tem só uma das duas partes do DQ2 e nenhuma do DQ8, um perfil de <b>risco baixo</b> para celíaca. Conclusão: <b>não há motivo para cortar glúten por causa de doença celíaca</b>. Se algum alimento com trigo pesar, vamos olhar pelo lado dos FODMAPs, que é outra história. A IgA total um pouco acima da referência isolada não tem significado clínico, mas vale mostrar à Dra. Samara.</div>
+  </div>
+
+  <div class="grupo">
+    <div class="grupo-head"><h3>Coprológico funcional</h3><span class="pill at">Sinal de fermentação</span></div>
+    <div class="linha"><span class="nome">pH das fezes</span><span class="val at">6,0</span><span class="ref">acima de 4 anos: 6,5 a 7,5</span></div>
+    <div class="linha"><span class="nome">Amido</span><span class="val at">Presente</span><span class="ref">esperado: ausente</span></div>
+    <div class="linha"><span class="nome">Gorduras</span><span class="val">Ausente</span><span class="ref">ausente</span></div>
+    <div class="linha"><span class="nome">Muco, sangue, leucócitos</span><span class="val">Ausentes</span><span class="ref">ausentes</span></div>
+    <div class="linha"><span class="nome">Parasitos e leveduras</span><span class="val">Ausentes</span><span class="ref">ausentes</span></div>
+    <div class="leitura">Fezes mais ácidas e com amido sobrando são a assinatura de <b>carboidrato chegando ao intestino sem ser bem digerido e sendo fermentado</b>. Bate direitinho com o SIBO e com os seus gases. Não há gordura nas fezes, então não há sinal de má absorção de gordura. Sem sangue, muco ou parasitas.</div>
+  </div>
+
+  <div class="grupo">
+    <div class="grupo-head"><h3>Vitamina D</h3><span class="pill at">Pede atenção</span></div>
+    <div class="linha"><span class="nome">25-OH vitamina D</span><span class="val at">23 ng/mL</span><span class="ref">desejável &gt; 20 · risco: 30 a 60</span></div>
+    <div class="linha"><span class="nome">Histórico</span><span class="val">31 → 21 → 31 → 23</span><span class="ref">fev/25 a nov/26</span></div>
+    <div class="leitura">Está acima do mínimo geral, mas abaixo da faixa de 30 a 60 que o próprio laudo indica para quem tem condições que mexem com a absorção. Ela oscila e caiu de novo desde maio. Vitamina D baixa é comum na SII, e estudos com suplementação mostram melhora dos sintomas em parte dos pacientes. <b>Vamos ajustar em consulta.</b></div>
+  </div>
+
+  <div class="grupo">
+    <div class="grupo-head"><h3>Ferro, B12 e folato</h3><span class="pill ok">Estoques bons</span></div>
+    <div class="linha"><span class="nome">Ferritina</span><span class="val">91 ng/mL</span><span class="ref">23 a 442</span></div>
+    <div class="linha"><span class="nome">Ferro · saturação</span><span class="val">80 µg/dL · 26%</span><span class="ref">33 a 193 · 16 a 50%</span></div>
+    <div class="linha"><span class="nome">Vitamina B12</span><span class="val">617 pg/mL</span><span class="ref">197 a 771</span></div>
+    <div class="linha"><span class="nome">Ácido fólico</span><span class="val">13,9 ng/mL</span><span class="ref">3,89 a 20</span></div>
+    <div class="linha"><span class="nome">Hemograma</span><span class="val">Normal</span><span class="ref">Hb 14,0 g/dL</span></div>
+    <div class="leitura">O SIBO às vezes rouba B12 e causa anemia. No seu caso isso <b>não aconteceu</b>: B12, folato, ferro e hemograma estão bem. Mesmo comendo pouca carne gordurosa e nada de ovo e queijo, os estoques estão preservados.</div>
+  </div>
+
+  <div class="grupo">
+    <div class="grupo-head"><h3>Metabolismo</h3><span class="pill ok">Ótimo</span></div>
+    <div class="linha"><span class="nome">Glicose · HbA1c</span><span class="val">86 · 5,2%</span><span class="ref">70 a 99 · &lt; 5,7</span></div>
+    <div class="linha"><span class="nome">Insulina · HOMA-IR</span><span class="val">6,7 · 1,4</span><span class="ref">HOMA-IR até 2,7</span></div>
+    <div class="linha"><span class="nome">LDL</span><span class="val">112 mg/dL</span><span class="ref">era 153 em maio</span></div>
+    <div class="linha"><span class="nome">HDL · triglicerídeos</span><span class="val">48 · 65 mg/dL</span><span class="ref">&gt; 40 · &lt; 150</span></div>
+    <div class="linha"><span class="nome">Colesterol total · não HDL</span><span class="val">176 · 127</span><span class="ref">&lt; 190 · &lt; 145</span></div>
+    <div class="leitura">Açúcar e insulina impecáveis. O LDL caiu 41 pontos desde maio e voltou para a faixa de baixo risco. O HDL deu uma baixada (55 → 48), ainda bom, e vamos cuidar dele com gorduras boas que o seu intestino tolera.</div>
+  </div>
+
+  <div class="grupo">
+    <div class="grupo-head"><h3>Fígado, rins e tireoide</h3><span class="pill ok">Normais</span></div>
+    <div class="linha"><span class="nome">TGO · TGP · GGT</span><span class="val">19 · 20 · 23</span><span class="ref">&lt; 32 · &lt; 33 · &lt; 40</span></div>
+    <div class="linha"><span class="nome">Fosfatase alc. · bilirrubinas</span><span class="val">98 · 0,59</span><span class="ref">35 a 104 · até 1,2</span></div>
+    <div class="linha"><span class="nome">Albumina · proteínas totais</span><span class="val">4,5 · 7,7 g/dL</span><span class="ref">3,5 a 5,2 · 6,4 a 8,3</span></div>
+    <div class="linha"><span class="nome">Creatinina · ureia · TFG</span><span class="val">0,75 · 27 · &gt; 90</span><span class="ref">função renal normal</span></div>
+    <div class="linha"><span class="nome">Sódio · potássio · magnésio</span><span class="val">140 · 4,2 · 2,2</span><span class="ref">todos na faixa</span></div>
+    <div class="linha"><span class="nome">TSH · T4 livre</span><span class="val">2,77 · 1,13</span><span class="ref">0,27 a 4,2 · 0,77 a 1,68</span></div>
+    <div class="leitura">A albumina e os eletrólitos normais mostram que a diarreia <b>não está te desidratando nem desnutrindo</b>. A tireoide está na faixa; o TSH vem subindo devagar desde 2025 (1,78 → 2,21 → 2,77), só vale acompanhar nos próximos exames.</div>
+  </div>
+
+  <div class="grupo">
+    <div class="grupo-head"><h3>Hepatites e coagulação</h3><span class="pill at">1 ponto para a médica</span></div>
+    <div class="linha"><span class="nome">Anti-HBs (hepatite B)</span><span class="val">37,9 UI/L</span><span class="ref">protegida ≥ 10</span></div>
+    <div class="linha"><span class="nome">HBsAg · anti-HBc · anti-HCV</span><span class="val">Não reagentes</span><span class="ref">sem infecção</span></div>
+    <div class="linha"><span class="nome">Anti-HAV total (hepatite A)</span><span class="val at">Não reagente</span><span class="ref">sem anticorpos</span></div>
+    <div class="linha"><span class="nome">TAP · INR</span><span class="val">94% · 1,04</span><span class="ref">normal</span></div>
+    <div class="leitura">Você está protegida contra hepatite B e não tem hepatite B nem C. Para hepatite A você <b>não tem anticorpos</b>, ou seja, nunca teve contato nem vacinou. Vale perguntar à Dra. Samara sobre a vacina, já que a hepatite A é transmitida por água e alimentos.</div>
+  </div>
+</div>
+
+<!-- ══ LITERATURA ══ -->
+<div class="sep"><hr></div>
+<div class="secao">
+  <div class="secao-titulo"><span class="eyebrow">04</span><h2>O que a ciência diz hoje</h2></div>
+  <p class="texto">Resumo das diretrizes e revisões mais recentes sobre SII e SIBO, traduzido para o seu caso.</p>
+  <div class="evid">
+    <div class="card">
+      <h3>Como o SIBO é diagnosticado</h3>
+      <p>O consenso norte-americano de testes respiratórios e a diretriz do American College of Gastroenterology consideram positivo um aumento de 20 ppm ou mais de hidrogênio até os 90 minutos, e positivo para metano (IMO) qualquer valor de 10 ppm ou mais. Seu teste preenche o primeiro critério e não o segundo.</p>
+      <p class="fonte">North American Consensus, Am J Gastroenterol 2017 · ACG Clinical Guideline SIBO, 2020</p>
+    </div>
+    <div class="card">
+      <h3>O limite do teste com lactulose</h3>
+      <p>Revisões recentes, como a da Mayo Clinic de 2024, lembram que o teste com lactulose mede em grande parte a velocidade do trânsito, que varia muito entre pessoas. Um estudo de 2025 que refinou o ponto de corte de 20 ppm encontrou boa capacidade de separar quem tem SIBO, mas desempenho menor dentro do grupo com SII. Na prática: o resultado conta, mas sempre junto com sintomas e resposta ao tratamento.</p>
+      <p class="fonte">Mayo Clinic, 2024 · Dahlgren et al., 2025</p>
+    </div>
+    <div class="card">
+      <h3>Dieta com baixo FODMAP, em 3 fases</h3>
+      <p>É hoje a intervenção alimentar com mais evidência na SII, principalmente na forma com diarreia. A Associação Americana de Gastroenterologia orienta 3 fases: restrição por no máximo 4 a 6 semanas, reintrodução dos grupos e personalização. A restrição longa não é recomendada, e o acompanhamento com nutricionista faz parte da orientação.</p>
+      <p class="fonte">AGA Clinical Practice Update, Gastroenterology 2022</p>
+    </div>
+    <div class="card">
+      <h3>Fibra certa, na hora certa</h3>
+      <p>A fibra solúvel melhora os sintomas globais da SII. Já a fibra insolúvel (como farelos) tende a piorar dor e distensão. Isso muda a escolha de cereais, cascas e sementes no seu cardápio.</p>
+      <p class="fonte">AGA Clinical Practice Update, Gastroenterology 2022</p>
+    </div>
+    <div class="card">
+      <h3>Tratamento do SIBO e recaídas</h3>
+      <p>A rifaximina segue como primeira escolha médica, com melhor resultado quando somada a medidas alimentares. A recaída é frequente, por isso a manutenção (alimentação, ritmo das refeições e intervalos entre elas) é tão importante quanto a fase de ataque. A dieta elementar aparece como alternativa em casos selecionados.</p>
+      <p class="fonte">Arq Gastroenterol (consenso brasileiro), 2025 · Curr Infect Dis Rep, 2024 · Intern Emerg Med, 2026</p>
+    </div>
+    <div class="card">
+      <h3>Por que a gordura dispara a diarreia?</h3>
+      <p>Na SII com diarreia, uma parte importante dos casos tem relação com intolerâncias alimentares, outra com a diarreia por ácidos biliares (cerca de 20 a 30%) e outra com alterações da microbiota. A diarreia por ácidos biliares costuma piorar com refeições gordurosas e tem exame e tratamento próprios. Como você relata exatamente esse gatilho, é um ponto bom para conversar com a Dra. Samara.</p>
+      <p class="fonte">Curr Gastroenterol Rep, 2023 · Camilleri &amp; Nurko, 2021 · Diretriz Canadense de diarreia por ácidos biliares</p>
+    </div>
+    <div class="card">
+      <h3>Vitamina D e SII</h3>
+      <p>Metanálises de 2022 a 2025 mostram que repor vitamina D melhora a gravidade dos sintomas e a qualidade de vida em parte dos pacientes com SII, com baixo risco. Os estudos ainda são variados, então ela entra como apoio, e não como tratamento principal.</p>
+      <p class="fonte">J Gastroenterol Hepatol, 2022 · Nutrition Journal, 2022 · Adv Clin Exp Med, 2025</p>
+    </div>
+    <div class="card">
+      <h3>Intestino e cérebro conversam</h3>
+      <p>A SII é classificada como um distúrbio da interação intestino-cérebro. A diretriz do ACG sugere terapia psicológica focada no intestino para os sintomas globais. Estresse, ansiedade e a relação com a comida entram no cuidado, e essa é uma área que eu trabalho no comportamento alimentar.</p>
+      <p class="fonte">ACG Clinical Guideline IBS, 2021 · Black &amp; Ford, 2025</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CONDUTA ══ -->
+<div class="sep"><hr></div>
+<div class="secao">
+  <div class="secao-titulo"><span class="eyebrow">05</span><h2>Como eu vou conduzir</h2></div>
+  <div class="fases">
+    <div class="fase"><span class="n">Fase 1</span><h4>Acalmar</h4><div class="dur">4 a 6 semanas</div><p>Baixo FODMAP adaptado à sua lista, sem lactose, gordura moderada e fracionada, proteínas que você tolera bem. Alinhado ao tratamento da Dra. Samara.</p></div>
+    <div class="fase"><span class="n">Fase 2</span><h4>Testar</h4><div class="dur">6 a 8 semanas</div><p>Reintrodução guiada, um grupo de cada vez, para descobrir o que realmente te faz mal e o que pode voltar ao prato.</p></div>
+    <div class="fase"><span class="n">Fase 3</span><h4>Liberar</h4><div class="dur">contínuo</div><p>Cardápio personalizado, o mais variado possível, com estratégias para evitar a volta do SIBO e cuidar da vitamina D e do HDL.</p></div>
+  </div>
+  <div class="card" style="margin-top:12px;">
+    <span class="rotulo">Na prática, vamos trabalhar</span>
+    <ul class="lista-check">
+      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Fontes de proteína que não dão gases, já que ovo, queijo e whey estão fora</li>
+      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Quanto de gordura por refeição o seu intestino aguenta sem diarreia</li>
+      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Escolha das frutas e verduras pelo teor de FODMAP, sem tirar a variedade que você já tem</li>
+      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Fibra solúvel no lugar da insolúvel, e ritmo das refeições</li>
+      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Protocolo de suplementação, incluindo a vitamina D</li>
+    </ul>
+  </div>
+  <div class="aviso terra">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+    <div><strong>Para levar à Dra. Samara</strong><p>Tratamento do SIBO · investigar diarreia por ácidos biliares (piora com gordura) · vacina da hepatite A · IgA total levemente acima da referência.</p></div>
+  </div>
+</div>
+
+<!-- ══ PLANOS ══ -->
+<div class="sep"><hr></div>
+<div class="secao">
+  <div class="secao-titulo"><span class="eyebrow">06</span><h2>Planos de acompanhamento</h2></div>
+  <p class="texto">As 3 fases levam cerca de 3 meses para serem bem feitas. O semestral dá tempo de passar por todas e ainda acompanhar a manutenção, que é quando o SIBO costuma voltar.</p>
+  <div class="planos-grid">
+    <div class="card-plano">
+      <div class="card-nome">Trimestral</div>
+      <div class="card-sub">3 meses</div>
+      <div class="card-preco">R$ 960</div>
+      <div class="card-preco-mes">R$ 320/mês</div>
+      <div class="card-divider"></div>
+      <ul class="card-bullets">
+        <li>3 consultas (1/mês)</li>
+        <li>Fases 1 e 2 do protocolo</li>
+        <li>Cardápio personalizado</li>
+        <li>Protocolo de suplementação</li>
+        <li>Suporte via WhatsApp</li>
+      </ul>
+      <span class="btn-pag">Link em breve</span>
+    </div>
+    <div class="card-plano destaque">
+      <div class="badge-rec">Recomendado</div>
+      <div class="card-nome">Semestral</div>
+      <div class="card-sub">6 meses · protocolo completo</div>
+      <div class="card-preco">R$ 1.720</div>
+      <div class="card-preco-mes">R$ 286,67/mês</div>
+      <div class="card-divider"></div>
+      <ul class="card-bullets">
+        <li>6 consultas (1/mês)</li>
+        <li>As 3 fases do protocolo</li>
+        <li>Reintrodução guiada</li>
+        <li>Cardápio personalizado</li>
+        <li>Protocolo de suplementação</li>
+        <li>Suporte via WhatsApp</li>
+        <li>Reavaliação de exames</li>
+        <li>Relatório de evolução</li>
+      </ul>
+      <span class="btn-pag">Link em breve</span>
+    </div>
+    <div class="card-plano">
+      <div class="card-nome">Anual</div>
+      <div class="card-sub">12 meses · melhor custo</div>
+      <div class="card-preco">R$ 2.990</div>
+      <div class="card-preco-mes">R$ 249/mês</div>
+      <div class="card-divider"></div>
+      <ul class="card-bullets">
+        <li>12 consultas (1/mês)</li>
+        <li>Protocolo completo e manutenção</li>
+        <li>Cardápio personalizado</li>
+        <li>Protocolo de suplementação</li>
+        <li>Suporte via WhatsApp</li>
+        <li>Reavaliação de exames</li>
+        <li>Relatório semestral</li>
+        <li>Pedido de exames incluso</li>
+      </ul>
+      <span class="btn-pag">Link em breve</span>
+    </div>
+  </div>
+  <div class="card-avulsa">
+    <div><h3>Consulta avulsa</h3><p>Sem compromisso · agenda sob demanda</p></div>
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+      <div class="avulsa-preco">R$ 380</div>
+      <span class="btn-pag" style="min-width:112px;">Link em breve</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══ PASSOS ══ -->
+<div class="sep"><hr></div>
+<div class="secao">
+  <div class="secao-titulo"><span class="eyebrow">07</span><h2>Como começar</h2></div>
+  <div class="passos">
+    <div class="passo"><div class="passo-num">1</div><div><h4>Escolha o plano</h4><p>Veja qual opção faz mais sentido para a sua rotina e o seu momento.</p></div></div>
+    <div class="passo"><div class="passo-num">2</div><div><h4>Me avise</h4><p>Me mande uma mensagem confirmando e combinamos a primeira consulta.</p></div></div>
+    <div class="passo"><div class="passo-num">3</div><div><h4>Diário de sintomas</h4><p>Antes da consulta, anote por 3 a 5 dias o que comeu e como o intestino reagiu. Isso acelera muito o ajuste.</p></div></div>
+    <div class="passo"><div class="passo-num">4</div><div><h4>Começamos!</h4><p>Na consulta montamos a Fase 1, o cardápio e a suplementação, já alinhados com o que a Dra. Samara decidir.</p></div></div>
+  </div>
+</div>
+
+<div style="padding:0 20px;">
+  <div class="cta-final">
+    <h2>"Comer bem é cuidar de si."</h2>
+    <p>@LUALEITENUTRI · CRN/DF 16507 · NUTRIÇÃO PARA MENTES DIVERSAS</p>
+  </div>
+</div>
+
+<!-- ══ REFERÊNCIAS ══ -->
+<div class="secao" style="margin-top:40px;">
+  <div class="secao-titulo"><span class="eyebrow">Fontes</span><h2>Referências</h2></div>
+  <ol class="refs">
+    <li><span>Rezaie A et al. Hydrogen and methane-based breath testing in gastrointestinal disorders: the North American Consensus. Am J Gastroenterol, 2017. <a href="https://pubmed.ncbi.nlm.nih.gov/28323273/">PubMed</a></span></li>
+    <li><span>Pimentel M et al. ACG Clinical Guideline: Small Intestinal Bacterial Overgrowth. Am J Gastroenterol, 2020.</span></li>
+    <li><span>Mayo Clinic. An updated appraisal of the SIBO hypothesis and the limits of breath testing, 2024. <a href="https://www.mayoclinic.org/medical-professionals/news/an-updated-appraisal-of-the-sibo-hypothesis-and-the-limits-of-breath-testing/mac-20574581">link</a></span></li>
+    <li><span>Dahlgren A et al. Refined lactulose hydrogen breath test for SIBO subgrouping IBS, 2025. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12453922">PMC</a></span></li>
+    <li><span>Chey WD et al. AGA Clinical Practice Update on the Role of Diet in IBS. Gastroenterology, 2022;162(6):1737-45.</span></li>
+    <li><span>Lacy BE et al. ACG Clinical Guideline: Management of IBS. Am J Gastroenterol, 2021;116(1):17-44. <a href="https://pubmed.ncbi.nlm.nih.gov/33315591/">PubMed</a></span></li>
+    <li><span>Black CJ, Ford AC. An evidence-based update on the diagnosis and management of IBS. Expert Rev Gastroenterol Hepatol, 2025.</span></li>
+    <li><span>SIBO: revisão com foco no sistema de saúde brasileiro. Arq Gastroenterol, 2025. <a href="https://www.scielo.br/j/ag/a/c9QqsJxzW9xNJxDPN5sL8ck/?lang=en">SciELO</a></span></li>
+    <li><span>SIBO: pathophysiology, diagnosis and management. Curr Infect Dis Rep, 2024. <a href="https://link.springer.com/article/10.1007/s11908-024-00847-7">link</a></span></li>
+    <li><span>SIBO in IBS: targeted antimicrobial and dietary strategies. Intern Emerg Med, 2026. <a href="https://link.springer.com/10.1007/s11739-026-04418-7">link</a></span></li>
+    <li><span>Getting the BS out of IBS-D. Curr Gastroenterol Rep, 2023 · Camilleri M, Nurko S. Bile acid diarrhea in adults and adolescents, 2021 · Canadian Association of Gastroenterology, guideline on bile acid diarrhea.</span></li>
+    <li><span>Vitamin D supplementation for IBS: metanálises em J Gastroenterol Hepatol 2022, Nutrition Journal 2022 e Adv Clin Exp Med 2025.</span></li>
+    <li><span>ARUP Laboratories. HLA-DQ in celiac disease: risco por genótipo (DQB1*02 sem DQA1*05 = risco baixo).</span></li>
+  </ol>
+  <p class="texto" style="font-size:12px;margin-top:14px;color:var(--ink-muted);">Esta avaliação é nutricional e complementa, sem substituir, a conduta da sua médica.</p>
+</div>
+
+<footer>
+  Lua Leite · CRN/DF 16507 · @lualeitenutri · Nutrição para Mentes Diversas
+</footer>
+
+</body>
+</html>
