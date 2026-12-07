@@ -41,6 +41,7 @@
   .guia ol{padding:0 0 16px 18px;display:grid;gap:7px}
   .guia li{font-size:14px;color:var(--ink-soft);line-height:1.5}
   .guia b{color:var(--ink)}
+  .grupo-link{display:block;text-align:center;margin:0 0 16px;padding:11px 16px;border-radius:var(--r-full);background:var(--sage-texto);color:#fff;text-decoration:none;font:500 12px/1 var(--mono);letter-spacing:.03em}
 
   /* NAVEGAÇÃO DE DIA */
   .dnav{display:flex;align-items:center;gap:10px;margin:22px 0 10px}
@@ -151,6 +152,7 @@
       <li>Cada registro vai para a Lua assim que você toca em <b>Salvar</b>. Precisa de internet; se estiver sem, ele fica guardado e vai sozinho quando a conexão voltar.</li>
       <li>Seja sincera e coma como sempre come. Esqueceu na hora? Registre depois, tudo bem!</li>
     </ol>
+    <a class="grupo-link" href="https://chat.whatsapp.com/FFUHyF5TNkP2HqAgHj2Fab" target="_blank" rel="noopener">Entrar no grupo do diário no WhatsApp</a>
   </details>
 
   <div class="dnav">
@@ -201,7 +203,7 @@
 
   <section class="enviar">
     <h2>Resumo no grupo</h2>
-    <p>Cada registro já vai sozinho para a Lua quando você salva. Se quiser, mande também um resumo no nosso grupo do diário.</p>
+    <p>Cada registro já vai sozinho para a Lua quando você salva. Se quiser, mande também um resumo no nosso grupo: o botão copia o resumo e abre o grupo, aí é só colar.</p>
     <span class="lbl" style="color:#FBEEE4">Período</span>
     <div class="chips" id="periodo">
       <button type="button" data-v="1" aria-pressed="true">Hoje</button>
@@ -211,7 +213,7 @@
     <div class="env-acoes">
       <button type="button" class="wpp" id="enviar">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
-        Enviar no WhatsApp
+        Copiar e abrir o grupo
       </button>
       <button type="button" class="copiar" id="copiar">Copiar</button>
     </div>
@@ -402,8 +404,10 @@ function resumo(){
   return algum?L.join('\n').trim():'';
 }
 function status(t){const s=$('#status');s.textContent=t;setTimeout(()=>{if(s.textContent===t)s.textContent=''},4000)}
-$('#enviar').addEventListener('click',()=>{const t=resumo();if(!t){status('Nenhum registro nesse período.');return}
-  window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')});
+const GRUPO='https://chat.whatsapp.com/FFUHyF5TNkP2HqAgHj2Fab';
+$('#enviar').addEventListener('click',async()=>{const t=resumo();if(!t){status('Nenhum registro nesse período.');return}
+  try{await navigator.clipboard.writeText(t);status('Resumo copiado. Cole no grupo.')}catch(e){status('Abra o grupo e use o botão Copiar.')}
+  window.open(GRUPO,'_blank')});
 $('#copiar').addEventListener('click',async()=>{const t=resumo();if(!t){status('Nenhum registro nesse período.');return}
   try{await navigator.clipboard.writeText(t);status('Resumo copiado. É só colar no grupo.')}catch(e){status('Não consegui copiar neste navegador.')}});
 
