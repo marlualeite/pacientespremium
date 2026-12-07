@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FAF6F0">
+<title>Diário alimentar · Kanandra · Lua Leite Nutricionista</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* ── DESIGN SYSTEM · LUA LEITE v2.0 ── */
+  :root{
+    --terra:#C4845A;--terra-light:#D9A07E;--terra-muted:#EDD5C2;--terra-texto:#9A5F38;
+    --sage:#8A9E7F;--sage-light:#B5C7AC;--sage-muted:#DAE5D5;--sage-texto:#5E7354;
+    --creme:#FAF6F0;--white:#FFFFFF;--line:#E8DDD4;
+    --ink:#2C2420;--ink-soft:#5C4F48;--ink-muted:#9C8E86;
+    --sombra:0 2px 16px rgba(44,36,32,.08);
+    --r-sm:6px;--r-md:12px;--r-full:999px;
+    --display:'Cormorant Garamond',serif;--body:'DM Sans',sans-serif;--mono:'DM Mono',monospace;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--body);background:var(--creme);color:var(--ink);-webkit-font-smoothing:antialiased;padding-bottom:110px}
+  button,input,textarea{font:inherit;color:inherit}
+  button{cursor:pointer}
+  .wrap{max-width:600px;margin:0 auto;padding:0 18px}
+
+  header{text-align:center;padding:26px 18px 20px;border-bottom:1px solid var(--line)}
+  header img{height:56px;width:auto;margin-bottom:14px}
+  .eyebrow{font:500 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:8px}
+  h1{font:600 clamp(26px,7vw,34px)/1.15 var(--display)}
+  h1 em{font-style:italic;color:var(--terra)}
+
+  /* COMO USAR */
+  details.guia{background:var(--sage-muted);border-radius:var(--r-md);margin:20px 0 0;padding:0 18px}
+  details.guia summary{list-style:none;cursor:pointer;padding:14px 0;display:flex;justify-content:space-between;align-items:center;font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--sage-texto)}
+  details.guia summary::-webkit-details-marker{display:none}
+  details.guia summary::after{content:'+';font-size:18px}
+  details.guia[open] summary::after{content:'–'}
+  .guia ol{padding:0 0 16px 18px;display:grid;gap:7px}
+  .guia li{font-size:14px;color:var(--ink-soft);line-height:1.5}
+  .guia b{color:var(--ink)}
+
+  /* NAVEGAÇÃO DE DIA */
+  .dnav{display:flex;align-items:center;gap:10px;margin:22px 0 10px}
+  .dnav button{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--white);font-size:20px;color:var(--terra-texto);flex:none}
+  .dnav button:disabled{opacity:.35;cursor:default}
+  .dday{flex:1;text-align:center}
+  .dday b{display:block;font:700 21px/1.2 var(--display);text-transform:capitalize}
+  .dday small{font:400 11px/1 var(--mono);color:var(--ink-muted)}
+  .semana{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:8px}
+  .semana button{border:1.5px solid var(--line);background:var(--white);border-radius:var(--r-md);padding:7px 0 6px;font:500 11px/1.2 var(--mono);color:var(--ink-muted);text-transform:uppercase}
+  .semana button i{display:block;font-style:normal;font-size:15px;color:var(--ink);margin-top:2px}
+  .semana button.cur{background:var(--terra);border-color:var(--terra);color:#FBEEE4}
+  .semana button.cur i{color:#fff}
+  .semana button.tem::after{content:'';display:block;width:5px;height:5px;border-radius:50%;background:var(--sage);margin:4px auto 0}
+  .semana button.cur.tem::after{background:#fff}
+
+  /* BLOCOS */
+  .bloco{background:var(--white);border:1.5px solid var(--line);border-radius:var(--r-md);box-shadow:var(--sombra);margin-top:14px;overflow:hidden}
+  .bhead{display:flex;align-items:center;gap:10px;padding:14px 16px}
+  .bhead svg{color:var(--terra);flex:none}
+  .bhead h2{font:700 20px/1.1 var(--display);flex:1}
+  .bhead small{font:400 10.5px/1 var(--mono);color:var(--ink-muted)}
+  .add{border:none;background:var(--terra-muted);color:var(--terra-texto);border-radius:var(--r-full);padding:8px 14px;font:500 11px/1 var(--mono);letter-spacing:.04em;white-space:nowrap}
+  .add.on{background:var(--line);color:var(--ink-muted)}
+
+  .lista{border-top:1px solid var(--line)}
+  .lista:empty{display:none}
+  .item{display:flex;gap:12px;padding:12px 16px;border-bottom:1px solid #F2EAE3;align-items:flex-start}
+  .item:last-child{border-bottom:none}
+  .hora{font:500 11.5px/1 var(--mono);background:var(--creme);color:var(--terra-texto);border-radius:var(--r-full);padding:5px 9px;flex:none;margin-top:1px}
+  .item .txt{flex:1;font-size:14px;line-height:1.45;color:var(--ink-soft);min-width:0;overflow-wrap:anywhere}
+  .item .txt b{color:var(--ink);font-weight:600}
+  .item img{width:64px;height:64px;object-fit:cover;border-radius:var(--r-sm);flex:none}
+  .del{border:none;background:none;color:var(--ink-muted);font:400 11px/1 var(--mono);padding:4px 2px;flex:none}
+  .del.sure{color:#B04A2E;font-weight:500}
+  .sync{display:block;font:400 10px/1 var(--mono);color:var(--sage-texto);margin-top:5px}
+  .sync.pend{color:var(--terra-texto)}
+  .vazio{padding:0 16px 14px;font-size:13px;color:var(--ink-muted)}
+
+  /* FORMULÁRIOS */
+  .form{border-top:1px solid var(--line);background:#FCF9F5;padding:14px 16px 16px;display:grid;gap:14px}
+  .campo label,.lbl{display:block;font:500 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-muted);margin-bottom:7px}
+  input[type=time],input[type=text],textarea{width:100%;border:1.5px solid var(--line);border-radius:var(--r-sm);background:var(--white);padding:10px 12px;font-size:15px}
+  input[type=time]{width:auto;min-width:120px}
+  textarea{min-height:76px;resize:vertical;line-height:1.45}
+  input:focus,textarea:focus{outline:none;border-color:var(--terra-light)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chips button{border:1.5px solid var(--line);background:var(--white);border-radius:var(--r-full);padding:7px 12px;font-size:13px;color:var(--ink-soft)}
+  .chips button[aria-pressed=true]{background:var(--terra);border-color:var(--terra);color:#fff}
+  .rng{display:flex;align-items:center;gap:12px}
+  .rng input{flex:1;accent-color:var(--terra);height:28px}
+  .rng output{font:500 15px/1 var(--mono);color:var(--terra-texto);min-width:22px;text-align:right}
+  .rng-ex{display:flex;justify-content:space-between;font:400 10px/1 var(--mono);color:var(--ink-muted);margin-top:2px;padding-right:34px}
+  .bristol{display:grid;gap:6px}
+  .bristol button{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);background:var(--white);border-radius:var(--r-md);padding:8px 12px;text-align:left;font-size:13.5px;color:var(--ink-soft)}
+  .bristol button span{width:26px;height:26px;border-radius:50%;background:var(--creme);display:flex;align-items:center;justify-content:center;font:500 12px/1 var(--mono);color:var(--terra-texto);flex:none}
+  .bristol button.ideal span{background:var(--sage-muted);color:var(--sage-texto)}
+  .bristol button[aria-pressed=true]{border-color:var(--terra);background:#FBF1EA}
+  .bristol button[aria-pressed=true] span{background:var(--terra);color:#fff}
+  .foto{display:flex;align-items:center;gap:12px}
+  .foto img{width:72px;height:72px;object-fit:cover;border-radius:var(--r-sm)}
+  .btn2{border:1.5px solid var(--line);background:var(--white);border-radius:var(--r-full);padding:9px 14px;font:500 11px/1 var(--mono);color:var(--ink-soft)}
+  .acoes{display:flex;gap:8px;justify-content:flex-end}
+  .salvar{border:none;background:var(--terra);color:#fff;border-radius:var(--r-full);padding:11px 22px;font:500 12px/1 var(--mono);letter-spacing:.04em}
+  .cancelar{border:none;background:none;color:var(--ink-muted);font:400 12px/1 var(--mono);padding:11px 8px}
+  .erro{font-size:12.5px;color:#B04A2E}
+
+  .dia{padding:0 16px 16px;display:grid;gap:14px;border-top:1px solid var(--line);padding-top:14px}
+
+  /* ENVIAR */
+  .enviar{background:var(--terra);border-radius:16px;padding:22px 20px;margin-top:22px;color:#fff}
+  .enviar h2{font:600 italic 23px/1.2 var(--display);margin-bottom:6px}
+  .enviar p{font-size:13.5px;line-height:1.5;color:#FBEEE4;margin-bottom:14px}
+  .enviar .chips button{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.35);color:#fff}
+  .enviar .chips button[aria-pressed=true]{background:#fff;color:var(--terra-texto);border-color:#fff}
+  .env-acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .wpp{border:none;background:#fff;color:var(--terra-texto);border-radius:var(--r-full);padding:12px 18px;font:500 12px/1 var(--mono);letter-spacing:.03em;display:inline-flex;align-items:center;gap:8px}
+  .copiar{border:1.5px solid rgba(255,255,255,.5);background:none;color:#fff;border-radius:var(--r-full);padding:11px 16px;font:500 12px/1 var(--mono)}
+  .status{display:block;font:400 11px/1.4 var(--mono);color:#FBEEE4;margin-top:10px;min-height:15px}
+  .nota-priv{font-size:12px;color:var(--ink-muted);text-align:center;line-height:1.5;margin-top:16px}
+
+  footer{text-align:center;padding:26px 18px 0;margin-top:30px;border-top:1px solid var(--line);font:400 10.5px/1.6 var(--mono);color:var(--ink-muted);letter-spacing:.04em}
+
+  /* BARRA FIXA */
+  .barra{position:fixed;left:0;right:0;bottom:0;background:rgba(250,246,240,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+  .barra .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0}
+  .barra button{border:none;border-radius:var(--r-md);background:var(--white);box-shadow:var(--sombra);padding:9px 4px 8px;font:500 10.5px/1.2 var(--mono);color:var(--ink-soft);display:flex;flex-direction:column;align-items:center;gap:4px}
+  .barra button svg{color:var(--terra)}
+</style>
+</head>
+<body>
+
+<header>
+  <picture><source srcset="logo-lua-clara.png" media="(prefers-color-scheme: dark)"><img src="logo-lua.png" alt="Lua Leite Nutricionista"></picture>
+  <div class="eyebrow">Kanandra · Diário alimentar</div>
+  <h1>O que eu comi e <em>como meu intestino reagiu</em></h1>
+</header>
+
+<main class="wrap">
+
+  <details class="guia" open>
+    <summary>Como usar</summary>
+    <ol>
+      <li><b>A cada refeição</b>, registre o horário e o que comeu, com temperos, molhos e bebidas. A foto é opcional.</li>
+      <li><b>Quando o intestino reagir</b> (gases, barriga estufada, dor), registre na hora, de 0 a 10.</li>
+      <li><b>Quando for ao banheiro</b>, marque como estavam as fezes, de 1 a 7.</li>
+      <li>No fim do dia, preencha <b>como foi o dia</b>: estresse, sono e menstruação.</li>
+      <li>Cada registro vai para a Lua assim que você toca em <b>Salvar</b>. Precisa de internet; se estiver sem, ele fica guardado e vai sozinho quando a conexão voltar.</li>
+      <li>Seja sincera e coma como sempre come. Esqueceu na hora? Registre depois, tudo bem!</li>
+    </ol>
+  </details>
+
+  <div class="dnav">
+    <button type="button" id="prev" aria-label="Dia anterior">‹</button>
+    <div class="dday"><b id="dlabel"></b><small id="dsum"></small></div>
+    <button type="button" id="next" aria-label="Próximo dia">›</button>
+  </div>
+  <div class="semana" id="semana"></div>
+
+  <section class="bloco" id="b-meal">
+    <div class="bhead">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+      <h2>Refeições</h2>
+      <button type="button" class="add" data-open="meal">+ Refeição</button>
+    </div>
+    <div class="formslot"></div>
+    <div class="lista"></div>
+  </section>
+
+  <section class="bloco" id="b-sint">
+    <div class="bhead">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/></svg>
+      <h2>Sintomas</h2>
+      <button type="button" class="add" data-open="sint">+ Sintoma</button>
+    </div>
+    <div class="formslot"></div>
+    <div class="lista"></div>
+  </section>
+
+  <section class="bloco" id="b-ban">
+    <div class="bhead">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      <h2>Banheiro</h2>
+      <button type="button" class="add" data-open="ban">+ Registro</button>
+    </div>
+    <div class="formslot"></div>
+    <div class="lista"></div>
+  </section>
+
+  <section class="bloco" id="b-dia">
+    <div class="bhead">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+      <h2>Como foi o dia</h2>
+      <small id="dia-ok"></small>
+    </div>
+    <div class="dia" id="dia"></div>
+  </section>
+
+  <section class="enviar">
+    <h2>Resumo no grupo</h2>
+    <p>Cada registro já vai sozinho para a Lua quando você salva. Se quiser, mande também um resumo no nosso grupo do diário.</p>
+    <span class="lbl" style="color:#FBEEE4">Período</span>
+    <div class="chips" id="periodo">
+      <button type="button" data-v="1" aria-pressed="true">Hoje</button>
+      <button type="button" data-v="3" aria-pressed="false">3 dias</button>
+      <button type="button" data-v="7" aria-pressed="false">7 dias</button>
+    </div>
+    <div class="env-acoes">
+      <button type="button" class="wpp" id="enviar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+        Enviar no WhatsApp
+      </button>
+      <button type="button" class="copiar" id="copiar">Copiar</button>
+    </div>
+    <span class="status" id="status" role="status"></span>
+  </section>
+
+  <p class="nota-priv">Os registros ficam neste celular e são enviados para a Lua. Use sempre o mesmo navegador e não limpe os dados do site.</p>
+</main>
+
+<footer>Lua Leite · CRN/DF 16507 · @lualeitenutri<br>Nutrição para Mentes Diversas</footer>
+
+<nav class="barra" aria-label="Registro rápido">
+  <div class="wrap">
+    <button type="button" data-open="meal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>Comi</button>
+    <button type="button" data-open="sint"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2"/><path d="M9.6 4.6A2 2 0 1 1 11 8H2"/><path d="M12.6 19.4A2 2 0 1 0 14 16H2"/></svg>Sintoma</button>
+    <button type="button" data-open="ban"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Banheiro</button>
+  </div>
+</nav>
+
+<input type="file" id="file" accept="image/*" capture="environment" hidden>
+
+<script>
+(function(){
+const TIPOS=['Café da manhã','Lanche da manhã','Almoço','Lanche da tarde','Jantar','Ceia','Beliscou'];
+const BRISTOL=[[1,'Bolinhas duras, separadas'],[2,'Duras e encaroçadas'],[3,'Formadas, com rachaduras'],[4,'Lisas e macias'],[5,'Pedaços moles'],[6,'Pastosas'],[7,'Líquidas']];
+const SONO=['Bom','Regular','Ruim'];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=dk(new Date());
+const agora=()=>new Date().toTimeString().slice(0,5);
+const shift=(d,n)=>{const[y,m,a]=d.split('-').map(Number);const x=new Date(y,m-1,a);x.setDate(x.getDate()+n);return dk(x)};
+const dObj=d=>{const[y,m,a]=d.split('-').map(Number);return new Date(y,m-1,a)};
+const label=d=>{const s=dObj(d).toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'2-digit'});return d===today?'Hoje · '+s:s};
+const curto=d=>dObj(d).toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit'}).replace('.','');
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+
+let cur=today,aberto=null,draft={},mem={},db=null,periodo=1;
+
+/* armazenamento: IndexedDB com memória de reserva */
+function openDB(){return new Promise(r=>{try{const q=indexedDB.open('diario-kanandra',1);q.onupgradeneeded=()=>q.result.createObjectStore('d');q.onsuccess=()=>{db=q.result;r()};q.onerror=()=>r()}catch(e){r()}})}
+function loadAll(){return new Promise(r=>{if(!db)return r();try{const c=db.transaction('d').objectStore('d').openCursor();c.onsuccess=()=>{const x=c.result;if(x){mem[x.key]=x.value;x.continue()}else r()};c.onerror=()=>r()}catch(e){r()}})}
+function dia(d){return mem[d]||(mem[d]={meal:[],sint:[],ban:[],dia:{}})}
+function salvar(d){if(!db)return;try{db.transaction('d','readwrite').objectStore('d').put(mem[d],d)}catch(e){}}
+const total=d=>{const x=mem[d];if(!x)return 0;return x.meal.length+x.sint.length+x.ban.length+(Object.values(x.dia).some(v=>v!==undefined&&v!=='')?1:0)};
+
+/* render */
+function chips(f,opts,val){return '<div class="chips" data-f="'+f+'">'+opts.map(o=>'<button type="button" data-v="'+esc(o)+'" aria-pressed="'+(val===o)+'">'+esc(o)+'</button>').join('')+'</div>'}
+function rng(f,val,ex){return '<div class="rng"><input type="range" min="0" max="10" step="1" data-f="'+f+'" value="'+(val??0)+'"><output>'+(val??0)+'</output></div>'+(ex?'<div class="rng-ex"><span>'+ex[0]+'</span><span>'+ex[1]+'</span></div>':'')}
+
+function formHTML(t){
+  const h='<div class="campo"><label>Horário</label><input type="time" data-f="hora" value="'+esc(draft.hora)+'"></div>';
+  let b='';
+  if(t==='meal'){
+    b='<div class="campo"><span class="lbl">Refeição</span>'+chips('tipo',TIPOS,draft.tipo)+'</div>'+h
+     +'<div class="campo"><label>O que comeu e bebeu</label><textarea data-f="oque" placeholder="Ex.: arroz, feijão, frango grelhado, salada de alface e tomate, suco de laranja">'+esc(draft.oque)+'</textarea></div>'
+     +'<div class="campo"><span class="lbl">Foto (opcional)</span><div class="foto">'+(draft.img?'<img src="'+draft.img+'" alt="Foto da refeição">':'')+'<button type="button" class="btn2" data-act="foto">'+(draft.img?'Trocar foto':'Tirar foto')+'</button>'+(draft.img?'<button type="button" class="cancelar" data-act="semfoto">Tirar</button>':'')+'</div></div>';
+  }else if(t==='sint'){
+    b=h+'<div class="campo"><label>Gases</label>'+rng('gases',draft.gases,['nada','muito'])+'</div>'
+     +'<div class="campo"><label>Barriga estufada</label>'+rng('dist',draft.dist,['nada','muito'])+'</div>'
+     +'<div class="campo"><label>Dor ou cólica</label>'+rng('dor',draft.dor,['nada','muita'])+'</div>'
+     +'<div class="campo"><label>Observação (opcional)</label><input type="text" data-f="nota" maxlength="160" value="'+esc(draft.nota)+'" placeholder="Ex.: dor de estômago, enjoo, azia"></div>';
+  }else{
+    b=h+'<div class="campo"><span class="lbl">Como estavam as fezes</span><div class="bristol">'
+     +BRISTOL.map(([n,t])=>'<button type="button" data-bristol="'+n+'" class="'+(n===4?'ideal':'')+'" aria-pressed="'+(draft.bristol===n)+'"><span>'+n+'</span>'+t+(n===4?' (o ideal)':'')+'</button>').join('')+'</div></div>'
+     +'<div class="campo"><span class="lbl">Teve urgência?</span>'+chips('urg',['Não','Sim'],draft.urg)+'</div>';
+  }
+  return '<div class="form">'+b+'<div class="erro" id="erro"></div><div class="acoes"><button type="button" class="cancelar" data-act="cancelar">Cancelar</button><button type="button" class="salvar" data-act="salvar">Salvar</button></div></div>';
+}
+
+function itemHTML(t,e){
+  let txt='';
+  if(t==='meal')txt='<b>'+esc(e.tipo||'Refeição')+'</b><br>'+esc(e.oque||'(só foto)');
+  else if(t==='sint')txt='Gases <b>'+e.gases+'</b> · Estufada <b>'+e.dist+'</b> · Dor <b>'+e.dor+'</b>'+(e.nota?'<br>'+esc(e.nota):'');
+  else txt='<b>Tipo '+e.bristol+'</b> · '+esc(BRISTOL[e.bristol-1][1].toLowerCase())+(e.urg==='Sim'?'<br>Com urgência':'');
+  return '<div class="item"><span class="hora">'+esc(e.hora||'--:--')+'</span>'+(e.img?'<img src="'+e.img+'" alt="">':'')+'<div class="txt">'+txt+syncTag(e.id)+'</div><button type="button" class="del" data-del="'+e.id+'">apagar</button></div>';
+}
+
+function render(){
+  const x=dia(cur);
+  $('#dlabel').textContent=label(cur);
+  const n=x.meal.length+x.sint.length+x.ban.length;
+  $('#dsum').textContent=n?n+(n>1?' registros':' registro'):'Nenhum registro ainda';
+  $('#next').disabled=cur>=today;
+  const sem=[];for(let i=6;i>=0;i--)sem.push(shift(today,-i));
+  $('#semana').innerHTML=sem.map(d=>{const o=dObj(d);return '<button type="button" data-d="'+d+'" class="'+(d===cur?'cur ':'')+(total(d)?'tem':'')+'">'+o.toLocaleDateString('pt-BR',{weekday:'short'}).slice(0,3)+'<i>'+o.getDate()+'</i></button>'}).join('');
+  ['meal','sint','ban'].forEach(t=>{
+    const sec=$('#b-'+t);
+    sec.querySelector('.formslot').innerHTML=aberto===t?formHTML(t):'';
+    const lst=x[t].slice().sort((a,b)=>(a.hora||'').localeCompare(b.hora||''));
+    sec.querySelector('.lista').innerHTML=lst.map(e=>itemHTML(t,e)).join('');
+    const btn=sec.querySelector('.add');btn.classList.toggle('on',aberto===t);
+  });
+  const dd=x.dia;
+  $('#dia').innerHTML='<div class="campo"><label>Estresse</label>'+rng('estresse',dd.estresse,['tranquila','muito'])+'</div>'
+    +'<div class="campo"><span class="lbl">Sono</span>'+chips('sono',SONO,dd.sono)+'</div>'
+    +'<div class="campo"><span class="lbl">Menstruada</span>'+chips('menstr',['Não','Sim'],dd.menstr)+'</div>'
+    +'<div class="campo"><label>Algo mais do dia (opcional)</label><input type="text" data-f="nota" maxlength="200" value="'+esc(dd.nota)+'" placeholder="Ex.: dia corrido, comi fora, treinei"></div>'
+    +'<div class="acoes"><button type="button" class="salvar" data-act="enviardia">Salvar o dia</button></div>'+syncTag('dia-'+cur);
+  $('#dia-ok').textContent='';
+}
+
+/* abrir formulário */
+function abrir(t){
+  aberto=t;draft={hora:cur===today?agora():''};
+  if(t==='sint'){draft.gases=0;draft.dist=0;draft.dor=0}
+  render();
+  const sec=$('#b-'+t);setTimeout(()=>sec.scrollIntoView({behavior:'smooth',block:'start'}),30);
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;
+  const t=b.dataset.open;if(aberto===t&&b.classList.contains('add')){aberto=null;render();return}abrir(t)});
+
+/* interações nos blocos */
+['meal','sint','ban'].forEach(t=>{
+  const sec=$('#b-'+t);
+  sec.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.del){
+      if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='apagar?';setTimeout(()=>{if(b.isConnected){b.classList.remove('sure');b.textContent='apagar'}},3500);return}
+      const x=dia(cur);const ap=x[t].find(i=>i.id===b.dataset.del);x[t]=x[t].filter(i=>i.id!==b.dataset.del);salvar(cur);
+      if(ap)enfileirar({id:'del-'+ap.id,tipo:'Registro apagado',dia:cur,hora:ap.hora||'',texto:'Ela apagou este registro: '+linha(t,ap)});render();return}
+    if(b.dataset.act==='cancelar'){aberto=null;render();return}
+    if(b.dataset.act==='foto'){$('#file').click();return}
+    if(b.dataset.act==='semfoto'){delete draft.img;render();return}
+    if(b.dataset.bristol){draft.bristol=Number(b.dataset.bristol);sec.querySelectorAll('[data-bristol]').forEach(x=>x.setAttribute('aria-pressed',String(Number(x.dataset.bristol)===draft.bristol)));return}
+    const g=b.closest('.chips');
+    if(g){const f=g.dataset.f;draft[f]=draft[f]===b.dataset.v?undefined:b.dataset.v;g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(draft[f]===x.dataset.v)));return}
+    if(b.dataset.act==='salvar'){
+      const er=sec.querySelector('#erro');
+      if(t==='meal'&&!(draft.oque&&draft.oque.trim())&&!draft.img){er.textContent='Escreva o que comeu ou tire uma foto.';return}
+      if(t==='ban'&&!draft.bristol){er.textContent='Escolha como estavam as fezes.';return}
+      const x=dia(cur);const ent=Object.assign({id:uid()},draft);x[t].push(ent);salvar(cur);
+      enfileirar({id:ent.id,tipo:NOMES[t],dia:cur,hora:ent.hora||'',texto:linha(t,ent),img:ent.img||''});aberto=null;render();
+      status('Registro salvo.');sec.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+  });
+  sec.addEventListener('input',e=>{const el=e.target,f=el.dataset.f;if(!f)return;
+    draft[f]=el.type==='range'?Number(el.value):el.value;if(el.type==='range')el.parentNode.querySelector('output').textContent=el.value});
+});
+
+/* como foi o dia */
+const diaBox=$('#dia');
+diaBox.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.act==='enviardia'){const x=dia(cur);const t=textoDia(x.dia);if(!t){status2('Preencha algum campo do dia.');return}enfileirar({id:'dia-'+cur,tipo:'Como foi o dia',dia:cur,hora:'',texto:t});render();return}
+  const g=b.closest('.chips');if(!g)return;
+  const x=dia(cur),f=g.dataset.f;x.dia[f]=x.dia[f]===b.dataset.v?undefined:b.dataset.v;salvar(cur);
+  g.querySelectorAll('button').forEach(y=>y.setAttribute('aria-pressed',String(x.dia[f]===y.dataset.v)));ok()});
+diaBox.addEventListener('input',e=>{const el=e.target,f=el.dataset.f;if(!f)return;const x=dia(cur);
+  x.dia[f]=el.type==='range'?Number(el.value):el.value;if(el.type==='range')el.parentNode.querySelector('output').textContent=el.value;salvar(cur);ok()});
+function ok(){$('#dia-ok').textContent='salvo';marcarSemana()}
+function marcarSemana(){document.querySelectorAll('#semana button').forEach(b=>b.classList.toggle('tem',!!total(b.dataset.d)))}
+
+/* foto */
+function comprimir(f){return new Promise((res,rej)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const M=900,s=Math.min(1,M/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.75))};im.onerror=()=>{URL.revokeObjectURL(u);rej()};im.src=u})}
+$('#file').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f||aberto!=='meal')return;
+  try{draft.img=await comprimir(f);
+    const sec=$('#b-meal');const keep={};sec.querySelectorAll('.form [data-f]').forEach(el=>{if(el.type!=='range')keep[el.dataset.f]=el.value});Object.assign(draft,keep,{img:draft.img});
+    render()}catch(err){status('Não consegui abrir essa foto.')}});
+
+/* navegação */
+$('#prev').addEventListener('click',()=>{cur=shift(cur,-1);aberto=null;render()});
+$('#next').addEventListener('click',()=>{if(cur<today){cur=shift(cur,1);aberto=null;render()}});
+$('#semana').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=b.dataset.d;aberto=null;render()}});
+
+/* resumo e envio */
+$('#periodo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;periodo=Number(b.dataset.v);
+  $('#periodo').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));render()});
+function dias(){const r=[];for(let i=periodo-1;i>=0;i--)r.push(shift(today,-i));return r}
+function resumo(){
+  const L=['📒 *Diário da Kanandra*'+(periodo===1?' · '+curto(today):' · últimos '+periodo+' dias'),''];
+  let algum=false;
+  dias().forEach(d=>{
+    const x=mem[d];if(!x||!total(d))return;algum=true;
+    if(periodo>1)L.push('*'+curto(d)+'*');
+    const ev=[];
+    x.meal.forEach(e=>ev.push([e.hora,'🍽️ '+(e.hora||'--:--')+' '+(e.tipo||'Refeição')+': '+(e.oque||'(foto)')+(e.img?' 📸':'')]));
+    x.sint.forEach(e=>ev.push([e.hora,'🌪️ '+(e.hora||'--:--')+' gases '+e.gases+' · estufada '+e.dist+' · dor '+e.dor+(e.nota?' · '+e.nota:'')]));
+    x.ban.forEach(e=>ev.push([e.hora,'🚽 '+(e.hora||'--:--')+' tipo '+e.bristol+' ('+BRISTOL[e.bristol-1][1].toLowerCase()+')'+(e.urg==='Sim'?' · com urgência':'')]));
+    ev.sort((a,b)=>(a[0]||'').localeCompare(b[0]||'')).forEach(v=>L.push(v[1]));
+    const dd=x.dia,p=[];
+    if(dd.estresse!==undefined)p.push('estresse '+dd.estresse);
+    if(dd.sono)p.push('sono '+dd.sono.toLowerCase());
+    if(dd.menstr==='Sim')p.push('menstruada');
+    if(dd.nota)p.push(dd.nota);
+    if(p.length)L.push('🌙 Dia: '+p.join(' · '));
+    L.push('');
+  });
+  return algum?L.join('\n').trim():'';
+}
+function status(t){const s=$('#status');s.textContent=t;setTimeout(()=>{if(s.textContent===t)s.textContent=''},4000)}
+$('#enviar').addEventListener('click',()=>{const t=resumo();if(!t){status('Nenhum registro nesse período.');return}
+  window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank')});
+$('#copiar').addEventListener('click',async()=>{const t=resumo();if(!t){status('Nenhum registro nesse período.');return}
+  try{await navigator.clipboard.writeText(t);status('Resumo copiado. É só colar no grupo.')}catch(e){status('Não consegui copiar neste navegador.')}});
+
+
+/* ── envio para o Drive da Lua (Google Apps Script) ── */
+const ENDPOINT='';            // cole aqui a URL do app da Web do Apps Script
+const TOKEN='kanandra-diario';
+const NOMES={meal:'Refeição',sint:'Sintoma',ban:'Banheiro'};
+function linha(t,e){
+  if(t==='meal')return (e.tipo||'Refeição')+': '+(e.oque||'(só foto)');
+  if(t==='sint')return 'Gases '+e.gases+' · barriga estufada '+e.dist+' · dor '+e.dor+(e.nota?' · '+e.nota:'');
+  return 'Fezes tipo '+e.bristol+' ('+BRISTOL[e.bristol-1][1].toLowerCase()+')'+(e.urg==='Sim'?' · com urgência':'');
+}
+function textoDia(dd){const p=[];if(dd.estresse!==undefined)p.push('Estresse '+dd.estresse);if(dd.sono)p.push('sono '+dd.sono.toLowerCase());if(dd.menstr)p.push('menstruada: '+dd.menstr.toLowerCase());if(dd.nota)p.push(dd.nota);return p.join(' · ')}
+let fila=[],enviados={};
+function guardaFila(){mem.__fila=fila;mem.__env=enviados;if(!db)return;try{const st=db.transaction('d','readwrite').objectStore('d');st.put(fila,'__fila');st.put(enviados,'__env')}catch(e){}}
+function syncTag(id){if(!ENDPOINT)return '';if(enviados[id])return '<span class="sync">✓ enviado para a Lua</span>';if(fila.some(f=>f.id===id))return '<span class="sync pend">aguardando internet para enviar</span>';return ''}
+function enfileirar(p){fila=fila.filter(f=>f.id!==p.id);delete enviados[p.id];fila.push(p);guardaFila();enviarFila()}
+let enviando=false;
+async function enviarFila(){
+  if(enviando||!ENDPOINT||!fila.length||!navigator.onLine)return;enviando=true;
+  while(fila.length){const p=fila[0];
+    try{await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({token:TOKEN},p))});
+      fila.shift();enviados[p.id]=1;guardaFila();render()}
+    catch(e){break}}
+  enviando=false;
+}
+function status2(t){status(t)}
+window.addEventListener('online',enviarFila);
+openDB().then(loadAll).then(()=>{fila=mem.__fila||[];enviados=mem.__env||{};render();enviarFila()});
+render();
+})();
+</script>
+</body>
+</html>
