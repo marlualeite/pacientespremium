@@ -236,12 +236,13 @@ footer .cred{font-size:12px;color:var(--texto-meta);max-width:70ch;margin:16px a
 <main>
 <section class="block wrap" id="suplementos">
   <div class="sec" style="border-top:0"><span class="num">01</span><h2>Seus suplementos da semana</h2></div>
-  <p class="lead">Marque cada dia em que tomou. O protocolo de suplementação para o intestino entra aqui depois da nossa consulta.</p>
+  <p class="lead">Marque cada dia em que tomou. A coluna de hoje fica destacada, e na segunda-feira a tabela começa limpa de novo.</p>
   <div class="sup">
     <div class="days" id="days" aria-hidden="true"></div>
     <div id="suprows"></div>
-    <div class="supfoot"><span>Hoje: <b id="cHoje">0 de 2</b></span><span>Na semana: <b id="cSemana">0 de 14</b></span><button type="button" class="btn" id="supreset">Limpar a semana</button></div>
+    <div class="supfoot"><span>Hoje: <b id="cHoje">0 de 11</b></span><span>Na semana: <b id="cSemana">0 de 77</b></span><button type="button" class="btn" id="supreset">Limpar a semana</button></div>
   </div>
+  <p class="aviso"><strong>Receita da Dra. Samara · Fase 02, pós-antibiótico:</strong> começar depois de terminar o antibiótico. Manipular o suficiente para 30 dias. Caso tolere bem, manter uso por 60 dias.</p>
 </section>
 
 <div id="meals"></div>
@@ -250,11 +251,12 @@ footer .cred{font-size:12px;color:var(--texto-meta);max-width:70ch;margin:16px a
   <div class="sec"><span class="num">07</span><h2>O seu dia</h2></div>
   <ul class="day">
     <li><b>6h30</b><span>Acordar</span><small>1 copo de água.</small></li>
-    <li><b>7h</b><span>Café da manhã</span><small>Com o multivitamínico e a biotina.</small></li>
-    <li><b>12h30</b><span>Almoço</span><small>Entre os dois turnos do consultório, com calma.</small></li>
+    <li><b>7h</b><span>Café da manhã</span><small>Com a berberina, o multivitamínico e a biotina.</small></li>
+    <li><b>12h30</b><span>Almoço</span><small>Com a pancreatina e a cápsula de enzimas.</small></li>
     <li><b>16h</b><span>Lanche</span><small>Em dia de treino, 1 hora antes.</small></li>
-    <li><b>19h30</b><span>Jantar</span><small>Na quarta, antes da aula de inglês.</small></li>
-    <li><b>21h30</b><span>Chá da noite</span><small>Hortelã, gengibre ou erva-cidreira.</small></li>
+    <li><b>19h30</b><span>Jantar</span><small>Com a pancreatina e a cápsula de enzimas. Na quarta, antes da aula de inglês.</small></li>
+    <li><b>21h30</b><span>Chá da noite</span><small>Com a berberina da noite. Hortelã, gengibre ou erva-cidreira.</small></li>
+    <li><b>Ao longo do dia</b><span>Glutamina e fibra</span><small>Glutamina 2x e a fibra 1x, cada uma em 1 copo de água.</small></li>
     <li><b>O dia todo</b><span>Água</span><small>2 litros, em goles ao longo do dia. A urina clara mostra que está bom.</small></li>
   </ul>
 </section>
@@ -302,8 +304,17 @@ const G={prot:["Proteína","--g-prot"],carb:["Carboidrato","--g-carb"],leg:["Leg
 
 /* Suplementos: [id, horário (grupo), nome · dose, como tomar] */
 const SUP=[
- ["multi","7h · no café da manhã","Multivitamínico (o que você já usa)","Mantém por enquanto. O protocolo novo entra depois da consulta."],
- ["biotina","7h · no café da manhã","Biotina (o que você já usa)","Mantém por enquanto. Suspenda 3 dias antes de qualquer exame de sangue."]
+ ["berb-m","Manhã · no café da manhã","Berberina 400 mg","Tomar 01 comprimido pela manhã. Cápsulas gastrorresistentes."],
+ ["multi","Manhã · no café da manhã","Multivitamínico (o que você já usa)","Mantém por enquanto."],
+ ["biotina","Manhã · no café da manhã","Biotina (o que você já usa)","Suspenda 3 dias antes de qualquer exame de sangue."],
+ ["glut-1","Ao longo do dia","Glutamina pó · 1ª dose","5 gramas em 1 copo de água."],
+ ["glut-2","Ao longo do dia","Glutamina pó · 2ª dose","5 gramas em 1 copo de água."],
+ ["fibra","Ao longo do dia","Fibregum / Pura Fiber ou Prebiotic","01 scoop em 1 copo de água, 1x ao dia."],
+ ["panc-a","Almoço","Pancreatina 200 mg","Tomar 01 cápsula no almoço. Cápsulas gastrorresistentes."],
+ ["enz-a","Almoço","Bromelina 100 mg + Actinidina P200 240 UI (100 mg) + Alfagalactosidase 400 GALU","Tomar 01 cápsula no almoço. Cápsulas vegetais."],
+ ["panc-j","Jantar","Pancreatina 200 mg","Tomar 01 cápsula no jantar. Cápsulas gastrorresistentes."],
+ ["enz-j","Jantar","Bromelina 100 mg + Actinidina P200 240 UI (100 mg) + Alfagalactosidase 400 GALU","Tomar 01 cápsula no jantar. Cápsulas vegetais."],
+ ["berb-n","Noite","Berberina 400 mg","Tomar 01 comprimido à noite. Cápsulas gastrorresistentes."]
 ];
 
 /* Trocas por grupo */
@@ -317,7 +328,7 @@ const SW={
 };
 
 const MEALS=[
- {id:"cafe",name:"Café da manhã",short:"Café",time:"7h",sw:["prot","carb","fruta","liq"],note:"Deixe frango desfiado e carne moída prontos na geladeira (duram 3 dias): o café fica pronto em 5 minutos. Multivitamínico e biotina aqui.",opts:[
+ {id:"cafe",name:"Café da manhã",short:"Café",time:"7h",sw:["prot","carb","fruta","liq"],note:"Deixe frango desfiado e carne moída prontos na geladeira (duram 3 dias): o café fica pronto em 5 minutos. Berberina, multivitamínico e biotina aqui.",opts:[
   {t:"Tapioca de frango",i:[["carb","Goma de tapioca","2 col. sopa · 30 g"],["prot","Frango desfiado","3 col. sopa · 60 g"],["fruta","Morango","10 unidades"],["liq","Café com leite zero lactose","150 ml"]],tip:"Espalhe a goma na frigideira fria, ligue o fogo médio e espere grudar. Vire, recheie com o frango temperado com azeite de alho e cebolinha."},
   {t:"Cuscuz com carne moída",i:[["carb","Cuscuz de milho","4 col. sopa · 100 g"],["prot","Carne moída (patinho)","3 col. sopa · 60 g"],["fruta","Mamão papaia","1 xícara picada"],["liq","Café com leite zero lactose","150 ml"]],tip:"Hidrate o flocão com água e sal, cozinhe no vapor por 8 minutos e coloque a carne refogada por cima."},
   {t:"Pão sem glúten com patê de frango",i:[["carb","Pão sem glúten (sem inulina)","2 fatias"],["prot","Patê de frango (receita)","3 col. sopa · 70 g"],["leg","Tomate em rodelas","a gosto"],["fruta","Kiwi","2 pequenos"],["liq","Café com leite zero lactose","150 ml"]],tip:"Leia o rótulo do pão: sem inulina, sem FOS e sem fibra de chicória."},
@@ -444,7 +455,8 @@ const SHOP=[
  ["Açougue",["Peito de frango – 1,5 kg","Patinho (bife e moído) – 1 kg"]],
  ["Zero lactose",["Leite zero lactose – 2 L","Iogurte natural zero lactose – 7 un"]],
  ["Mercearia",["Arroz branco","Goma de tapioca – 500 g","Flocão de milho – 500 g","Aveia em flocos – 1 pacote","Biscoito de arroz – 1 pacote","Pão sem glúten (sem inulina)","Macarrão de arroz – 500 g","Pasta de amendoim integral","Chocolate 70% – 1 barra","Azeite extravirgem","Café","Páprica, cúrcuma e orégano"]],
- ["Chás",["Hortelã","Gengibre","Erva-cidreira"]]
+ ["Chás",["Hortelã","Gengibre","Erva-cidreira"]],
+ ["Farmácia (receita da Dra. Samara)",["Berberina 400 mg – manipulada","Glutamina pó – 1 caixa","Fibregum, Pura Fiber ou Prebiotic – 1 caixa","Pancreatina 200 mg – manipulada","Bromelina + Actinidina + Alfagalactosidase – manipulada"]]
 ];
 const SKEY="kanandra-compras";let sh={};try{sh=JSON.parse(localStorage.getItem(SKEY)||"{}")||{}}catch(e){}
 document.getElementById("shop").innerHTML=SHOP.map(([g,its],gi)=>`<div class="swap"><h3>${esc(g)}</h3><ul class="shop">${its.map((x,ii)=>`<li><label><input type="checkbox" data-k="${gi}-${ii}"><span>${esc(x)}</span></label></li>`).join("")}</ul></div>`).join("");
