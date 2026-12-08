@@ -240,7 +240,7 @@ footer .cred{font-size:12px;color:var(--texto-meta);max-width:70ch;margin:16px a
   <div class="sup">
     <div class="days" id="days" aria-hidden="true"></div>
     <div id="suprows"></div>
-    <div class="supfoot"><span>Hoje: <b id="cHoje">0 de 11</b></span><span>Na semana: <b id="cSemana">0 de 77</b></span><button type="button" class="btn" id="supreset">Limpar a semana</button></div>
+    <div class="supfoot"><span>Hoje: <b id="cHoje">0 de 12</b></span><span>Na semana: <b id="cSemana">0 de 84</b></span><button type="button" class="btn" id="supreset">Limpar a semana</button></div>
   </div>
   <p class="aviso"><strong>Receita da Dra. Samara · Fase 02, pós-antibiótico:</strong> começar depois de terminar o antibiótico. Manipular o suficiente para 30 dias. Caso tolere bem, manter uso por 60 dias.</p>
 </section>
@@ -252,7 +252,7 @@ footer .cred{font-size:12px;color:var(--texto-meta);max-width:70ch;margin:16px a
   <ul class="day">
     <li><b>6h30</b><span>Acordar</span><small>1 copo de água.</small></li>
     <li><b>7h</b><span>Café da manhã</span><small>Com a berberina, o multivitamínico e a biotina.</small></li>
-    <li><b>12h30</b><span>Almoço</span><small>Com a pancreatina e a cápsula de enzimas.</small></li>
+    <li><b>12h30</b><span>Almoço</span><small>Com a vitamina D, a pancreatina e a cápsula de enzimas.</small></li>
     <li><b>16h</b><span>Lanche</span><small>Em dia de treino, 1 hora antes.</small></li>
     <li><b>19h30</b><span>Jantar</span><small>Com a pancreatina e a cápsula de enzimas. Na quarta, antes da aula de inglês.</small></li>
     <li><b>21h30</b><span>Chá da noite</span><small>Com a berberina da noite. Hortelã, gengibre ou erva-cidreira.</small></li>
@@ -310,6 +310,7 @@ const SUP=[
  ["glut-1","Ao longo do dia","Glutamina pó · 1ª dose","5 gramas em 1 copo de água."],
  ["glut-2","Ao longo do dia","Glutamina pó · 2ª dose","5 gramas em 1 copo de água."],
  ["fibra","Ao longo do dia","Fibregum / Pura Fiber ou Prebiotic","01 scoop em 1 copo de água, 1x ao dia."],
+ ["vitd","Almoço","Vitamina D3 (Addera D3 ou Sany D) · 2.000 UI","1 por dia, no almoço, junto com a comida."],
  ["panc-a","Almoço","Pancreatina 200 mg","Tomar 01 cápsula no almoço. Cápsulas gastrorresistentes."],
  ["enz-a","Almoço","Bromelina 100 mg + Actinidina P200 240 UI (100 mg) + Alfagalactosidase 400 GALU","Tomar 01 cápsula no almoço. Cápsulas vegetais."],
  ["panc-j","Jantar","Pancreatina 200 mg","Tomar 01 cápsula no jantar. Cápsulas gastrorresistentes."],
@@ -456,7 +457,7 @@ const SHOP=[
  ["Zero lactose",["Leite zero lactose – 2 L","Iogurte natural zero lactose – 7 un"]],
  ["Mercearia",["Arroz branco","Goma de tapioca – 500 g","Flocão de milho – 500 g","Aveia em flocos – 1 pacote","Biscoito de arroz – 1 pacote","Pão sem glúten (sem inulina)","Macarrão de arroz – 500 g","Pasta de amendoim integral","Chocolate 70% – 1 barra","Azeite extravirgem","Café","Páprica, cúrcuma e orégano"]],
  ["Chás",["Hortelã","Gengibre","Erva-cidreira"]],
- ["Farmácia (receita da Dra. Samara)",["Berberina 400 mg – manipulada","Glutamina pó – 1 caixa","Fibregum, Pura Fiber ou Prebiotic – 1 caixa","Pancreatina 200 mg – manipulada","Bromelina + Actinidina + Alfagalactosidase – manipulada"]]
+ ["Farmácia (receita da Dra. Samara)",["Berberina 400 mg – manipulada","Glutamina pó – 1 caixa","Fibregum, Pura Fiber ou Prebiotic – 1 caixa","Vitamina D3 Addera D3 ou Sany D 2.000 UI","Pancreatina 200 mg – manipulada","Bromelina + Actinidina + Alfagalactosidase – manipulada"]]
 ];
 const SKEY="kanandra-compras";let sh={};try{sh=JSON.parse(localStorage.getItem(SKEY)||"{}")||{}}catch(e){}
 document.getElementById("shop").innerHTML=SHOP.map(([g,its],gi)=>`<div class="swap"><h3>${esc(g)}</h3><ul class="shop">${its.map((x,ii)=>`<li><label><input type="checkbox" data-k="${gi}-${ii}"><span>${esc(x)}</span></label></li>`).join("")}</ul></div>`).join("");
