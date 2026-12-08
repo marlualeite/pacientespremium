@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Plano alimentar da Kanandra</title>
+<meta name="apple-mobile-web-app-title" content="Plano Lua">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#faf6f0">
+<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" href="icon-192.png"><link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Mono&family=DM+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Design system Marlua (Lua Leite Nutricionista): creme, terra, sage e ink;
+   Cormorant Garamond nos títulos, DM Sans no texto, DM Mono em horários e numeração. */
+:root{color-scheme:light dark;
+  --terra:#c4845a;--terra-light:#d9a07e;--terra-muted:#edd5c2;--sage:#8a9e7f;--sage-light:#b5c7ac;--sage-muted:#dae5d5;
+  --creme:#faf6f0;--branco:#fff;--ink:#2c2420;--ink-soft:#5c4f48;--ink-muted:#9c8e86;--terra-texto:#9a5f38;--sage-texto:#5e7354;
+  --fundo:var(--creme);--superficie:var(--branco);--texto:var(--ink);--texto-corpo:var(--ink-soft);--texto-meta:#7d7068;
+  --acento:var(--terra);--acento-texto:var(--terra-texto);--sobre-acento:var(--creme);--linha:#ece4d8;
+  --suave-terra:var(--terra-muted);--suave-sage:var(--sage-muted);--texto-sage:var(--sage-texto);--neutro:#f1ebe2;
+  --font-display:'Cormorant Garamond',Georgia,serif;--font-body:'DM Sans',system-ui,sans-serif;--font-mono:'DM Mono',ui-monospace,monospace;
+  --radius-sm:6px;--radius-md:12px;--radius-full:999px;--sombra-card:0 1px 2px rgba(44,36,32,.05),0 8px 24px rgba(44,36,32,.06);
+  --g-prot:#c4845a;--g-carb:#e2b867;--g-leg:#8a9e7f;--g-fruta:#d9788a;--g-gord:#7f8031;--g-liq:#edd5c2}
+@media (prefers-color-scheme:dark){:root{
+  --fundo:var(--ink);--superficie:#3a302b;--texto:var(--creme);--texto-corpo:#e6ddd3;--texto-meta:#b3a59c;
+  --acento-texto:var(--terra);--linha:#4a3f39;--suave-terra:#4a3328;--suave-sage:#33402e;--texto-sage:#b5c7ac;--neutro:#433832;
+  --sombra-card:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25)}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--fundo);color:var(--texto-corpo);font:16px/1.65 var(--font-body);overflow-x:clip}
+h1,h2,h3{font-family:var(--font-display);font-weight:500;color:var(--texto);line-height:1.15;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:var(--acento-texto)}
+:focus-visible{outline:2px solid var(--terra-texto);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+.eyebrow{font:600 12px/1.4 var(--font-body);letter-spacing:.1em;text-transform:uppercase;color:var(--acento-texto)}
+.num{font:400 13px/1.4 var(--font-mono);color:var(--acento-texto)}
+
+/* Cabeçalho */
+header{padding-block:36px 28px;text-align:center}
+header img{width:220px;height:auto;display:block;margin:0 auto}
+.crn{font-size:13px;color:var(--texto-meta);margin-top:6px}
+header .eyebrow{display:block;margin-top:28px}
+h1{font-size:clamp(40px,7vw,56px);margin:6px 0 12px}
+h1 em{font-style:normal;color:var(--terra)}
+.sub{max-width:60ch;margin:0 auto;color:var(--texto-corpo)}
+.novo{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:var(--suave-sage);color:var(--texto-sage);font-weight:600;font-size:14px;padding:6px 16px;border-radius:var(--radius-full)}
+.legend{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--texto-meta);margin-top:18px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:11px;height:11px;border-radius:50%;display:inline-block}
+
+/* Navegação */
+nav{position:sticky;top:0;z-index:5;background:var(--fundo);border-block:1px solid var(--linha);padding-top:env(safe-area-inset-top)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:var(--radius-full);background:var(--neutro);color:var(--texto);text-decoration:none;font-size:15px;font-weight:500}
+.tabs a b{font:400 12px/1 var(--font-mono);color:var(--acento-texto)}
+.tabs a.on{background:var(--acento);color:var(--sobre-acento);font-weight:700}
+.tabs a.on b{color:var(--sobre-acento)}
+
+/* Título de seção */
+.sec{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-top:1px solid var(--linha);padding-top:24px;margin-bottom:8px}
+.sec h2{font-size:clamp(30px,4.4vw,40px)}
+.sec .time{font:400 15px/1 var(--font-mono);color:var(--acento-texto);background:var(--suave-terra);padding:6px 12px;border-radius:var(--radius-full)}
+.lead{max-width:64ch;margin-bottom:20px}
+section.block{padding-block:40px 8px}
+main section.block:first-child .sec{border-top:0}
+
+/* Suplementos da semana */
+.sup{background:var(--superficie);border-radius:var(--radius-md);box-shadow:var(--sombra-card);padding:8px 24px 20px}
+.days,.srow{display:grid;grid-template-columns:minmax(0,1fr) repeat(7,40px);gap:6px;align-items:center}
+.days{position:sticky;top:66px;background:var(--superficie);padding:14px 0 10px;border-bottom:1px solid var(--linha);z-index:2}
+.days span{font:600 12px/1 var(--font-body);letter-spacing:.06em;text-transform:uppercase;text-align:center;color:var(--texto-meta)}
+.days span.hoje{color:var(--acento-texto)}
+.days .lbl{text-align:left;letter-spacing:.1em}
+.shead{font:400 12px/1.4 var(--font-mono);color:var(--acento-texto);margin:18px 0 2px;text-transform:uppercase;letter-spacing:.04em}
+.srow{padding:10px 0;border-bottom:1px dotted var(--linha)}
+.srow strong{display:block;color:var(--texto);font-weight:600;font-size:16px;line-height:1.35}
+.srow small{display:block;font-size:14px;line-height:1.45;color:var(--texto-corpo);margin-top:2px}
+.srow label{display:flex;justify-content:center;cursor:pointer;min-height:40px;align-items:center}
+.srow input{appearance:none;width:30px;height:30px;margin:0;border:1.5px solid var(--sage);border-radius:var(--radius-sm);background:var(--superficie);cursor:pointer;transition:background .15s}
+.srow input:checked{background:var(--sage) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3L15 6.5' fill='none' stroke='%23faf6f0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat;border-color:var(--sage)}
+.srow input.hoje{border-width:2.5px;border-color:var(--terra)}
+.srow input.hoje:checked{border-color:var(--sage)}
+.supfoot{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:16px;font-size:14px}
+.supfoot b{color:var(--texto);font-weight:600}
+.btn{font:500 14px/1 var(--font-body);min-height:40px;padding:0 18px;border-radius:var(--radius-full);border:1.5px solid var(--terra);background:transparent;color:var(--acento-texto);cursor:pointer}
+.aviso{border-radius:var(--radius-md);padding:14px 20px;font-size:15px;line-height:1.55;color:var(--texto);background:var(--suave-terra);margin-top:16px}
+.aviso.ok{background:var(--suave-sage)}
+.aviso strong{font-weight:700}
+
+/* Refeições */
+.row{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{background:var(--superficie);border-radius:var(--radius-md);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--sombra-card)}
+.ph{position:relative;aspect-ratio:4/3;background:var(--suave-terra);display:grid;place-items:center;overflow:hidden}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;transition:opacity .3s}
+.ph.nophoto img{opacity:0}
+.plate{width:62%;aspect-ratio:1;border-radius:50%;background:var(--superficie);display:grid;place-items:center;box-shadow:0 10px 24px rgb(0 0 0 / .1),inset 0 0 0 10px var(--superficie)}
+.plate div{width:78%;aspect-ratio:1;border-radius:50%}
+.glass{width:34%;aspect-ratio:3/5;border-radius:10px 10px 22px 22px;background:var(--superficie);padding:10px 9px 14px;box-shadow:0 10px 24px rgb(0 0 0 / .1);display:flex}
+.glass div{flex:1;border-radius:6px 6px 16px 16px}
+.ph:not(.nophoto) .plate,.ph:not(.nophoto) .glass{display:none}
+.ph .opt{position:absolute;left:10px;top:10px;z-index:2;font:400 12px/1 var(--font-mono);background:var(--creme);color:var(--terra-texto);padding:6px 10px;border-radius:var(--radius-full)}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.body h3{font-size:23px;font-weight:600}
+.items{list-style:none;margin:0;padding:0}
+.items li{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:6px 0;border-top:1px dotted var(--linha);font-size:15px}
+.items li:first-child{border-top:0}
+.items i{width:9px;height:9px;border-radius:50%;transform:translateY(-1px)}
+.items em,.swap li em{font-style:normal;color:var(--acento-texto);font-size:13px;text-align:right;white-space:nowrap}
+.tip{margin-top:auto;font-size:14px;line-height:1.5;color:var(--texto);background:var(--suave-terra);border-radius:var(--radius-sm);padding:10px 12px}
+.tip b{font-weight:700}
+
+/* Trocas embaixo de cada refeição */
+details.trocas{margin-top:18px;background:var(--superficie);border:1px solid var(--linha);border-radius:var(--radius-md)}
+details.trocas summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;min-height:52px}
+details.trocas summary::-webkit-details-marker{display:none}
+details.trocas summary span{font:500 22px/1.2 var(--font-display);color:var(--texto);flex:1}
+details.trocas summary small{font-size:13px;color:var(--texto-meta)}
+details.trocas summary::after{content:"";flex:none;width:10px;height:10px;border-right:1.5px solid var(--terra);border-bottom:1.5px solid var(--terra);transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}
+details.trocas[open] summary::after{transform:rotate(225deg)}
+.swaps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:22px;padding:4px 20px 20px;border-top:1px solid var(--linha)}
+.swap{display:flex;flex-direction:column;gap:6px;padding-top:14px}
+.swap h3{font:600 12px/1.4 var(--font-body);letter-spacing:.1em;text-transform:uppercase;color:var(--texto);display:flex;align-items:center;gap:8px}
+.swap h3 i{width:10px;height:10px;border-radius:50%;flex:none}
+.swap .base{font-size:14px;color:var(--texto-meta)}
+.swap ul{list-style:none;margin:0;padding:0}
+.swap li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:6px 0;border-top:1px dotted var(--linha);font-size:15px;align-items:baseline}
+.swap .note{font-size:13px;line-height:1.5;color:var(--texto-sage);margin-top:4px}
+
+/* Dia e lembretes */
+.day{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.day li{background:var(--superficie);border-radius:var(--radius-md);padding:16px 18px;display:flex;flex-direction:column;gap:4px;box-shadow:var(--sombra-card)}
+.day b{font:400 14px/1.3 var(--font-mono);color:var(--acento-texto)}
+.day span{font:600 21px/1.2 var(--font-display);color:var(--texto)}
+.day small{font-size:14px;line-height:1.5}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.rule{border-radius:var(--radius-md);padding:18px 20px;background:var(--superficie);box-shadow:var(--sombra-card)}
+.rule h3{font-size:22px;font-weight:600;margin-bottom:6px}
+.rule p{font-size:15px;line-height:1.55}
+.rule.out{background:var(--suave-terra);box-shadow:none}
+.rule.go{background:var(--suave-sage);box-shadow:none}
+.rule a.ver{display:inline-flex;align-items:center;min-height:40px;margin-top:8px;font-weight:600;font-size:14px}
+.manuais{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.manual{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;border-radius:var(--radius-md);background:var(--superficie);box-shadow:var(--sombra-card);text-decoration:none;color:var(--texto);min-height:72px}
+.manual span{display:flex;flex-direction:column;gap:4px}
+.manual b{font:600 23px/1.2 var(--font-display)}
+.manual small{font-size:14px;line-height:1.45;color:var(--texto-corpo)}
+.manual i{font-style:normal;flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--acento);color:var(--sobre-acento);font-size:18px}
+
+
+.dnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 10px}
+.dnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--linha);background:var(--superficie);font-size:24px;line-height:1;color:var(--terra);cursor:pointer}
+.dnav button:disabled{opacity:.35;cursor:default}
+.dday{text-align:center}.dday b{display:block;font-family:var(--font-display);font-size:24px;font-weight:600;color:var(--texto)}.dday small{color:var(--texto-meta);font-size:13px}
+.dslots{display:grid;gap:12px}
+.dslot{background:var(--superficie);border:1px solid var(--linha);border-radius:10px;overflow:hidden}
+.dhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:10px 14px;border-bottom:1px solid var(--linha)}
+.dhead b{font-family:var(--font-display);color:var(--texto);font-size:22px;font-weight:600}.dhead small{color:var(--texto-meta);font-size:13px}
+.dadd{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:72px;border:0;background:var(--neutro);color:var(--acento-texto);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.dadd svg{width:26px;height:26px}
+.dbody{display:grid;grid-template-columns:160px minmax(0,1fr);gap:14px;padding:12px 14px}
+.dphoto{position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;background:var(--linha)}
+.dphoto img{width:100%;height:100%;object-fit:cover;display:block}
+.dphoto .dt{position:absolute;left:6px;bottom:6px;background:rgba(44,36,32,.65);color:var(--superficie);font-size:12px;padding:1px 7px;border-radius:10px}
+.dq{display:grid;gap:10px;font-size:14px;color:var(--texto-corpo)}
+.dq label{display:block;font-size:13px;font-weight:700;color:var(--texto-sage);margin-bottom:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:inherit;font-size:13px;padding:7px 11px;min-height:36px;border-radius:18px;border:1px solid var(--linha);background:var(--superficie);color:var(--texto-corpo);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--sage);border-color:var(--sage);color:var(--superficie)}
+.chips.alivio button[aria-pressed=true][data-v=sim]{background:var(--terra);border-color:var(--terra)}
+.rng{display:flex;align-items:center;gap:10px}.rng input{flex:1;accent-color:var(--terra);height:28px}.rng output{min-width:2.2em;text-align:right;font-weight:700;color:var(--acento-texto)}
+.dq input[type=text]{width:100%;font:inherit;font-size:16px;padding:9px 11px;border:1px solid var(--linha);border-radius:8px;background:var(--neutro);color:var(--texto)}
+.dact{display:flex;gap:8px;flex-wrap:wrap}
+.dact button{font:inherit;font-size:13px;background:none;border:1px solid var(--linha);border-radius:18px;padding:7px 12px;min-height:36px;color:var(--texto-corpo);cursor:pointer}
+.dact .del{color:var(--acento-texto);border-color:var(--suave-terra)}
+.dconfirm{display:none;gap:8px;align-items:center;font-size:13px;color:var(--acento-texto)}.dconfirm.on{display:flex;flex-wrap:wrap}
+.dweek{display:flex;align-items:center;gap:12px;margin:14px 2px 6px;flex-wrap:wrap}
+.dweekrow{display:flex;gap:6px;flex-wrap:wrap}
+.dwd{display:grid;justify-items:center;gap:3px;font-size:12px;color:var(--texto-meta);background:none;border:0;cursor:pointer;padding:2px}
+.dwd i{width:34px;height:34px;border-radius:8px;background:var(--linha) center/cover no-repeat;border:2px solid transparent;display:grid;place-items:center;font-style:normal;font-size:12px;color:var(--texto-corpo)}
+.dwd.cur i{border-color:var(--terra)}
+.dtools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px}
+.dtools button{font:inherit;font-size:14px;background:var(--superficie);border:1px solid var(--linha);border-radius:20px;padding:9px 15px;min-height:42px;color:var(--texto-corpo);cursor:pointer}
+#dmsg{font-size:13px;color:var(--texto-sage)}
+.dnav button:focus-visible,.dadd:focus-visible,.chips button:focus-visible,.dact button:focus-visible,.dtools button:focus-visible,.dwd:focus-visible{outline:2px solid var(--terra);outline-offset:2px}
+@media(max-width:600px){.dbody{grid-template-columns:minmax(0,1fr)}.dphoto{aspect-ratio:4/3}}
+
+/* Diário, receitas e compras (mesmo design system) */
+.dslot{box-shadow:var(--sombra-card);border:0!important;border-radius:var(--radius-md)!important}
+.dhead small{font:400 13px/1 var(--font-mono)!important;color:var(--acento-texto)!important}
+.rec .rporc{font:400 13px/1.4 var(--font-mono);color:var(--acento-texto)}
+.rlab{font:600 12px/1.4 var(--font-body);letter-spacing:.1em;text-transform:uppercase;color:var(--texto);margin-top:4px}
+.rlist,.rsteps{margin:0;padding-left:20px;font-size:15px;line-height:1.5}
+.rlist li,.rsteps li{margin-bottom:4px}
+ul.shop li{display:block;padding:0}
+ul.shop label{display:flex;align-items:center;gap:12px;min-height:40px;cursor:pointer}
+ul.shop input{appearance:none;flex:none;width:22px;height:22px;margin:0;border:1.5px solid var(--sage);border-radius:var(--radius-sm);background:var(--superficie);cursor:pointer}
+ul.shop input:checked{background:var(--sage) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3L15 6.5' fill='none' stroke='%23faf6f0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+ul.shop input:checked+span{text-decoration:line-through;color:var(--texto-meta)}
+@media(max-width:640px){#recs.row .card{flex-basis:90%}}
+
+footer{margin-top:56px;padding-block:28px 44px;border-top:1px solid var(--linha);text-align:center}
+footer .assina{font:italic 400 26px/1.3 var(--font-display);color:var(--texto)}
+footer .dados{font-size:13px;color:var(--texto-meta);margin-top:4px}
+footer .cred{font-size:12px;color:var(--texto-meta);max-width:70ch;margin:16px auto 0}
+
+@media(max-width:640px){
+  .sup{padding:4px 14px 16px}
+  .days,.srow{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+  .days .lbl{display:none}
+  .srow>div{grid-column:1/-1;margin-bottom:4px}
+  .srow{padding:12px 0}
+  .row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:10px;margin-inline:calc(-1*max(20px,env(safe-area-inset-left)));padding-inline:max(20px,env(safe-area-inset-left))}
+  .row .card{flex:0 0 84%;scroll-snap-align:center}
+  .swaps{padding:4px 16px 16px}
+  details.trocas summary{padding:14px 16px}
+}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <picture><source srcset="logo-lua-clara.png" media="(prefers-color-scheme: dark)"><img src="logo-lua.png" alt="Lua Leite Nutricionista" width="220" height="72"></picture>
+  <p class="crn">CRN/DF 16507 · Nutrição para Mentes Diversas</p>
+  <span class="eyebrow">Plano alimentar · Fase 1</span>
+  <h1>Plano alimentar da <em>Kanandra</em></h1>
+  <p class="sub">Fase 1 do protocolo para SII e SIBO, por 4 a 6 semanas: sem lactose, sem glúten, com pouca gordura e com os alimentos que mais fermentam fora por enquanto. Escolha uma opção em cada refeição: dentro da mesma refeição, todas valem o mesmo. Logo abaixo de cada refeição estão as trocas.</p>
+  <span class="novo">4 refeições por dia · cerca de 1.700 kcal · 77 g de proteína</span>
+  <div class="legend" id="legend" aria-label="Cores dos grupos de alimento"></div>
+</header>
+
+<nav aria-label="Seções"><div class="wrap tabs" id="tabs"></div></nav>
+
+<main>
+<section class="block wrap" id="suplementos">
+  <div class="sec" style="border-top:0"><span class="num">01</span><h2>Seus suplementos da semana</h2></div>
+  <p class="lead">Marque cada dia em que tomou. O protocolo de suplementação para o intestino entra aqui depois da nossa consulta.</p>
+  <div class="sup">
+    <div class="days" id="days" aria-hidden="true"></div>
+    <div id="suprows"></div>
+    <div class="supfoot"><span>Hoje: <b id="cHoje">0 de 2</b></span><span>Na semana: <b id="cSemana">0 de 14</b></span><button type="button" class="btn" id="supreset">Limpar a semana</button></div>
+  </div>
+</section>
+
+<div id="meals"></div>
+
+<section class="block wrap" id="dia">
+  <div class="sec"><span class="num">07</span><h2>O seu dia</h2></div>
+  <ul class="day">
+    <li><b>6h30</b><span>Acordar</span><small>1 copo de água.</small></li>
+    <li><b>7h</b><span>Café da manhã</span><small>Com o multivitamínico e a biotina.</small></li>
+    <li><b>12h30</b><span>Almoço</span><small>Entre os dois turnos do consultório, com calma.</small></li>
+    <li><b>16h</b><span>Lanche</span><small>Em dia de treino, 1 hora antes.</small></li>
+    <li><b>19h30</b><span>Jantar</span><small>Na quarta, antes da aula de inglês.</small></li>
+    <li><b>21h30</b><span>Chá da noite</span><small>Hortelã, gengibre ou erva-cidreira.</small></li>
+    <li><b>O dia todo</b><span>Água</span><small>2 litros, em goles ao longo do dia. A urina clara mostra que está bom.</small></li>
+  </ul>
+</section>
+
+<section class="block wrap" id="lembretes">
+  <div class="sec"><span class="num">08</span><h2>Para lembrar</h2></div>
+  <div class="rules">
+    <div class="rule out"><h3>Fica fora na fase 1</h3><p>Lactose, glúten e trigo, feijão e grão-de-bico, cebola e alho (só o azeite de alho), repolho, couve-flor, cogumelos, maçã, pera, manga, melancia, mel e adoçantes terminados em -ol.</p></div>
+    <div class="rule out"><h3>Pouca gordura</h3><p>Grelhado, assado ou cozido. Nada frito, carne sem gordura aparente e gordura em porções pequenas. Refeição gordurosa é um dos seus gatilhos de diarreia.</p></div>
+    <div class="rule go"><h3>Intervalo entre refeições</h3><p>4 refeições, de 3 a 4 horas entre elas, sem beliscar no meio. Esse intervalo ajuda o intestino a fazer a "faxina" natural, que é importante no SIBO.</p></div>
+    <div class="rule go"><h3>Chocolate planejado</h3><p>20 g de chocolate 70% depois do almoço, todo dia se quiser. Até essa quantidade, ele cabe na fase 1.</p></div>
+    <div class="rule"><h3>Não é para sempre</h3><p>Depois de 4 a 6 semanas, vamos testar um grupo de alimentos por vez para descobrir o que volta ao seu prato. A ideia é tirar o mínimo possível.</p></div>
+    <div class="rule"><h3>Café com moderação</h3><p>Até 2 xícaras por dia. Café em excesso acelera o intestino e piora a diarreia.</p></div>
+  </div>
+</section>
+
+<section class="block wrap" id="diario">
+  <div class="sec"><span class="num">09</span><h2>Diário alimentar</h2></div>
+  <p class="lead">Continue registrando o que comeu e como o intestino reagiu. É assim que a gente ajusta o plano.</p>
+  <p><a class="btn" href="../diario-kanandra/" style="display:inline-flex;text-decoration:none">Abrir o meu diário</a></p>
+</section>
+
+<section class="block wrap" id="receitas">
+  <div class="sec"><span class="num">10</span><h2>Receitas da fase 1</h2></div>
+  <p class="lead">Três preparos que resolvem a semana: o azeite que dá sabor sem gases, o caldo do jantar e o patê do café.</p>
+  <div class="row" id="recs"></div>
+</section>
+
+<section class="block wrap" id="compras">
+  <div class="sec"><span class="num">11</span><h2>Lista de compras</h2></div>
+  <p class="lead">Para 1 semana. Toque nos itens para marcar.</p>
+  <details class="trocas" open><summary><span>Itens da semana</span><small id="shopcount"></small></summary><div class="swaps" id="shop"></div></details>
+  <div class="supfoot"><button type="button" class="btn" id="shopreset">Desmarcar tudo</button></div>
+</section>
+</main>
+
+<footer class="wrap">
+  <p class="assina">Com carinho, Lua</p>
+  <p class="dados">Nutricionista · CRN/DF 16507 · @lualeitenutri</p>
+  <p class="cred">Plano individual para a fase 1 do protocolo intestinal. As quantidades valem como guia: o que importa é seguir as trocas e anotar no diário como o intestino reagiu.</p>
+</footer>
+<script>
+{
+const G={prot:["Proteína","--g-prot"],carb:["Carboidrato","--g-carb"],leg:["Legumes","--g-leg"],fruta:["Fruta","--g-fruta"],gord:["Gordura boa","--g-gord"],liq:["Bebida","--g-liq"]};
+
+/* Suplementos: [id, horário (grupo), nome · dose, como tomar] */
+const SUP=[
+ ["multi","7h · no café da manhã","Multivitamínico (o que você já usa)","Mantém por enquanto. O protocolo novo entra depois da consulta."],
+ ["biotina","7h · no café da manhã","Biotina (o que você já usa)","Mantém por enquanto. Suspenda 3 dias antes de qualquer exame de sangue."]
+];
+
+/* Trocas por grupo */
+const SW={
+ prot:{t:"Proteínas",base:"Em vez de 100 g de frango (5 col. sopa desfiado ou 1 filé médio)",i:[["Patinho, alcatra ou lagarto grelhados","1 bife médio · 90 g"],["Carne moída (patinho) refogada","4 col. sopa · 90 g"],["Músculo cozido, sem gordura","3 pedaços · 90 g"],["Sobrecoxa de frango sem pele","1 unidade · 100 g"],["Tofu firme grelhado (se quiser testar)","120 g"]],note:"Sempre carne magra, sem gordura aparente, grelhada, assada ou cozida. Nada frito."},
+ carb:{t:"Carboidratos",base:"Em vez de 4 col. sopa cheias de arroz (100 g)",i:[["Batata inglesa cozida","1 média · 180 g"],["Mandioca cozida","2 pedaços · 90 g"],["Mandioquinha cozida","1 média · 120 g"],["Batata-doce cozida (limite)","½ xícara · 75 g"],["Macarrão de arroz cozido","1 xícara · 110 g"],["Cuscuz de milho","4 col. sopa · 100 g"],["Polenta cozida","1 fatia · 150 g"],["Meio a meio: arroz + batata","2 col. sopa + 90 g"]],note:"Feijão, grão-de-bico, pão francês, pão integral, macarrão de trigo e rap10 ficam fora nas primeiras semanas. No café: 2 col. sopa de goma = 4 col. sopa de cuscuz = 2 fatias de pão sem glúten (sem inulina)."},
+ leg:{t:"Legumes e verduras",base:"1 xícara cozida, trocando entre si",i:[["Cenoura, abobrinha, chuchu","1 xícara"],["Abóbora cabotiá, berinjela","1 xícara"],["Vagem","15 unidades"],["Brócolis (só as flores)","¾ xícara"],["Espinafre refogado","3 col. sopa"],["Tomate, pepino, pimentão vermelho","à vontade"],["Alface, rúcula, agrião","à vontade"]],note:"Fora por enquanto: cebola, alho (use o azeite de alho da receita), repolho, couve-flor, cogumelos, ervilha e beterraba. Cebolinha: só a parte verde."},
+ fruta:{t:"Frutas",base:"1 porção por vez",i:[["Morango","10 unidades"],["Kiwi","2 pequenos"],["Laranja ou mexerica","1 média"],["Mamão papaia","1 xícara picada"],["Abacaxi","2 fatias finas"],["Uva","15 unidades"],["Melão","1 xícara"],["Banana prata pouco madura","1 pequena"],["Maracujá","1 unidade"]],note:"Fora por enquanto: maçã, pera, manga, melancia, ameixa, abacate em quantidade, frutas secas e sucos concentrados. Uma fruta por vez, nunca duas juntas."},
+ gord:{t:"Gorduras boas",base:"No lugar de 1 col. chá de azeite",i:[["Pasta de amendoim integral","1 col. chá rasa"],["Amendoim torrado sem sal","10 unidades"],["Castanha-do-pará","1 unidade"],["Nozes","3 metades"],["Amêndoas","6 unidades"]],note:"Gordura em pouca quantidade e espalhada no dia. Refeição gordurosa é gatilho de diarreia para você."},
+ liq:{t:"Bebidas",base:"No lugar do leite zero lactose",i:[["Iogurte natural zero lactose","1 pote · 170 g"],["Bebida de arroz ou de amêndoas sem açúcar","200 ml"],["Café coado","até 2 xícaras no dia"]],note:"Capuccino pronto fica fora: costuma ter lactose e adoçantes que fermentam. Evite adoçantes terminados em -ol (sorbitol, xilitol, manitol, maltitol)."}
+};
+
+const MEALS=[
+ {id:"cafe",name:"Café da manhã",short:"Café",time:"7h",sw:["prot","carb","fruta","liq"],note:"Deixe frango desfiado e carne moída prontos na geladeira (duram 3 dias): o café fica pronto em 5 minutos. Multivitamínico e biotina aqui.",opts:[
+  {t:"Tapioca de frango",i:[["carb","Goma de tapioca","2 col. sopa · 30 g"],["prot","Frango desfiado","3 col. sopa · 60 g"],["fruta","Morango","10 unidades"],["liq","Café com leite zero lactose","150 ml"]],tip:"Espalhe a goma na frigideira fria, ligue o fogo médio e espere grudar. Vire, recheie com o frango temperado com azeite de alho e cebolinha."},
+  {t:"Cuscuz com carne moída",i:[["carb","Cuscuz de milho","4 col. sopa · 100 g"],["prot","Carne moída (patinho)","3 col. sopa · 60 g"],["fruta","Mamão papaia","1 xícara picada"],["liq","Café com leite zero lactose","150 ml"]],tip:"Hidrate o flocão com água e sal, cozinhe no vapor por 8 minutos e coloque a carne refogada por cima."},
+  {t:"Pão sem glúten com patê de frango",i:[["carb","Pão sem glúten (sem inulina)","2 fatias"],["prot","Patê de frango (receita)","3 col. sopa · 70 g"],["leg","Tomate em rodelas","a gosto"],["fruta","Kiwi","2 pequenos"],["liq","Café com leite zero lactose","150 ml"]],tip:"Leia o rótulo do pão: sem inulina, sem FOS e sem fibra de chicória."},
+  {t:"Mingau de aveia",glass:1,i:[["liq","Leite zero lactose","200 ml"],["carb","Aveia em flocos","3 col. sopa · 30 g"],["fruta","Banana prata pouco madura","½ unidade"],["gord","Canela","a gosto"]],tip:"Para os dias de pressa. Tem menos proteína: nesses dias, capriche no frango do almoço."}
+ ]},
+ {id:"almoco",name:"Almoço",short:"Almoço",time:"12h30",sw:["prot","carb","leg","gord"],note:"Metade do prato com legumes e folhas. Coma com calma, mastigando bem (você já faz isso muito bem). Sobremesa planejada: 20 g de chocolate 70%.",opts:[
+  {t:"Frango, arroz e legumes",i:[["prot","Frango grelhado","1 filé médio · 120 g"],["carb","Arroz branco","4 col. sopa cheias · 100 g"],["leg","Cenoura e abobrinha cozidas","1 xícara"],["leg","Alface e tomate","à vontade"],["gord","Azeite de alho (receita)","1 col. chá"]],tip:"Tempere o frango com limão, sal, páprica, cúrcuma e cebolinha (parte verde) por 20 minutos e grelhe."},
+  {t:"Carne com arroz e batata",i:[["prot","Patinho grelhado","1 bife médio · 100 g"],["carb","Arroz branco","2 col. sopa · 50 g"],["carb","Batata inglesa cozida","1 pequena · 90 g"],["leg","Abóbora cabotiá cozida","½ xícara"],["leg","Folhas e pepino","à vontade"],["gord","Azeite de alho (receita)","1 col. chá"]],tip:"Carne sem gordura aparente. Se vier com capa de gordura, retire antes de grelhar."},
+  {t:"Frango com mandioca",i:[["prot","Frango em cubos","5 col. sopa · 120 g"],["carb","Mandioca cozida","2 pedaços · 90 g"],["carb","Arroz branco","2 col. sopa · 50 g"],["leg","Vagem e cenoura","1 xícara"],["gord","Azeite de alho (receita)","1 col. chá"]]},
+  {t:"Arroz de panela com carne moída",i:[["prot","Carne moída (patinho)","4 col. sopa · 100 g"],["carb","Arroz branco","4 col. sopa cheias · 100 g"],["leg","Cenoura, abobrinha e tomate","1 xícara"],["leg","Salada verde","à vontade"],["gord","Azeite de alho (receita)","1 col. chá"]],tip:"Tudo numa panela só: refogue a carne no azeite de alho, junte o arroz, os legumes picadinhos e água. Ótimo para levar."}
+ ]},
+ {id:"lanche",name:"Lanche da tarde",short:"Lanche",time:"16h",sw:["prot","fruta","gord","liq"],note:"Refeição nova na sua rotina: ela evita chegar com muita fome no jantar e ajuda o intestino a funcionar no mesmo ritmo todo dia. Em dia de treino, faça 1 hora antes.",opts:[
+  {t:"Iogurte com morango",i:[["liq","Iogurte natural zero lactose","1 pote · 170 g"],["fruta","Morango","10 unidades"],["carb","Aveia em flocos","1 col. sopa · 10 g"]]},
+  {t:"Tapioca pequena de frango",i:[["carb","Goma de tapioca","1 col. sopa · 15 g"],["prot","Frango desfiado","2 col. sopa · 40 g"],["fruta","Mexerica","1 média"]]},
+  {t:"Biscoito de arroz com pasta de amendoim",i:[["carb","Biscoito de arroz","2 unidades"],["gord","Pasta de amendoim integral","1 col. chá rasa"],["fruta","Banana prata pouco madura","1 pequena"]],tip:"Fácil de deixar no consultório."},
+  {t:"Vitamina de mamão",glass:1,i:[["liq","Leite zero lactose","200 ml"],["fruta","Mamão papaia","1 xícara"],["carb","Aveia em flocos","1 col. sopa · 10 g"]]}
+ ]},
+ {id:"jantar",name:"Jantar",short:"Jantar",time:"19h30",sw:["prot","carb","leg","gord"],note:"Não pule o jantar: é ele que garante a sua proteína do dia. Terminar até as 20h. Na quarta, jante antes da aula de inglês.",opts:[
+  {t:"Caldo de abóbora com frango",i:[["leg","Caldo de abóbora cabotiá (receita)","1 prato fundo · 300 ml"],["prot","Frango desfiado","4 col. sopa · 80 g"],["carb","Mandioquinha no caldo","1 média · 100 g"]],tip:"A receita está na seção Receitas. Congela bem em potes."},
+  {t:"Tapioca com frango e salada",i:[["carb","Goma de tapioca","2 col. sopa · 30 g"],["prot","Frango desfiado","4 col. sopa · 80 g"],["leg","Tomate e cebolinha no recheio","a gosto"],["leg","Salada","à vontade"]],tip:"Substitui o rap10 e o sanduíche."},
+  {t:"Picadinho com batata",i:[["prot","Patinho em cubos","90 g"],["carb","Batata inglesa","1 média · 150 g"],["leg","Cenoura e chuchu","1 xícara"],["gord","Azeite de alho (receita)","1 col. chá"]],tip:"Cozinhe a carne com tomate e cúrcuma, junte batata e legumes e deixe apurar."},
+  {t:"O almoço, um pouco menor",i:[["prot","Frango ou carne","90 g"],["carb","Arroz branco","3 col. sopa · 75 g"],["leg","Legumes cozidos","1 xícara"],["gord","Azeite de alho (receita)","1 col. chá"]]}
+ ]},
+ {id:"cha",name:"Chá da noite",short:"Chá",time:"21h30",sw:[],note:"Depois do jantar, só água e chá.",opts:[
+  {t:"Chá calmante",glass:1,i:[["liq","Hortelã, gengibre ou erva-cidreira","1 xícara · 200 ml"]],tip:"Hortelã ajuda na cólica e nos gases. Sem açúcar e sem adoçante."}
+ ]}
+];
+
+const PHOTO={};
+
+const PX=id=>typeof id==="string"?id:`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=700`;
+const src=k=>`fotos/${k}.jpg`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const col=k=>`var(${G[k][1]})`;
+const WIDE=matchMedia("(min-width:641px)").matches;
+const pad=n=>String(n).padStart(2,"0");
+function picture(o){
+  const groups=o.i.map(x=>x[0]);
+  if(o.glass){
+    const stops=groups.map((g,n)=>`${col(g)} ${n/groups.length*100}% ${(n+1)/groups.length*100}%`).join(",");
+    return `<div class="glass" aria-hidden="true"><div style="background:linear-gradient(to top,${stops})"></div></div>`;
+  }
+  const w={prot:3,carb:3,leg:3,fruta:2,gord:1,liq:1},tot=groups.reduce((a,g)=>a+w[g],0);let acc=0;
+  const stops=groups.map(g=>{const a=acc;acc+=w[g]/tot*360;return `${col(g)} ${a}deg ${acc}deg`}).join(",");
+  return `<div class="plate" aria-hidden="true"><div style="background:conic-gradient(${stops})"></div></div>`;
+}
+const swapHTML=k=>{const s=SW[k];return `<div class="swap"><h3><i style="background:${col(k)}"></i>${s.t}</h3><p class="base">${esc(s.base)}</p><ul>${s.i.map(([f,q])=>`<li><span>${esc(f)}</span><em>${esc(q)}</em></li>`).join("")}</ul>${s.note?`<p class="note">${esc(s.note)}</p>`:""}</div>`};
+
+document.getElementById("legend").innerHTML=Object.values(G).map(([n,v])=>`<span><i style="background:var(${v})"></i>${n}</span>`).join("");
+document.getElementById("tabs").innerHTML=`<a href="#suplementos" data-id="suplementos">Suplementos</a>`+MEALS.map(m=>`<a href="#${m.id}" data-id="${m.id}">${m.short} <b>${m.time}</b></a>`).join("")+`<a href="#dia" data-id="dia">O seu dia</a><a href="#lembretes" data-id="lembretes">Para lembrar</a><a href="#diario" data-id="diario">Diário</a><a href="#receitas" data-id="receitas">Receitas</a><a href="#compras" data-id="compras">Compras</a>`;
+
+document.getElementById("meals").innerHTML=MEALS.map((m,mi)=>`
+<section class="block wrap" id="${m.id}">
+  <div class="sec"><span class="num">${pad(mi+2)}</span><h2>${esc(m.name)}</h2><span class="time">${m.time}</span></div>
+  <p class="lead">${esc(m.note)}</p>
+  <div class="row">${m.opts.map((o,n)=>`
+    <article class="card">
+      <div class="ph nophoto">${picture(o)}<img src="${src(m.id+"-"+(n+1))}" data-k="${m.id}-${n+1}" alt="${esc(o.t)}" loading="lazy" referrerpolicy="no-referrer"><span class="opt">Opção ${n+1}</span></div>
+      <div class="body">
+        <h3>${esc(o.t)}</h3>
+        <ul class="items">${o.i.map(([g,f,q])=>`<li><i style="background:${col(g)}"></i><span>${esc(f)}</span><em>${esc(q)}</em></li>`).join("")}</ul>
+        ${o.tip?`<p class="tip">${esc(o.tip)}</p>`:""}
+      </div>
+    </article>`).join("")}</div>
+  ${m.sw.length?`<details class="trocas"${WIDE?" open":""}><summary><span>Trocas para o ${m.name.charAt(0).toLowerCase()+m.name.slice(1)}</span></summary><div class="swaps">${m.sw.map(swapHTML).join("")}</div></details>`:""}
+</section>`).join("");
+
+for(const img of document.querySelectorAll(".ph img")){
+  const ok=()=>{if(img.naturalWidth>0)img.parentElement.classList.remove("nophoto")};
+  img.addEventListener("load",ok);
+  img.addEventListener("error",()=>{const k=img.dataset.k;if(PHOTO[k]&&!img.dataset.px){img.dataset.px=1;img.src=PX(PHOTO[k])}});
+  if(img.complete)ok();
+}
+
+/* Tabela semanal de suplementos (segunda a domingo) */
+const DN=["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"];
+const now=new Date(),todayIdx=(now.getDay()+6)%7;
+const mon=new Date(now.getFullYear(),now.getMonth(),now.getDate()-todayIdx).toLocaleDateString("sv-SE");
+const KEY="kanandra-sup-semana";
+let st={};try{const v=JSON.parse(localStorage.getItem(KEY)||"{}");if(v.w===mon)st=v.c||{}}catch(e){}
+document.getElementById("days").innerHTML=`<span class="lbl">Suplemento</span>`+DN.map((d,i)=>`<span class="${i===todayIdx?"hoje":""}">${i===todayIdx?"Hoje":d}</span>`).join("");
+let last="";
+document.getElementById("suprows").innerHTML=SUP.map(([id,slot,name,how])=>{
+  const h=slot!==last?`<p class="shead">${esc(slot)}</p>`:"";last=slot;
+  return h+`<div class="srow"><div><strong>${esc(name)}</strong><small>${esc(how)}</small></div>${DN.map((d,i)=>`<label title="${d}"><input type="checkbox" data-k="${id}-${i}" class="${i===todayIdx?"hoje":""}" aria-label="${esc(name)}: ${d}"></label>`).join("")}</div>`;
+}).join("");
+const boxes=[...document.querySelectorAll("#suprows input")];
+const count=()=>{
+  document.getElementById("cHoje").textContent=`${boxes.filter(b=>b.checked&&b.dataset.k.endsWith("-"+todayIdx)).length} de ${SUP.length}`;
+  document.getElementById("cSemana").textContent=`${boxes.filter(b=>b.checked).length} de ${boxes.length}`;
+};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({w:mon,c:st}))}catch(e){}};
+for(const b of boxes){b.checked=!!st[b.dataset.k];b.addEventListener("change",()=>{st[b.dataset.k]=b.checked;save();count()})}
+document.getElementById("supreset").addEventListener("click",()=>{st={};boxes.forEach(b=>b.checked=false);save();count()});
+count();
+
+
+/* Receitas */
+const REC=[
+ {t:"Azeite de alho",p:"1 vidrinho · dura 4 dias na geladeira",i:["½ xícara de azeite extravirgem (120 ml)","4 dentes de alho cortados ao meio"],m:["Aqueça o azeite com o alho em fogo bem baixo por 5 minutos, sem deixar fritar.","Desligue e deixe esfriar.","Coe e descarte todo o alho.","Guarde em vidro limpo na geladeira."],tip:"O sabor do alho passa para o azeite, mas o que dá gases fica no dente de alho, que é descartado. Use 1 col. chá por refeição."},
+ {t:"Caldo de abóbora cabotiá",p:"4 porções · congela por 30 dias",i:["600 g de abóbora cabotiá em cubos","2 mandioquinhas médias","1 col. sopa de azeite de alho","1 col. chá de cúrcuma e gengibre ralado","Sal e cebolinha verde a gosto","Água até cobrir"],m:["Cozinhe a abóbora e a mandioquinha na água com sal até ficarem macias.","Bata com parte da água do cozimento até ficar cremoso.","Volte ao fogo com a cúrcuma, o gengibre e o azeite de alho.","Finalize com cebolinha verde e o frango desfiado."],tip:"No plano: jantar, com 4 col. sopa de frango desfiado."},
+ {t:"Patê de frango",p:"4 porções · dura 3 dias na geladeira",i:["250 g de frango cozido e desfiado","4 col. sopa de iogurte natural zero lactose","Suco de ½ limão","Sal, páprica e cebolinha verde"],m:["Desfie bem o frango ainda morno.","Misture o iogurte, o limão e os temperos.","Amasse com garfo ou pulse no processador."],tip:"No plano: café da manhã com pão sem glúten, ou no biscoito de arroz."}
+];
+document.getElementById("recs").innerHTML=REC.map((r,n)=>`
+  <article class="card rec">
+    <div class="ph nophoto"><div class="plate" aria-hidden="true"><div style="background:conic-gradient(var(--g-carb) 0 50%,var(--g-fruta) 50% 75%,var(--g-prot) 75%)"></div></div><img src="fotos/receita-${n+1}.jpg" data-k="receita-${n+1}" alt="${esc(r.t)}" referrerpolicy="no-referrer"><span class="opt">Receita ${n+1}</span></div>
+    <div class="body">
+      <h3>${esc(r.t)}</h3><p class="rporc">${esc(r.p)}</p>
+      <p class="rlab">Ingredientes</p><ul class="rlist">${r.i.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+      <p class="rlab">Modo de preparo</p><ol class="rsteps">${r.m.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>
+      <p class="tip">${esc(r.tip)}</p>
+    </div>
+  </article>`).join("");
+for(const img of document.querySelectorAll("#recs .ph img")){
+  const ok=()=>{if(img.naturalWidth>0)img.parentElement.classList.remove("nophoto")};
+  img.addEventListener("load",ok);
+  img.addEventListener("error",()=>{const k=img.dataset.k;if(PHOTO[k]&&!img.dataset.px){img.dataset.px=1;img.src=PX(PHOTO[k])}});
+  if(img.complete)ok();
+}
+
+/* Lista de compras */
+const SHOP=[
+ ["Hortifrúti",["Morango – 2 caixas","Kiwi – 6 un","Mamão papaia – 2 un","Mexerica ou laranja – 6 un","Banana prata pouco madura – 6 un","Limão – 6 un","Abóbora cabotiá – 1 kg","Cenoura – 6 un","Abobrinha – 3 un","Chuchu – 2 un","Vagem – 300 g","Tomate – 6 un","Pepino – 2 un","Alface e rúcula – 3 maços","Batata inglesa – 1 kg","Mandioca – 500 g","Mandioquinha – 500 g","Cebolinha, gengibre, alho (só para o azeite)"]],
+ ["Açougue",["Peito de frango – 1,5 kg","Patinho (bife e moído) – 1 kg"]],
+ ["Zero lactose",["Leite zero lactose – 2 L","Iogurte natural zero lactose – 7 un"]],
+ ["Mercearia",["Arroz branco","Goma de tapioca – 500 g","Flocão de milho – 500 g","Aveia em flocos – 1 pacote","Biscoito de arroz – 1 pacote","Pão sem glúten (sem inulina)","Macarrão de arroz – 500 g","Pasta de amendoim integral","Chocolate 70% – 1 barra","Azeite extravirgem","Café","Páprica, cúrcuma e orégano"]],
+ ["Chás",["Hortelã","Gengibre","Erva-cidreira"]]
+];
+const SKEY="kanandra-compras";let sh={};try{sh=JSON.parse(localStorage.getItem(SKEY)||"{}")||{}}catch(e){}
+document.getElementById("shop").innerHTML=SHOP.map(([g,its],gi)=>`<div class="swap"><h3>${esc(g)}</h3><ul class="shop">${its.map((x,ii)=>`<li><label><input type="checkbox" data-k="${gi}-${ii}"><span>${esc(x)}</span></label></li>`).join("")}</ul></div>`).join("");
+const sboxes=[...document.querySelectorAll("#shop input")];
+const scount=()=>{document.getElementById("shopcount").textContent=`${sboxes.filter(b=>b.checked).length} de ${sboxes.length} marcados`};
+const ssave=()=>{try{localStorage.setItem(SKEY,JSON.stringify(sh))}catch(e){}};
+for(const b of sboxes){b.checked=!!sh[b.dataset.k];b.addEventListener("change",()=>{sh[b.dataset.k]=b.checked;ssave();scount()})}
+document.getElementById("shopreset").addEventListener("click",()=>{sh={};sboxes.forEach(b=>b.checked=false);ssave();scount()});
+scount();
+
+/* Aba ativa */
+const links=[...document.querySelectorAll(".tabs a")];
+const bar=document.getElementById("tabs");let cur="";
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&e.target.id!==cur){cur=e.target.id;links.forEach(a=>a.classList.toggle("on",a.dataset.id===cur));const on=links.find(a=>a.dataset.id===cur);if(on)bar.scrollTo({left:on.offsetLeft-bar.clientWidth/2+on.offsetWidth/2})}},{rootMargin:"-40% 0px -55% 0px"});
+for(const s of document.querySelectorAll("main section.block"))io.observe(s);
+}
+</script>
+</body>
+</html>
