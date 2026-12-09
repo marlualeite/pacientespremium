@@ -218,6 +218,27 @@ footer .cred{font-size:12px;color:var(--texto-meta);max-width:70ch;margin:16px a
   .swaps{padding:4px 16px 16px}
   details.trocas summary{padding:14px 16px}
 }
+
+/* Avaliação física */
+.av-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:640px){.av-grid{grid-template-columns:1fr}}
+.av-card{background:var(--superficie);border-radius:var(--radius-md);box-shadow:var(--sombra-card);padding:16px 16px 12px}
+.av-card h3{font:600 20px/1.2 var(--font-display);color:var(--texto)}
+.av-card .av-now{font:500 26px/1.1 var(--font-display);color:var(--acento-texto);margin-top:4px}
+.av-card .av-now small{font:400 12px/1 var(--font-mono);color:var(--texto-meta);margin-left:6px}
+.av-card .av-meta{font:400 12px/1.4 var(--font-mono);color:var(--texto-sage);margin-top:2px}
+.av-card svg{width:100%;height:auto;display:block;margin-top:8px}
+.av-tab{width:100%;border-collapse:collapse;margin-top:16px;background:var(--superficie);border-radius:var(--radius-md);overflow:hidden;box-shadow:var(--sombra-card);font-size:14px}
+.av-tab th,.av-tab td{padding:10px 12px;border-bottom:1px solid var(--linha);text-align:center}
+.av-tab th{font:500 11px/1 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--texto-meta);background:var(--neutro)}
+.av-tab td:first-child,.av-tab th:first-child{text-align:left}
+.av-tab td{color:var(--texto-corpo)}
+.av-tab td b{font-weight:600;color:var(--texto)}
+.av-tab .pend{color:var(--texto-meta);font-size:12px}
+.st{display:inline-block;font:500 10px/1 var(--font-mono);padding:3px 7px;border-radius:var(--radius-full);margin-left:6px;vertical-align:middle}
+.st.ok{background:var(--suave-sage);color:var(--texto-sage)}
+.st.at{background:var(--suave-terra);color:var(--acento-texto)}
+.av-wrap{overflow-x:auto}
 </style>
 </head>
 <body>
@@ -307,6 +328,14 @@ footer .cred{font-size:12px;color:var(--texto-meta);max-width:70ch;margin:16px a
     <div class="rule"><h3>Domingo de preparo</h3><p>Frango desfiado, carne moída, arroz, legumes, caldo e pão de batata: em 2 horas a semana fica pronta.</p></div>
   </div>
 </section>
+
+<section class="block wrap" id="avaliacao">
+  <div class="sec"><span class="num">13</span><h2>Avaliação física</h2></div>
+  <p class="lead">Bioimpedância de 08/12/2026. As próximas medidas são em fevereiro e abril, sempre do mesmo jeito: de manhã, em jejum, depois de ir ao banheiro e antes do treino.</p>
+  <div class="av-grid" id="avcharts"></div>
+  <div class="av-wrap"><table class="av-tab" id="avtab"></table></div>
+  <p class="aviso ok"><strong>O que a gente busca:</strong> mais que o número da balança, trocar gordura por músculo. A meta é perder cerca de 3,5 kg de gordura e ganhar 1,7 kg de músculo, chegando perto de 50,5 kg. Por isso a proteína em todas as refeições e o treino 3 vezes por semana são tão importantes.</p>
+</section>
 </main>
 
 <footer class="wrap">
@@ -394,7 +423,7 @@ function picture(o){
 const swapHTML=k=>{const s=SW[k];return `<div class="swap"><h3><i style="background:${col(k)}"></i>${s.t}</h3><p class="base">${esc(s.base)}</p><ul>${s.i.map(([f,q])=>`<li><span>${esc(f)}</span><em>${esc(q)}</em></li>`).join("")}</ul>${s.note?`<p class="note">${esc(s.note)}</p>`:""}</div>`};
 
 document.getElementById("legend").innerHTML=Object.values(G).map(([n,v])=>`<span><i style="background:var(${v})"></i>${n}</span>`).join("");
-document.getElementById("tabs").innerHTML=`<a href="#suplementos" data-id="suplementos">Suplementos</a>`+MEALS.map(m=>`<a href="#${m.id}" data-id="${m.id}">${m.short} <b>${m.time}</b></a>`).join("")+`<a href="#dia" data-id="dia">O seu dia</a><a href="#lembretes" data-id="lembretes">Para lembrar</a><a href="#diario" data-id="diario">Diário</a><a href="#receitas" data-id="receitas">Receitas</a><a href="#compras" data-id="compras">Compras</a><a href="#conservacao" data-id="conservacao">Conservação</a>`;
+document.getElementById("tabs").innerHTML=`<a href="#suplementos" data-id="suplementos">Suplementos</a>`+MEALS.map(m=>`<a href="#${m.id}" data-id="${m.id}">${m.short} <b>${m.time}</b></a>`).join("")+`<a href="#dia" data-id="dia">O seu dia</a><a href="#lembretes" data-id="lembretes">Para lembrar</a><a href="#diario" data-id="diario">Diário</a><a href="#receitas" data-id="receitas">Receitas</a><a href="#compras" data-id="compras">Compras</a><a href="#conservacao" data-id="conservacao">Conservação</a><a href="#avaliacao" data-id="avaliacao">Avaliação</a>`;
 
 document.getElementById("meals").innerHTML=MEALS.map((m,mi)=>`
 <section class="block wrap" id="${m.id}">
@@ -483,6 +512,35 @@ const ssave=()=>{try{localStorage.setItem(SKEY,JSON.stringify(sh))}catch(e){}};
 for(const b of sboxes){b.checked=!!sh[b.dataset.k];b.addEventListener("change",()=>{sh[b.dataset.k]=b.checked;ssave();scount()})}
 document.getElementById("shopreset").addEventListener("click",()=>{sh={};sboxes.forEach(b=>b.checked=false);ssave();scount()});
 scount();
+
+
+/* Avaliação física: preencha fev e abr quando medir */
+const AV=[
+ {d:"Dez/26",peso:52.3,imc:21.8,gord:29.0,mg:15.2,mm:34.8,me:48.8,prot:16.2,mp:8.5,agua:50.5,sub:19.2,visc:4.1,idade:31,tmb:1116},
+ {d:"Fev/27"},
+ {d:"Abr/27"}
+];
+const AVROWS=[["peso","Peso","kg",[45,58],"ok"],["imc","IMC","",null,"ok"],["gord","Gordura corporal","%",null,"at"],["mg","Massa gorda","kg",null,"at"],["mm","Massa muscular","kg",null,"ok"],["me","Músculo esquelético","%",null,"ok"],["prot","Proteína","%",null,"at"],["mp","Massa proteica","kg",null,"at"],["agua","Água corporal","%",null,"ok"],["sub","Gordura subcutânea","%",null,"at"],["visc","Gordura visceral","",null,"ok"],["idade","Idade corporal","anos",null,"at"],["tmb","Taxa metabólica basal","kcal",null,"ok"]];
+const STX={ok:"padrão",at:"atenção"};
+const fmt=v=>String(v).replace(".",",");
+function mini(key,alvo,lo,hi){
+  const W=300,H=120,L=34,R=24,T=12,B=26,xs=i=>L+i*(W-L-R)/2,ys=v=>T+(hi-v)/(hi-lo)*(H-T-B);
+  let g=`<svg viewBox="0 0 ${W} ${H}" role="img">`;
+  [lo,hi].forEach(v=>{g+=`<line x1="${L}" x2="${W-R}" y1="${ys(v)}" y2="${ys(v)}" stroke="var(--linha)"/><text x="${L-6}" y="${ys(v)+4}" text-anchor="end" font-size="10" font-family="DM Mono,monospace" fill="var(--texto-meta)">${fmt(+v.toFixed(1))}</text>`});
+  g+=`<line x1="${L}" x2="${W-R}" y1="${ys(alvo)}" y2="${ys(alvo)}" stroke="var(--sage)" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${W-R}" y="${ys(alvo)+14}" text-anchor="end" font-size="10" font-family="DM Mono,monospace" fill="var(--texto-sage)">meta ${fmt(alvo)}</text>`;
+  const pts=AV.map((a,i)=>a[key]!=null?[xs(i),ys(a[key]),a[key]]:null);
+  const real=pts.filter(Boolean);
+  if(real.length>1)g+=`<polyline fill="none" stroke="var(--acento)" stroke-width="2.5" stroke-linejoin="round" points="${real.map(p=>p[0]+","+p[1]).join(" ")}"/>`;
+  AV.forEach((a,i)=>{g+=`<text x="${xs(i)}" y="${H-6}" text-anchor="middle" font-size="10" font-family="DM Mono,monospace" fill="var(--texto-meta)">${a.d}</text>`;
+    const p=pts[i];
+    if(p)g+=`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="var(--acento)" stroke="var(--superficie)" stroke-width="2"/><text x="${p[0]+10}" y="${p[1]+4}" text-anchor="start" font-size="11" font-weight="600" font-family="DM Mono,monospace" fill="var(--acento-texto)">${fmt(p[2])}</text>`;
+    else g+=`<circle cx="${xs(i)}" cy="${ys((lo+hi)/2)}" r="5" fill="none" stroke="var(--texto-meta)" stroke-dasharray="2 2"/>`;});
+  return g+`</svg>`;
+}
+const avLast=k=>{for(let i=AV.length-1;i>=0;i--)if(AV[i][k]!=null)return AV[i][k]};
+const CH=[["peso","Peso","kg",50.5,48,54,"−1,8 kg até a meta"],["mg","Massa gorda","kg",11.7,10,17,"−3,5 kg de gordura"],["mm","Massa muscular","kg",36.5,33,38,"+1,7 kg de músculo"]];
+document.getElementById("avcharts").innerHTML=CH.map(([k,t,u,alvo,lo,hi,txt])=>`<div class="av-card"><h3>${t}</h3><p class="av-now">${fmt(avLast(k))}<small>${u} hoje</small></p><p class="av-meta">${txt}</p>${mini(k,alvo,lo,hi)}</div>`).join("");
+document.getElementById("avtab").innerHTML=`<tr><th>Medida</th>${AV.map(a=>`<th>${a.d}</th>`).join("")}</tr>`+AVROWS.map(([k,n,u,,st])=>`<tr><td>${n}</td>${AV.map((a,i)=>a[k]!=null?`<td><b>${fmt(a[k])}</b> ${u}${i===0?`<span class="st ${st}">${STX[st]}</span>`:""}</td>`:`<td class="pend">a medir</td>`).join("")}</tr>`).join("");
 
 /* Aba ativa */
 const links=[...document.querySelectorAll(".tabs a")];
