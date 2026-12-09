@@ -240,7 +240,7 @@ footer .cred{font-size:12px;color:var(--texto-meta);max-width:70ch;margin:16px a
   <div class="sup">
     <div class="days" id="days" aria-hidden="true"></div>
     <div id="suprows"></div>
-    <div class="supfoot"><span>Hoje: <b id="cHoje">0 de 12</b></span><span>Na semana: <b id="cSemana">0 de 84</b></span><button type="button" class="btn" id="supreset">Limpar a semana</button></div>
+    <div class="supfoot"><span>Hoje: <b id="cHoje">0 de 11</b></span><span>Na semana: <b id="cSemana">0 de 77</b></span><button type="button" class="btn" id="supreset">Limpar a semana</button></div>
   </div>
   <p class="aviso"><strong>Receita da Dra. Samara · Fase 02, pós-antibiótico:</strong> começar depois de terminar o antibiótico. Manipular o suficiente para 30 dias. Caso tolere bem, manter uso por 60 dias.</p>
 </section>
@@ -251,7 +251,7 @@ footer .cred{font-size:12px;color:var(--texto-meta);max-width:70ch;margin:16px a
   <div class="sec"><span class="num">07</span><h2>O seu dia</h2></div>
   <ul class="day">
     <li><b>6h30</b><span>Acordar</span><small>1 copo de água.</small></li>
-    <li><b>7h</b><span>Café da manhã</span><small>Com a berberina, o multivitamínico e a biotina.</small></li>
+    <li><b>7h</b><span>Café da manhã</span><small>Com a berberina e a biotina.</small></li>
     <li><b>12h30</b><span>Almoço</span><small>Com a vitamina D, a pancreatina e a cápsula de enzimas.</small></li>
     <li><b>16h</b><span>Lanche</span><small>Em dia de treino, 1 hora antes.</small></li>
     <li><b>19h30</b><span>Jantar</span><small>Com a pancreatina e a cápsula de enzimas. Na quarta, antes da aula de inglês.</small></li>
@@ -305,7 +305,6 @@ const G={prot:["Proteína","--g-prot"],carb:["Carboidrato","--g-carb"],leg:["Leg
 /* Suplementos: [id, horário (grupo), nome · dose, como tomar] */
 const SUP=[
  ["berb-m","Manhã · no café da manhã","Berberina 400 mg","Tomar 01 comprimido pela manhã. Cápsulas gastrorresistentes."],
- ["multi","Manhã · no café da manhã","Multivitamínico (o que você já usa)","Mantém por enquanto."],
  ["biotina","Manhã · no café da manhã","Biotina (o que você já usa)","Suspenda 3 dias antes de qualquer exame de sangue."],
  ["glut-1","Ao longo do dia","Glutamina pó · 1ª dose","5 gramas em 1 copo de água."],
  ["glut-2","Ao longo do dia","Glutamina pó · 2ª dose","5 gramas em 1 copo de água."],
@@ -329,7 +328,7 @@ const SW={
 };
 
 const MEALS=[
- {id:"cafe",name:"Café da manhã",short:"Café",time:"7h",sw:["prot","carb","fruta","liq"],note:"Deixe frango desfiado e carne moída prontos na geladeira (duram 3 dias): o café fica pronto em 5 minutos. Berberina, multivitamínico e biotina aqui.",opts:[
+ {id:"cafe",name:"Café da manhã",short:"Café",time:"7h",sw:["prot","carb","fruta","liq"],note:"Deixe frango desfiado e carne moída prontos na geladeira (duram 3 dias): o café fica pronto em 5 minutos. Berberina e biotina aqui.",opts:[
   {t:"Tapioca de frango",i:[["carb","Goma de tapioca","2 col. sopa · 30 g"],["prot","Frango desfiado","3 col. sopa · 60 g"],["fruta","Morango","10 unidades"],["liq","Café coado sem açúcar","100 ml"]],tip:"Espalhe a goma na frigideira fria, ligue o fogo médio e espere grudar. Vire, recheie com o frango temperado com azeite de alho e cebolinha."},
   {t:"Cuscuz com carne moída",i:[["carb","Cuscuz de milho","4 col. sopa · 100 g"],["prot","Carne moída (patinho)","3 col. sopa · 60 g"],["fruta","Mamão papaia","1 xícara picada"],["liq","Café coado sem açúcar","100 ml"]],tip:"Hidrate o flocão com água e sal, cozinhe no vapor por 8 minutos e coloque a carne refogada por cima."},
   {t:"Pão sem glúten com patê de frango",i:[["carb","Pão sem glúten (sem inulina)","2 fatias"],["prot","Patê de frango (receita)","3 col. sopa · 70 g"],["leg","Tomate em rodelas","a gosto"],["fruta","Kiwi","2 pequenos"],["liq","Café coado sem açúcar","100 ml"]],tip:"Leia o rótulo do pão: sem inulina, sem FOS e sem fibra de chicória."},
