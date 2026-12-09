@@ -281,7 +281,7 @@ footer .cred{font-size:12px;color:var(--texto-meta);max-width:70ch;margin:16px a
 
 <section class="block wrap" id="receitas">
   <div class="sec"><span class="num">10</span><h2>Receitas da fase 1</h2></div>
-  <p class="lead">Três preparos que resolvem a semana: o azeite que dá sabor sem gases, o caldo do jantar e o patê do café.</p>
+  <p class="lead">Quatro preparos que resolvem a semana: o azeite que dá sabor sem gases, o caldo do jantar, o pão de batata e o patê do café.</p>
   <div class="row" id="recs"></div>
 </section>
 
@@ -331,7 +331,7 @@ const MEALS=[
  {id:"cafe",name:"Café da manhã",short:"Café",time:"7h",sw:["prot","carb","fruta","liq"],note:"Deixe frango desfiado e carne moída prontos na geladeira (duram 3 dias): o café fica pronto em 5 minutos. Berberina e biotina aqui.",opts:[
   {t:"Tapioca de frango",i:[["carb","Goma de tapioca","2 col. sopa · 30 g"],["prot","Frango desfiado","3 col. sopa · 60 g"],["fruta","Morango","10 unidades"],["liq","Café coado sem açúcar","100 ml"]],tip:"Espalhe a goma na frigideira fria, ligue o fogo médio e espere grudar. Vire, recheie com o frango temperado com azeite de alho e cebolinha."},
   {t:"Cuscuz com carne moída",i:[["carb","Cuscuz de milho","4 col. sopa · 100 g"],["prot","Carne moída (patinho)","3 col. sopa · 60 g"],["fruta","Mamão papaia","1 xícara picada"],["liq","Café coado sem açúcar","100 ml"]],tip:"Hidrate o flocão com água e sal, cozinhe no vapor por 8 minutos e coloque a carne refogada por cima."},
-  {t:"Pão sem glúten com patê de frango",i:[["carb","Pão sem glúten (sem inulina)","2 fatias"],["prot","Patê de frango (receita)","3 col. sopa · 70 g"],["leg","Tomate em rodelas","a gosto"],["fruta","Kiwi","2 pequenos"],["liq","Café coado sem açúcar","100 ml"]],tip:"Leia o rótulo do pão: sem inulina, sem FOS e sem fibra de chicória."},
+  {t:"Pão sem glúten com patê de frango",i:[["carb","Pão sem glúten (sem inulina)","2 fatias"],["prot","Patê de frango (receita)","3 col. sopa · 70 g"],["leg","Tomate em rodelas","a gosto"],["fruta","Kiwi","2 pequenos"],["liq","Café coado sem açúcar","100 ml"]],tip:"Pode trocar por 2 pãezinhos de batata (receita). Se comprar pão pronto, leia o rótulo: sem inulina, sem FOS e sem fibra de chicória."},
   {t:"Mingau de aveia",glass:1,i:[["liq","Leite zero lactose","200 ml"],["carb","Aveia em flocos","3 col. sopa · 30 g"],["fruta","Banana prata pouco madura","½ unidade"],["gord","Canela","a gosto"]],tip:"Para os dias de pressa. Tem menos proteína: nesses dias, capriche no frango do almoço."}
  ]},
  {id:"almoco",name:"Almoço",short:"Almoço",time:"12h30",sw:["prot","carb","leg","gord"],note:"Metade do prato com legumes e folhas. Coma com calma, mastigando bem (você já faz isso muito bem). Sobremesa planejada: 20 g de chocolate 70%.",opts:[
@@ -430,6 +430,7 @@ count();
 const REC=[
  {t:"Azeite de alho",p:"1 vidrinho · dura 4 dias na geladeira",i:["½ xícara de azeite extravirgem (120 ml)","4 dentes de alho cortados ao meio"],m:["Aqueça o azeite com o alho em fogo bem baixo por 5 minutos, sem deixar fritar.","Desligue e deixe esfriar.","Coe e descarte todo o alho.","Guarde em vidro limpo na geladeira."],tip:"O sabor do alho passa para o azeite, mas o que dá gases fica no dente de alho, que é descartado. Use 1 col. chá por refeição."},
  {t:"Caldo de abóbora cabotiá",p:"4 porções · congela por 30 dias",i:["600 g de abóbora cabotiá em cubos","2 mandioquinhas médias","1 col. sopa de azeite de alho","1 col. chá de cúrcuma e gengibre ralado","Sal e cebolinha verde a gosto","Água até cobrir"],m:["Cozinhe a abóbora e a mandioquinha na água com sal até ficarem macias.","Bata com parte da água do cozimento até ficar cremoso.","Volte ao fogo com a cúrcuma, o gengibre e o azeite de alho.","Finalize com cebolinha verde e o frango desfiado."],tip:"No plano: jantar, com 4 col. sopa de frango desfiado."},
+ {t:"Pão de batata (sem lactose, sem glúten e sem ovo)",p:"12 pãezinhos · congela por 30 dias",i:["250 g de batata inglesa cozida e amassada ainda quente","1 xícara de polvilho doce (120 g)","½ xícara de polvilho azedo (60 g)","3 col. sopa de azeite (45 ml)","1 col. chá de sal","Água, só se precisar (até 3 col. sopa)","Orégano ou ervas secas a gosto (opcional)"],m:["Preaqueça o forno a 200 °C e forre uma assadeira com papel-manteiga.","Misture a batata amassada com o azeite e o sal.","Junte os polvilhos aos poucos e sove até a massa ficar lisa e soltar das mãos. Se esfarelar, acrescente água às colheradas.","Faça 12 bolinhas, coloque na assadeira com espaço entre elas.","Asse de 25 a 30 minutos, até dourar por baixo."],tip:"No plano: 2 pãezinhos no lugar das 2 fatias de pão sem glúten do café, recheados com o patê de frango. Congele assados e esquente na airfryer ou no forno por 5 minutos."},
  {t:"Patê de frango",p:"4 porções · dura 3 dias na geladeira",i:["250 g de frango cozido e desfiado","4 col. sopa de iogurte natural zero lactose","Suco de ½ limão","Sal, páprica e cebolinha verde"],m:["Desfie bem o frango ainda morno.","Misture o iogurte, o limão e os temperos.","Amasse com garfo ou pulse no processador."],tip:"No plano: café da manhã com pão sem glúten, ou no biscoito de arroz."}
 ];
 document.getElementById("recs").innerHTML=REC.map((r,n)=>`
@@ -454,7 +455,7 @@ const SHOP=[
  ["Hortifrúti",["Morango – 2 caixas","Kiwi – 6 un","Mamão papaia – 2 un","Mexerica ou laranja – 6 un","Banana prata pouco madura – 6 un","Limão – 6 un","Abóbora cabotiá – 1 kg","Cenoura – 6 un","Abobrinha – 3 un","Chuchu – 2 un","Vagem – 300 g","Tomate – 6 un","Pepino – 2 un","Alface e rúcula – 3 maços","Batata inglesa – 1 kg","Mandioca – 500 g","Mandioquinha – 500 g","Cebolinha, gengibre, alho (só para o azeite)"]],
  ["Açougue",["Peito de frango – 1,5 kg","Patinho (bife e moído) – 1 kg"]],
  ["Zero lactose",["Leite zero lactose – 2 L","Iogurte natural zero lactose – 7 un"]],
- ["Mercearia",["Arroz branco","Goma de tapioca – 500 g","Flocão de milho – 500 g","Aveia em flocos – 1 pacote","Biscoito de arroz – 1 pacote","Pão sem glúten (sem inulina)","Macarrão de arroz – 500 g","Pasta de amendoim integral","Chocolate 70% – 1 barra","Azeite extravirgem","Café","Páprica, cúrcuma e orégano"]],
+ ["Mercearia",["Arroz branco","Goma de tapioca – 500 g","Flocão de milho – 500 g","Aveia em flocos – 1 pacote","Biscoito de arroz – 1 pacote","Polvilho doce e polvilho azedo – 500 g cada","Pão sem glúten (sem inulina)","Macarrão de arroz – 500 g","Pasta de amendoim integral","Chocolate 70% – 1 barra","Azeite extravirgem","Café","Páprica, cúrcuma e orégano"]],
  ["Chás",["Hortelã","Gengibre","Erva-cidreira"]],
  ["Farmácia (receita da Dra. Samara)",["Berberina 400 mg – manipulada","Glutamina pó – 1 caixa","Fibregum, Pura Fiber ou Prebiotic – 1 caixa","Vitamina D3 Addera D3 ou Sany D 2.000 UI","Pancreatina 200 mg – manipulada","Bromelina + Actinidina + Alfagalactosidase – manipulada"]]
 ];
