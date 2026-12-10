@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Proposta para Thalita</title>
+<meta name="claude:search" content="Proposta de acompanhamento nutricional para uma paciente: explica como funciona o atendimento, mostra um celular interativo com abas e rolagem simulando o plano alimentar visual, lista de compras e guia de suplementação, e apresenta os planos avulso, trimestral e semestral com valores. Página em tons terra e sálvia, como um orçamento acolhedor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400&display=swap">
+<style>
+/* VOICE: acolhedor, claro, sem jargão; uma conversa da Lua com a Thalita
+   IDEA: um orçamento que já mostra o produto: o plano chega no celular dela
+   PICTURE: um celular com o plano visual aberto, no primeiro bloco
+   COLOUR and TYPE: Design System Lua Leite v2.0 (PDF nov/2026) (terra, sálvia, creme), Cormorant Garamond + DM Sans
+   LAYOUT: abertura com celular, diferença, passo a passo, exemplo do plano, o que vem junto, planos, próximos passos */
+:root{color-scheme:light dark;
+--bg:light-dark(#FAF6F0,#1C1916);--paper:light-dark(#FFFFFF,#26221E);--ink:light-dark(#2C2420,#EFE7DD);--soft:light-dark(#5C4F48,#CFC4B8);--muted:light-dark(#9C8E86,#A89C90);--line:light-dark(#E8DDD4,#3A332D);
+--terra:light-dark(#C4845A,#D99B72);--terra-ink:light-dark(#9A5F38,#E9B18D);--terra-soft:light-dark(#EDD5C2,#3C2B20);
+--sage:light-dark(#8A9E7F,#A7BB9C);--sage-ink:light-dark(#5E7354,#B9CCAE);--sage-soft:light-dark(#DAE5D5,#28311F);--shadow:0 2px 16px rgb(44 36 32/.08);
+--g-prot:#C4845A;--g-carb:#E2B867;--g-leg:#8A9E7F;--g-fruta:#D9788A;--g-gord:#B7A35C}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1 em,h2 em{font-style:italic;color:var(--terra-ink)}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding-inline:max(18px,4vw)}
+.band{padding-block:clamp(40px,6vw,72px)}
+.band h2{font-size:clamp(32px,4.6vw,46px);margin-bottom:10px}
+.lead{color:var(--soft);max-width:62ch}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<radialGradient id="pl" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#fff"/><stop offset=".78" stop-color="#FBF8F3"/><stop offset="1" stop-color="#E9DFD3"/></radialGradient>
+<g id="leaf"><path d="M0 0c6-10 20-12 26-4-6 10-20 12-26 4z" fill="#7FA05E"/><path d="M2 0l20-3" stroke="#5E7A44" stroke-width="1"/></g>
+<g id="grain"><ellipse rx="3.2" ry="1.4" fill="#fff" stroke="#E6DCC9" stroke-width=".6"/></g>
+</defs>
+<symbol id="p1" viewBox="0 0 200 200">
+ <circle cx="100" cy="104" r="92" fill="#000" opacity=".08"/><circle cx="100" cy="100" r="92" fill="url(#pl)"/><circle cx="100" cy="100" r="72" fill="none" stroke="#EDE4D8" stroke-width="2"/>
+ <path d="M100 100 L100 32 A68 68 0 0 1 162 128 Z" fill="#F4EEE2"/>
+ <g transform="translate(118 62)"><use href="#grain" x="0" y="0"/><use href="#grain" x="9" y="4"/><use href="#grain" x="-4" y="9" transform="rotate(30)"/><use href="#grain" x="14" y="14"/><use href="#grain" x="4" y="18"/><use href="#grain" x="22" y="24"/><use href="#grain" x="12" y="28"/><use href="#grain" x="26" y="38"/><use href="#grain" x="16" y="40"/><use href="#grain" x="6" y="30"/><use href="#grain" x="-2" y="20"/></g>
+ <ellipse cx="128" cy="140" rx="26" ry="20" fill="#5B3424"/><g fill="#7A4A35"><ellipse cx="120" cy="136" rx="4" ry="2.5"/><ellipse cx="132" cy="142" rx="4" ry="2.5"/><ellipse cx="138" cy="132" rx="4" ry="2.5"/><ellipse cx="124" cy="148" rx="4" ry="2.5"/></g>
+ <rect x="56" y="104" width="54" height="34" rx="14" fill="#D9A25C" transform="rotate(-14 83 121)"/><g stroke="#A86F35" stroke-width="3" stroke-linecap="round" transform="rotate(-14 83 121)"><path d="M66 110l8 22M80 108l8 24M94 108l8 24"/></g>
+ <g transform="translate(46 58)"><use href="#leaf"/><use href="#leaf" transform="translate(18 -6) rotate(40)"/><use href="#leaf" transform="translate(8 18) rotate(-30)"/><use href="#leaf" transform="translate(30 14) rotate(80)"/><circle cx="30" cy="2" r="7" fill="#D9534F"/><circle cx="14" cy="30" r="6" fill="#D9534F"/><circle cx="40" cy="26" r="5" fill="#F0C24B"/></g>
+</symbol>
+<symbol id="p2" viewBox="0 0 200 200">
+ <circle cx="100" cy="104" r="92" fill="#000" opacity=".08"/><circle cx="100" cy="100" r="92" fill="url(#pl)"/><circle cx="100" cy="100" r="72" fill="none" stroke="#EDE4D8" stroke-width="2"/>
+ <path d="M48 96c10-26 70-34 98-14 6 6 4 14-4 18-30 16-80 16-94-4z" fill="#F3E3C8"/><path d="M60 92c20-10 50-12 76-4" stroke="#E2C9A0" stroke-width="3" fill="none"/><path d="M64 102c20 4 46 2 66-4" stroke="#E2C9A0" stroke-width="3" fill="none"/>
+ <circle cx="138" cy="70" r="13" fill="#F5D547"/><circle cx="138" cy="70" r="9" fill="#FBE98A"/><path d="M138 61v18M129 70h18" stroke="#F5D547" stroke-width="1.4"/>
+ <g fill="#E58B3A"><path d="M60 130c6-12 26-12 30 0-4 12-24 14-30 0z"/><path d="M84 146c6-12 26-12 30 0-4 12-24 14-30 0z"/></g><g fill="#F2A65E"><ellipse cx="75" cy="130" rx="8" ry="4"/><ellipse cx="99" cy="146" rx="8" ry="4"/></g>
+ <g fill="#5F8F3E"><circle cx="128" cy="128" r="9"/><circle cx="138" cy="122" r="8"/><circle cx="140" cy="134" r="8"/><circle cx="130" cy="140" r="7"/></g><path d="M134 132l-6 14" stroke="#86A96A" stroke-width="4" stroke-linecap="round"/>
+ <g fill="#EE8A3C" stroke="#D2712A" stroke-width="1"><circle cx="118" cy="154" r="6"/><circle cx="150" cy="150" r="6"/><circle cx="154" cy="112" r="5"/></g>
+</symbol>
+<symbol id="p3" viewBox="0 0 200 200">
+ <rect x="18" y="40" width="140" height="120" rx="18" fill="#000" opacity=".08" transform="translate(0 4)"/><rect x="18" y="40" width="140" height="120" rx="18" fill="#FFFFFF" stroke="#E2D7C9" stroke-width="3"/>
+ <path d="M88 48v104" stroke="#E2D7C9" stroke-width="3"/><path d="M92 100h60" stroke="#E2D7C9" stroke-width="3"/>
+ <g fill="none" stroke="#E7C26A" stroke-width="4" stroke-linecap="round"><path d="M30 62c8-6 14 6 22 0s14 6 22 0"/><path d="M30 76c8-6 14 6 22 0s14 6 22 0"/><path d="M30 90c8-6 14 6 22 0s14 6 22 0"/><path d="M30 104c8-6 14 6 22 0s14 6 22 0"/><path d="M30 118c8-6 14 6 22 0s14 6 22 0"/><path d="M30 132c8-6 14 6 22 0s14 6 22 0"/></g>
+ <g fill="#7A4532"><circle cx="104" cy="62" r="5"/><circle cx="116" cy="70" r="6"/><circle cx="130" cy="60" r="5"/><circle cx="140" cy="74" r="6"/><circle cx="108" cy="80" r="5"/><circle cx="124" cy="84" r="6"/><circle cx="138" cy="88" r="4"/></g>
+ <g><rect x="100" y="112" width="12" height="12" rx="3" fill="#9CBF6A"/><rect x="118" y="118" width="12" height="12" rx="3" fill="#EE8A3C"/><rect x="134" y="110" width="12" height="12" rx="3" fill="#9CBF6A"/><rect x="104" y="132" width="12" height="12" rx="3" fill="#EE8A3C"/><rect x="124" y="136" width="12" height="12" rx="3" fill="#9CBF6A"/><rect x="138" y="130" width="10" height="10" rx="3" fill="#EE8A3C"/></g>
+ <circle cx="176" cy="156" r="18" fill="#D9534F"/><ellipse cx="170" cy="150" rx="5" ry="3" fill="#F08A86"/><path d="M176 138c0-6 4-10 8-11" stroke="#6B4A2E" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M180 132c6-4 12-2 12-2-4 6-10 6-12 2z" fill="#7FA05E"/>
+</symbol>
+<symbol id="p4" viewBox="0 0 200 200">
+ <circle cx="96" cy="108" r="80" fill="#000" opacity=".08"/><circle cx="96" cy="104" r="80" fill="url(#pl)"/>
+ <ellipse cx="86" cy="100" rx="46" ry="40" fill="#FBF3E4" stroke="#EADBC2" stroke-width="3"/><path d="M50 96c20 8 52 8 72 0" stroke="#EADBC2" stroke-width="2" fill="none"/>
+ <g><ellipse cx="78" cy="98" rx="20" ry="15" fill="#fff"/><circle cx="80" cy="98" r="8" fill="#F2B632"/></g>
+ <g fill="#D9534F"><path d="M112 128c0-8 12-8 12 0 0 6-6 10-6 10s-6-4-6-10z"/><path d="M126 138c0-8 12-8 12 0 0 6-6 10-6 10s-6-4-6-10z"/></g><g fill="#7FA05E"><path d="M114 120l4 4 4-4z"/><path d="M128 130l4 4 4-4z"/></g>
+ <circle cx="162" cy="58" r="24" fill="#fff" stroke="#E2D7C9" stroke-width="3"/><circle cx="162" cy="58" r="17" fill="#6B4228"/><ellipse cx="156" cy="53" rx="6" ry="3" fill="#8A5A3A"/><path d="M186 58h8" stroke="#E2D7C9" stroke-width="5" stroke-linecap="round"/>
+</symbol>
+<symbol id="p5" viewBox="0 0 200 200">
+ <ellipse cx="100" cy="150" rx="70" ry="14" fill="#000" opacity=".08"/>
+ <path d="M30 86h140c0 44-30 70-70 70S30 130 30 86z" fill="#fff" stroke="#E2D7C9" stroke-width="3"/>
+ <ellipse cx="100" cy="86" rx="70" ry="20" fill="#F6F1E8" stroke="#E2D7C9" stroke-width="3"/>
+ <g fill="#E8D3A2"><circle cx="70" cy="84" r="4"/><circle cx="80" cy="90" r="3"/><circle cx="64" cy="92" r="3"/><circle cx="76" cy="78" r="3"/></g>
+ <g fill="#5A4A8A"><circle cx="112" cy="80" r="6"/><circle cx="122" cy="88" r="6"/><circle cx="108" cy="92" r="5"/></g>
+ <g fill="#D9534F"><path d="M132 74c0-8 12-8 12 0 0 6-6 10-6 10s-6-4-6-10z"/></g>
+ <g fill="#F2D06B"><ellipse cx="94" cy="80" rx="10" ry="6"/><ellipse cx="146" cy="92" rx="9" ry="5"/></g>
+</symbol>
+<symbol id="p6" viewBox="0 0 200 200">
+ <circle cx="100" cy="104" r="92" fill="#000" opacity=".08"/><circle cx="100" cy="100" r="92" fill="url(#pl)"/><circle cx="100" cy="100" r="72" fill="none" stroke="#EDE4D8" stroke-width="2"/>
+ <path d="M50 100c0-28 58-34 80-14 10 10 4 30-14 34-26 6-66 4-66-20z" fill="#F2C84B"/><path d="M60 98c16-8 40-8 58-2" stroke="#E0AE2E" stroke-width="3" fill="none"/>
+ <g fill="#5F8F3E"><circle cx="76" cy="96" r="4"/><circle cx="96" cy="102" r="4"/><circle cx="110" cy="92" r="3"/></g><g fill="#D9534F"><circle cx="86" cy="90" r="3.5"/><circle cx="104" cy="106" r="3.5"/></g>
+ <g transform="translate(110 118)"><use href="#leaf"/><use href="#leaf" transform="translate(16 -4) rotate(40)"/><use href="#leaf" transform="translate(6 16) rotate(-30)"/><circle cx="28" cy="16" r="6" fill="#D9534F"/></g>
+ <g fill="#9CBF6A"><circle cx="60" cy="134" r="8"/><circle cx="74" cy="142" r="7"/></g>
+</symbol>
+</svg>
+
+<style>
+.hero{padding-block:28px 48px;background:linear-gradient(180deg,var(--terra-soft),var(--bg))}
+.logo{height:58px;width:auto;display:block}
+.logo.dk{display:none}
+:root[data-theme=dark] .logo.lt{display:none}:root[data-theme=dark] .logo.dk{display:block}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .logo.lt{display:none}:root:not([data-theme=light]) .logo.dk{display:block}}
+.brand{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 20px;margin-bottom:28px}
+.brand small{font-family:"DM Mono",monospace;font-size:12px;color:var(--soft)}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:36px;align-items:center}
+.hi{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:30px;color:var(--terra-ink);margin-bottom:6px}
+.hero h1{font-size:clamp(38px,6vw,56px)}
+.hero .lead{margin-top:16px;font-size:17.5px}
+.goal{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.goal span{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px}
+.phone{width:300px;max-width:100%;height:600px;border-radius:42px;background:#2C2420;padding:12px;box-shadow:0 30px 60px rgb(44 36 32/.25),inset 0 0 0 2px #4a3f38}
+.screen{height:100%;min-height:0;border-radius:32px;background:#FAF6F0;overflow:hidden;color:#2C2420;display:flex;flex-direction:column}
+.sbar{height:28px;flex:none;display:flex;justify-content:center;align-items:center}
+.sbar i{width:80px;height:18px;border-radius:12px;background:#2C2420}
+.sh{padding:6px 16px 8px;flex:none}
+.sh small{font-size:11px;color:#8A7C73}
+.sh b{display:block;font-family:"Cormorant Garamond",serif;font-size:22px;line-height:1.05}
+.stabs{display:flex;gap:6px;padding:0 16px 10px;overflow-x:auto;flex:none;scrollbar-width:none}
+.stabs::-webkit-scrollbar,.sbody::-webkit-scrollbar{display:none}
+.stabs button{flex:none;font:500 11px "DM Sans",sans-serif;padding:6px 11px;border-radius:999px;border:1px solid #E8DDD4;background:#fff;color:#2C2420;cursor:pointer}
+.stabs button[aria-selected=true]{background:#C4845A;border-color:#C4845A;color:#fff}
+.sbody{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:2px 0 18px;scrollbar-width:none;scroll-behavior:smooth}
+.smeta{display:flex;justify-content:space-between;align-items:baseline;padding:0 16px 8px}
+.smeta b{font-family:"Cormorant Garamond",serif;font-size:19px}
+.smeta span{font-family:"DM Mono",monospace;font-size:11px;color:#9A5F38}
+.snote{margin:0 16px 10px;font-size:10.5px;color:#5C4F48;line-height:1.45}
+.scard{margin:0 16px 10px;background:#fff;border:1px solid #E8DDD4;border-radius:12px;overflow:hidden}
+.splate{height:84px;background:#F3E3D6;display:grid;place-items:center}
+.splate svg{width:74px;height:74px}
+.scard p{padding:8px 12px 2px;font-family:"Cormorant Garamond",serif;font-weight:700;font-size:15px}
+.scard ul{list-style:none;margin:0;padding:0 12px 10px;font-size:10.5px}
+.scard li{display:flex;justify-content:space-between;gap:8px;border-top:1px dotted #E8DDD4;padding:4px 0}
+.scard li em{font-style:normal;color:#9A5F38;white-space:nowrap}
+.stip{margin:0 12px 10px;font-size:10px;color:#5E7354;background:#DAE5D5;border-radius:8px;padding:6px 8px}
+.slist{margin:0 16px 10px;background:#fff;border:1px solid #E8DDD4;border-radius:12px;padding:6px 12px}
+.slist h4{margin:6px 0 2px;font:600 11px "DM Sans",sans-serif;color:#5E7354}
+.slist label{display:flex;gap:8px;align-items:center;font-size:11px;padding:4px 0;border-top:1px dotted #E8DDD4;cursor:pointer}
+.slist input{accent-color:#8A9E7F;width:13px;height:13px;margin:0}
+.slist input:checked+span{text-decoration:line-through;color:#9C8E86}
+.ssup{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;font-size:11px;padding:7px 0;border-top:1px dotted #E8DDD4}
+.swk{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:4px 0 8px}.swk label{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9.5px;color:#5C4F48;border:0;padding:0}.swk input{width:16px;height:16px;accent-color:#8A9E7F}
+.sfb{margin:0 16px 10px 40px;background:#DCF2D0;border-radius:12px 12px 2px 12px;padding:8px 10px;font-size:10.5px;line-height:1.45;color:#2C2420}.sfb small{display:block;font-size:9.5px;color:#5E7354;margin-bottom:2px}
+.ssup:first-child{border-top:0}.ssup small{grid-column:1/-1;color:#8A7C73;font-size:10px}.ssup em{font-style:normal;color:#9A5F38}
+.shint{position:absolute;bottom:6px;left:50%;translate:-50% 0;width:90px;height:4px;border-radius:4px;background:#2C2420;opacity:.8}
+.phone .screen{position:relative}
+.phwrap{justify-self:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+.phwrap>small{font-size:13px;color:var(--soft)}
+@media(max-width:760px){.hgrid{grid-template-columns:1fr}.phone{width:280px;height:560px}}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><img class="logo lt" src="logo.png" alt="Lua Leite Nutricionista"><img class="logo dk" src="logo-clara.png" alt="Lua Leite Nutricionista"><small>Nutricionista · CRN/DF 16507 · @lualeitenutri</small></div>
+    <div class="hgrid">
+      <div>
+        <p class="hi">Oi, Thalita!</p>
+        <h1>Seu preparo para a cirurgia, com um plano feito <em>só para você</em></h1>
+        <p class="lead">Fiquei muito feliz com a sua indicação. Você me contou que quer chegar à cirurgia mais leve, que já treina e já vê as roupas e o espelho mudando. Montei esta página para você ver, com calma, como é o meu atendimento, o que você recebe e os valores.</p>
+        <div class="goal" aria-label="O que você me contou">
+          <span>Meta: cerca de 10 kg</span><span>Lipo + abdominoplastia</span><span>Mastopexia com prótese</span><span>Já treina</span><span>Lactose às vezes incomoda</span>
+        </div>
+      </div>
+      <div class="phwrap"><div class="phone" aria-label="Exemplo de como o plano aparece no celular">
+        <div class="screen">
+          <div class="sbar"><i></i></div>
+          <div class="sh"><small>Seu plano alimentar · exemplo</small><b>Plano visual da Thalita</b></div>
+          <div class="stabs" id="stabs" role="tablist"></div>
+          <div class="sbody" id="sbody" role="tabpanel"></div>
+          <span class="shint" aria-hidden="true"></span>
+        </div>
+      </div><small>Toque nas abas e role a tela do celular</small></div>
+</div>
+    </div>
+  </div>
+</header>
+
+<style>
+.aph{margin:0;position:relative;padding:0 28px 40px 0}
+.aph .main{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:12px;box-shadow:var(--shadow);display:block}
+.inset{position:absolute;right:0;bottom:0;width:38%;margin:0;background:var(--paper);padding:6px 6px 4px;border-radius:12px;box-shadow:0 10px 24px rgb(44 36 32/.18);rotate:3deg}
+.inset img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:top;border-radius:8px;display:block}
+.inset figcaption{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:16px;text-align:center;padding:4px 0 2px;color:var(--terra-ink)}
+.about .stats{margin-top:22px}
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stat{background:var(--terra-soft);border-radius:12px;padding:20px}
+.stat:nth-child(2){background:var(--sage-soft)}
+.stat b{display:block;white-space:nowrap;font-family:"Cormorant Garamond",serif;font-size:clamp(34px,4.2vw,48px);line-height:1;color:var(--terra-ink)}
+.stat:nth-child(2) b{color:var(--sage-ink)}
+.stat span{font-size:14.5px;color:var(--soft)}
+.stat.wide{grid-column:1/-1;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow)}
+.stat.wide p{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:22px;line-height:1.3;color:var(--ink)}
+.areas{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.areas span{border:1px solid var(--terra);color:var(--terra-ink);border-radius:999px;padding:6px 14px;font-size:14.5px}
+.about .lead{margin-top:12px}
+@media(max-width:760px){.about{grid-template-columns:1fr}.aph{max-width:420px}}
+</style>
+<section class="band wrap">
+  <div class="about">
+    <figure class="aph">
+      <img class="main" src="lua-retrato.jpg" alt="Lua Leite no consultório" width="800" height="1200">
+      <figure class="inset"><img src="lua-inicio.jpg" alt="Lua no início da carreira" width="500" height="750"><figcaption>Lá no começo</figcaption></figure>
+    </figure>
+    <div>
+      <h2>Prazer, eu sou a <em>Lua</em></h2>
+      <p class="lead">Sou nutricionista há 9 anos e já acompanhei mais de mil pessoas. A base de tudo o que eu faço é o comportamento alimentar: olhar para a sua relação com a comida, a sua rotina e o que acontece por trás de cada escolha. Sou especialista em comportamento alimentar pelo IPGS e estou me especializando em neurodivergências pelo INADES.</p>
+      <p class="lead">Atendo online para todo o Brasil e no presencial em Águas Claras (DF). Para você, que treina e está se preparando para uma cirurgia, junto as duas coisas que mais importam agora: cuidar do corpo da mulher e da sua performance.</p>
+      <div class="stats">
+      <div class="stat"><b>9 anos</b><span>de formada</span></div>
+      <div class="stat"><b>+1.000</b><span>pacientes atendidas</span></div>
+      <div class="stat wide"><p>"Cada plano é único porque cada pessoa é única, com sua história, seu ritmo e suas necessidades."</p></div>
+    </div>
+      <div class="areas" aria-label="Áreas de atuação"><span>Comportamento alimentar</span><span>Saúde da mulher</span><span>Longevidade</span><span>Neurodivergências</span><span>Nutrição esportiva</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:24px}
+.vs div{border-radius:12px;padding:22px 24px}
+.vs .no{box-shadow:var(--shadow);background:var(--paper);border:1px solid var(--line)}
+.vs .yes{background:var(--sage-soft)}
+.vs h3{font-size:24px;margin-bottom:10px}
+.vs ul{margin:0;padding-left:18px;color:var(--soft)}
+.vs li{margin:5px 0}
+@media(max-width:640px){.vs{grid-template-columns:1fr}}
+</style>
+<section class="band wrap">
+  <h2>Por que aqui vai ser <em>diferente</em></h2>
+  <p class="lead">Você contou que já foi a uma nutricionista e saiu com uma ficha pronta de dicas. Eu entendo a frustração. Uma ficha igual para todo mundo não conhece a sua rotina, o seu treino nem o seu objetivo.</p>
+  <div class="vs">
+    <div class="no"><h3>Ficha pronta</h3><ul><li>As mesmas dicas para qualquer pessoa</li><li>Nada sobre o seu treino e a sua rotina</li><li>Você fica sozinha depois da consulta</li><li>Sem ajuste quando algo não funciona</li></ul></div>
+    <div class="yes"><h3>Comigo</h3><ul><li>Plano montado a partir da sua história, dos seus exames e do que você gosta de comer</li><li>Pensado para perder gordura e manter a musculatura que você já construiu</li><li>Opções sem lactose quando fizer sentido para a sua barriga</li><li>Eu te acompanho de perto e ajusto o plano ao longo do caminho</li></ul></div>
+  </div>
+</section>
+
+<style>
+.how{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,48px);align-items:start}
+.howph{margin:0;position:sticky;top:24px}
+.howph img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:60% center;border-radius:12px;box-shadow:var(--shadow);display:block}
+.howph figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+@media(max-width:820px){.how{grid-template-columns:1fr}.howph{position:static;order:-1}.howph img{aspect-ratio:4/3}}
+.steps{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:0}
+.steps li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:18px;padding:18px 0;border-top:1px solid var(--line)}
+.steps b{font-family:"Cormorant Garamond",serif;font-size:40px;line-height:1;color:var(--terra)}
+.steps h3{font-size:24px;margin-bottom:4px}
+.steps p{color:var(--soft)}
+</style>
+<section class="band wrap" style="padding-top:0">
+  <div class="how"><div>
+  <h2>Como funciona o <em>atendimento</em></h2>
+  <ol class="steps">
+    <li><b>1</b><div><h3>Pré-consulta</h3><p>Você responde um questionário sobre saúde, rotina, treino, sono e alimentação. Se tiver exames recentes, me envie também. Assim a consulta já começa com tudo na mesa.</p></div></li>
+    <li><b>2</b><div><h3>Consulta de 1h a 1h30</h3><p>Online ou presencial em Águas Claras (DF). Conversamos com calma sobre a cirurgia, o prazo que você tem, o que já tentou e o que pesa no seu dia a dia. Sem pressa e sem julgamento.</p></div></li>
+    <li><b>3</b><div><h3>Seu plano chega no celular</h3><p>Você recebe o plano visual como uma página no celular: cada refeição com opções que valem o mesmo, para você escolher conforme o dia. Junto vão a lista de compras e o guia de suplementação.</p></div></li>
+    <li><b>4</b><div><h3>Acompanhamento</h3><p>Durante o plano você fala comigo pelo WhatsApp para dúvidas e ajustes. Você manda o seu diário alimentar (pode ser foto do prato) e eu te devolvo um retorno com o que está indo bem e o que vale ajustar. Nos retornos olhamos peso, medidas e como você está se sentindo, e mexemos no que precisar.</p></div></li>
+    <li><b>5</b><div><h3>Reta final e pós-operatório</h3><p>Perto da cirurgia cuidamos para você chegar bem nutrida, com proteína e nutrientes em dia, o que ajuda na recuperação e na cicatrização. Sempre em conversa com as orientações do seu cirurgião.</p></div></li>
+  </ol>
+  </div>
+  <figure class="howph"><img src="lua-online.jpg" alt="Lua em atendimento online" width="1100" height="802"><figcaption>Atendimento online para todo o Brasil ou presencial em Águas Claras</figcaption></figure></div>
+</section>
+
+<style>
+.ex{background:var(--terra-soft)}
+.exgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
+.card{box-shadow:var(--shadow);background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.ph{aspect-ratio:16/9;background:var(--sage-soft);display:grid;place-items:center}
+.ph{background:radial-gradient(circle at 30% 20%,#F6E7DA,#EDD5C2)}
+.ph svg{width:62%;height:auto;aspect-ratio:1;filter:drop-shadow(0 8px 14px rgb(44 36 32/.12))}
+.cb{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cb h3{font-size:22px}
+.items{list-style:none;margin:0;padding:0}
+.items li{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:6px 0;border-top:1px dotted var(--line);font-size:15px}
+.items li:first-child{border-top:0}
+.items i{width:9px;height:9px;border-radius:50%}
+.items em{font-style:normal;color:var(--terra-ink);font-size:13.5px;white-space:nowrap}
+.tip{margin-top:auto;font-size:14px;color:var(--sage-ink);background:var(--sage-soft);border-radius:10px;padding:9px 12px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;color:var(--soft);margin-top:14px}
+.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:11px;height:11px;border-radius:50%}
+.extra{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.box{box-shadow:var(--shadow);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+.box h3{font-size:22px;margin-bottom:10px}
+.chk{list-style:none;margin:0;padding:0;columns:2;column-gap:20px;font-size:15px}
+.chk li{break-inside:avoid;padding:4px 0 4px 24px;position:relative}
+.chk li::before{content:"";position:absolute;left:0;top:9px;width:13px;height:13px;border-radius:4px;border:1.5px solid var(--sage)}
+.sup{font-size:15px}
+.sup div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:8px 0;border-top:1px dotted var(--line)}
+.sup div:first-child{border-top:0}
+.sup small{display:block;color:var(--muted);font-size:13.5px}
+.sup em{font-style:normal;color:var(--terra-ink);font-size:13.5px;white-space:nowrap}
+.supx-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.supx-h b{font-family:"Cormorant Garamond",serif;font-size:21px}
+.tag{font-size:12px;background:var(--terra-soft);color:var(--terra-ink);border-radius:999px;padding:3px 10px}
+.supx dl{margin:0;font-size:14.5px}.supx dl div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;padding:6px 0;border-top:1px dotted var(--line)}
+.supx dt{color:var(--muted)}.supx dd{margin:0}
+.wk-t{font-size:13.5px;color:var(--sage-ink);margin:12px 0 6px}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.wk label{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--soft);cursor:pointer}
+.wk input{appearance:none;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--sage);margin:0;cursor:pointer;display:grid;place-items:center}
+.wk input:checked{background:var(--sage)}.wk input:checked::after{content:"";width:9px;height:5px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.note{font-size:13.5px;color:var(--muted);margin-top:16px}
+@media(max-width:820px){.exgrid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.exgrid .card{flex:0 0 82%;scroll-snap-align:center}.extra{grid-template-columns:1fr}}
+@media(max-width:420px){.chk{columns:1}}
+</style>
+<section class="band ex">
+  <div class="wrap">
+    <h2>Um exemplo de <em>plano alimentar</em></h2>
+    <p class="lead">É assim que o almoço aparece no seu plano. Você escolhe uma opção por refeição, e todas valem o mesmo. As cores mostram os grupos de alimento, para você montar o prato de olho.</p>
+    <div class="legend"><span><i style="background:var(--g-prot)"></i>Proteína</span><span><i style="background:var(--g-carb)"></i>Carboidrato</span><span><i style="background:var(--g-leg)"></i>Legumes e verduras</span><span><i style="background:var(--g-gord)"></i>Gorduras boas</span><span><i style="background:var(--g-fruta)"></i>Fruta</span></div>
+    <div class="exgrid">
+      <article class="card"><div class="ph"><svg role="img" aria-label="Ilustração do prato"><use href="#p1"/></svg></div>
+        <div class="cb"><h3>Opção 1 · Prato do dia a dia</h3><ul class="items">
+          <li><i style="background:var(--g-carb)"></i>Arroz integral<em>4 col. sopa</em></li>
+          <li><i style="background:var(--g-carb)"></i>Feijão<em>1 concha</em></li>
+          <li><i style="background:var(--g-prot)"></i>Frango grelhado<em>120 g</em></li>
+          <li><i style="background:var(--g-leg)"></i>Salada crua<em>½ prato</em></li>
+          <li><i style="background:var(--g-gord)"></i>Azeite<em>1 col. chá</em></li></ul>
+          <p class="tip">Comece pela salada: ajuda na saciedade.</p></div></article>
+      <article class="card"><div class="ph"><svg role="img" aria-label="Ilustração do prato"><use href="#p2"/></svg></div>
+        <div class="cb"><h3>Opção 2 · Peixe e legumes</h3><ul class="items">
+          <li><i style="background:var(--g-prot)"></i>Tilápia assada<em>150 g</em></li>
+          <li><i style="background:var(--g-carb)"></i>Batata-doce<em>100 g</em></li>
+          <li><i style="background:var(--g-leg)"></i>Legumes no vapor<em>1 xíc.</em></li>
+          <li><i style="background:var(--g-leg)"></i>Folhas verdes<em>à vontade</em></li>
+          <li><i style="background:var(--g-gord)"></i>Azeite<em>1 col. chá</em></li></ul>
+          <p class="tip">Boa opção para dias de treino à tarde.</p></div></article>
+      <article class="card"><div class="ph"><svg role="img" aria-label="Ilustração do prato"><use href="#p3"/></svg></div>
+        <div class="cb"><h3>Opção 3 · Para levar na marmita</h3><ul class="items">
+          <li><i style="background:var(--g-prot)"></i>Carne moída magra<em>120 g</em></li>
+          <li><i style="background:var(--g-carb)"></i>Macarrão integral<em>1 pegador</em></li>
+          <li><i style="background:var(--g-leg)"></i>Abobrinha e cenoura<em>1 xíc.</em></li>
+          <li><i style="background:var(--g-fruta)"></i>Fruta de sobremesa<em>1 unid.</em></li></ul>
+          <p class="tip">Dá para congelar em porções na semana.</p></div></article>
+    </div>
+    <div class="extra">
+      <div class="box"><h3>Lista de compras</h3><ul class="chk">
+        <li>Ovos</li><li>Peito de frango</li><li>Tilápia</li><li>Iogurte sem lactose</li><li>Arroz integral</li><li>Feijão</li><li>Aveia</li><li>Batata-doce</li><li>Folhas verdes</li><li>Abobrinha e cenoura</li><li>Frutas da estação</li><li>Azeite de oliva</li></ul></div>
+      <div class="box"><h3>Guia de suplementação</h3>
+        <div class="supx">
+          <div class="supx-h"><b>Vitamina B12</b><span class="tag">exemplo</span></div>
+          <dl><div><dt>Para que serve</dt><dd>Energia, disposição e formação das células do sangue.</dd></div>
+          <div><dt>Dose</dt><dd>1 dose ao dia</dd></div>
+          <div><dt>Quando</dt><dd>No café da manhã</dd></div>
+          <div><dt>Marcas</dt><dd>Indicadas pela Lua, prontas ou manipuladas</dd></div></dl>
+          <p class="wk-t">Marque os dias em que tomou</p>
+          <div class="wk" id="wk"></div>
+        </div></div></div>
+    </div>
+    <p class="note">Exemplo ilustrativo, com pratos desenhados. O seu plano, a lista de compras e a suplementação são montados depois da consulta, a partir da sua avaliação.</p>
+  </div>
+</section>
+
+<style>
+.inc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px;margin-top:24px}
+.inc div{box-shadow:var(--shadow);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.inc h3{font-size:21px;margin-bottom:4px}
+.inc p{font-size:15px;color:var(--soft)}
+</style>
+<section class="band wrap">
+  <h2>O que está <em>incluído</em></h2>
+  <p class="lead">O valor não é só da consulta. É de todo o cuidado em volta dela.</p>
+  <div class="inc">
+    <div><h3>Acolhimento</h3><p>Escuta de verdade, sem julgamento. A comida tem história, e a gente olha para ela também.</p></div>
+    <div><h3>Plano individual</h3><p>Visual, no celular, com opções para cada refeição e adaptado à sua rotina de treino.</p></div>
+    <div><h3>Lista de compras</h3><p>Pronta para o mercado, organizada a partir do seu plano.</p></div>
+    <div><h3>Suplementação</h3><p>Um guia com o que tomar, como, quando e por quê.</p></div>
+    <div><h3>Análise de exames</h3><p>Leitura dos seus exames e pedido dos que faltarem para o preparo.</p></div>
+    <div><h3>Suporte no WhatsApp</h3><p>Dúvidas do dia a dia respondidas por mim durante o acompanhamento.</p></div>
+    <div><h3>Diário alimentar com retorno</h3><p>Você registra as refeições e como se sentiu, manda pelo WhatsApp, e eu respondo com o meu feedback.</p></div>
+    <div><h3>Ferramentas comportamentais</h3><p>Exercícios práticos para entender a fome, as emoções e os hábitos por trás da comida.</p></div>
+  </div>
+</section>
+
+<style>
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tools span{background:var(--sage-soft);color:var(--sage-ink);border-radius:999px;padding:7px 14px;font-size:14.5px}
+</style>
+<section class="band wrap" style="padding-top:0">
+  <h2>O comportamento é a <em>base</em></h2>
+  <p class="lead">Emagrecer de um jeito que dura passa pela sua relação com a comida, não só pelo cardápio. Por isso, além do plano, eu uso ferramentas de comportamento alimentar escolhidas para o seu momento. Alguns exemplos:</p>
+  <div class="tools"><span>Diário alimentar</span><span>Roda da Saúde</span><span>Meta SMART</span><span>Perfil alimentar</span><span>Checklist da Nutrição Gentil</span><span>Contornando vícios</span><span>Trabalhando crenças limitantes</span><span>A Grande Jornada</span></div>
+</section>
+
+<style>
+.plans{background:var(--sage-soft)}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px;align-items:stretch}
+.plan{box-shadow:var(--shadow);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:24px 22px;display:flex;flex-direction:column;position:relative}
+.plan.top{background:var(--terra);border-color:var(--terra);color:#fff}
+.badge{position:absolute;top:16px;right:16px;background:#fff;color:#9A5F38;font-size:12px;font-weight:600;padding:4px 11px;border-radius:999px}
+.plan h3{font-size:28px}
+.plan .per{font-size:14px;color:var(--muted);margin-top:2px}
+.plan.top .per,.plan.top li{color:#FBEDE3}
+.price{font-family:"Cormorant Garamond",serif;font-weight:700;font-size:clamp(36px,4.4vw,44px);line-height:1;color:var(--terra-ink);margin-top:16px;white-space:nowrap}
+.plan.top .price{color:#fff}
+.price small{font-family:"DM Sans",sans-serif;font-size:15px;font-weight:500;vertical-align:.5em;margin-right:2px}
+.month{font-size:14px;color:var(--muted);margin-top:4px;white-space:nowrap}
+.plan.top .month{color:#FBEDE3}
+.plan ul{list-style:none;margin:18px 0 0;padding:16px 0 0;border-top:1px solid var(--line);display:grid;gap:7px;font-size:15px;color:var(--soft)}
+.plan.top ul{border-color:rgb(255 255 255/.3)}
+.plan li{padding-left:18px;position:relative}
+.plan li::before{content:"";position:absolute;left:0;top:9px;width:7px;height:7px;border-radius:50%;background:var(--terra)}
+.plan.top li::before{background:#fff}
+.why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.why div{background:var(--paper);border-radius:12px;padding:18px 20px;font-size:15px;color:var(--soft)}
+.why b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+@media(max-width:820px){.pgrid,.why{grid-template-columns:1fr}.plan.top{order:-1}}
+</style>
+<section class="band plans">
+  <div class="wrap">
+    <h2>Planos e <em>valores</em></h2>
+    <p class="lead">Para uma meta como a sua, o acompanhamento faz toda a diferença: é nos retornos que o plano vai se ajustando ao seu corpo e ao seu prazo.</p>
+    <div class="pgrid">
+      <div class="plan"><h3>Consulta avulsa</h3><p class="per">1 consulta</p>
+        <div class="price">R$ 380</div><div class="month">pagamento único</div>
+        <ul><li>Consulta completa</li><li>Plano alimentar individual</li><li>Lista de compras</li><li>Guia de suplementação</li></ul></div>
+      <div class="plan"><h3>Trimestral</h3><p class="per">3 meses · 3 consultas</p>
+        <div class="price"><small>3x de</small> R$ 320</div><div class="month">total de R$ 960</div>
+        <ul><li>3 consultas (1 por mês)</li><li>Plano individual com ajustes</li><li>Lista de compras</li><li>Guia de suplementação</li><li>Suporte no WhatsApp</li><li>Diário alimentar com retorno</li><li>Ferramentas comportamentais</li><li>Análise de exames</li></ul></div>
+      <div class="plan top"><span class="badge">Recomendado</span><h3>Semestral</h3><p class="per">6 meses · 6 consultas</p>
+        <div class="price"><small>6x de</small> R$ 286,67</div><div class="month">total de R$ 1.720</div>
+        <ul><li>6 consultas (1 por mês)</li><li>Plano individual com ajustes</li><li>Lista de compras</li><li>Guia de suplementação</li><li>Suporte no WhatsApp</li><li>Diário alimentar com retorno</li><li>Ferramentas comportamentais</li><li>Análise de exames</li><li>Relatório de evolução</li><li>Cuidado no pré e no pós-operatório</li></ul></div>
+    </div>
+    <div class="why">
+      <div><b>Por que 3 ou 6 meses?</b>Uma perda de peso que preserva músculo costuma ser gradual. Dependendo do seu ponto de partida e da data da cirurgia, 10 kg pedem alguns meses de acompanhamento. Na consulta a gente vê juntas o prazo realista para você.</div>
+      <div><b>Valores abertos para conversa</b>Se precisar de outra condição, me chama. Estou aberta a negociar para caber no seu momento. As formas de pagamento eu combino com você direto.</div>
+    </div>
+  </div>
+</section>
+
+<style>
+.next{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px;list-style:none;padding:0}
+.next li{border-top:2px solid var(--terra);padding-top:12px}
+.next b{font-family:"Cormorant Garamond",serif;font-size:22px;display:block;margin-bottom:2px}
+.next span{font-size:15px;color:var(--soft)}
+.cta{margin-top:40px;background:var(--terra);color:#fff;border-radius:12px;padding:clamp(28px,5vw,44px);display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.cta h3{font-size:clamp(28px,4vw,38px);font-style:italic;max-width:20ch}
+.btn{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#9A5F38;font-weight:600;text-decoration:none;padding:14px 26px;border-radius:999px;min-height:48px}
+.btn:hover{opacity:.9}
+.cta small{display:block;margin-top:8px;color:#FBEDE3;font-size:14px}
+footer{padding-block:28px 40px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);text-align:center}
+@media(max-width:760px){.next{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band wrap">
+  <h2>Próximos <em>passos</em></h2>
+  <ol class="next">
+    <li><b>1. Escolha</b><span>Veja qual plano combina mais com você.</span></li>
+    <li><b>2. Me avise</b><span>Me manda uma mensagem e tiramos qualquer dúvida.</span></li>
+    <li><b>3. Pré-consulta</b><span>Te envio o questionário para responder antes.</span></li>
+    <li><b>4. Começamos</b><span>Agendamos a primeira consulta e partimos para o plano.</span></li>
+  </ol>
+  <div class="cta">
+    <h3>Vou adorar te acompanhar até a sua cirurgia.</h3>
+    <div><a class="btn" href="https://wa.me/5561993185328">Falar com a Lua no WhatsApp</a><small>(61) 99318-5328</small></div>
+  </div>
+</section>
+
+<footer>Lua Leite Nutricionista · CRN/DF 16507 · @lualeitenutri · Nutrição para Mentes Diversas</footer>
+<script>
+{
+const M=[
+ {id:"cafe",t:"Café",n:"Café da manhã",h:"7h",note:"Escolha 1 opção. Todas valem o mesmo.",o:[
+  {p:"p4",t:"Ovos com tapioca",i:[["Tapioca","3 col. sopa"],["Ovos mexidos","2 unid."],["Morangos","6 unid."],["Café sem açúcar","1 xíc."]],tip:"Proteína logo cedo ajuda a segurar a fome."},
+  {p:"p5",t:"Bowl de iogurte",i:[["Iogurte sem lactose","1 pote"],["Aveia","2 col. sopa"],["Frutas vermelhas","½ xíc."],["Chia","1 col. chá"]]},
+  {p:"p4",t:"Pão com ovo",i:[["Pão integral","2 fatias"],["Ovo cozido","2 unid."],["Mamão","1 fatia"]]}]},
+ {id:"almoco",t:"Almoço",n:"Almoço",h:"12h30",note:"Metade do prato com salada e legumes.",o:[
+  {p:"p1",t:"Prato do dia a dia",i:[["Arroz integral","4 col. sopa"],["Feijão","1 concha"],["Frango grelhado","120 g"],["Salada crua","½ prato"],["Azeite","1 col. chá"]],tip:"Comece pela salada."},
+  {p:"p2",t:"Peixe e legumes",i:[["Tilápia assada","150 g"],["Batata-doce","100 g"],["Legumes no vapor","1 xíc."],["Azeite","1 col. chá"]]},
+  {p:"p3",t:"Marmita",i:[["Carne moída magra","120 g"],["Macarrão integral","1 pegador"],["Abobrinha e cenoura","1 xíc."],["Fruta","1 unid."]],tip:"Congele em porções na semana."}]},
+ {id:"lanche",t:"Lanche",n:"Lanche pré-treino",h:"16h",note:"Uma hora antes do treino.",o:[
+  {p:"p5",t:"Iogurte com fruta",i:[["Iogurte sem lactose","1 pote"],["Banana","1 unid."],["Pasta de amendoim","1 col. chá"]]},
+  {p:"p4",t:"Tapioca com frango",i:[["Tapioca","2 col. sopa"],["Frango desfiado","2 col. sopa"],["Suco de laranja","150 ml"]]}]},
+ {id:"jantar",t:"Jantar",n:"Jantar",h:"20h",note:"Leve e com proteína, para recuperar do treino.",o:[
+  {p:"p6",t:"Omelete com salada",i:[["Ovos","2 unid."],["Tomate e espinafre","à vontade"],["Folhas verdes","1 prato"],["Azeite","1 col. chá"]]},
+  {p:"p1",t:"Repete o almoço, menor",i:[["Arroz integral","3 col. sopa"],["Frango ou peixe","100 g"],["Legumes","1 xíc."]]}]},
+ {id:"diario",t:"Diário",n:"Diário alimentar",h:"hoje",diary:[["7h","Café","Ovos com tapioca e café","Tranquila, com fome boa"],["12h30","Almoço","Arroz, feijão, frango e salada","Comi rápido, no trabalho"],["16h","Lanche","Pulei","Reunião longa"],["20h","Jantar","Pizza com a família","Cheguei com muita fome"]],fb:"Que bom que você registrou tudo, Thá! Repara que o jantar veio depois de pular o lanche. Que tal deixar um iogurte na bolsa para os dias de reunião? 💛"},
+ {id:"compras",t:"Compras",n:"Lista de compras",h:"semana",list:[["Proteínas",["Ovos","Peito de frango","Tilápia","Carne moída magra","Iogurte sem lactose"]],["Carboidratos",["Arroz integral","Feijão","Aveia","Tapioca","Batata-doce","Macarrão integral","Pão integral"]],["Hortifrúti",["Folhas verdes","Tomate","Abobrinha","Cenoura","Brócolis","Banana","Morango","Mamão"]],["Outros",["Azeite de oliva","Chia","Pasta de amendoim","Café"]]]},
+ {id:"sup",t:"Suplementos",n:"Guia de suplementação",h:"exemplo",sup:{nome:"Vitamina B12",i:[["Para que serve","Energia e disposição"],["Dose","1 dose ao dia"],["Quando","No café da manhã"],["Marcas","Indicadas pela Lua"]]},note:"Exemplo. Os suplementos são escolhidos pela Lua depois da consulta e dos seus exames."}
+];
+const e=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tabs=document.getElementById("stabs"),body=document.getElementById("sbody");
+tabs.innerHTML=M.map((m,k)=>`<button role="tab" data-k="${k}" aria-selected="${k===1}">${m.t}</button>`).join("");
+function show(k){
+  const m=M[k];
+  tabs.querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-selected",j===k));
+  let h=`<div class="smeta"><b>${e(m.n)}</b><span>${e(m.h)}</span></div>`;
+  if(m.o){h+=`<p class="snote">${e(m.note)}</p>`+m.o.map((o,n)=>`<div class="scard"><div class="splate"><svg aria-hidden="true"><use href="#${o.p}"/></svg></div><p>Opção ${n+1} · ${e(o.t)}</p><ul>${o.i.map(([a,q])=>`<li>${e(a)}<em>${e(q)}</em></li>`).join("")}</ul>${o.tip?`<div class="stip">${e(o.tip)}</div>`:""}</div>`).join("")}
+  if(m.diary){h+=`<p class="snote">Anote o que comeu e como se sentiu. No fim do dia, manda pra Lua no WhatsApp.</p><div class="slist">`+m.diary.map(([hr,r,c,f])=>`<div class="ssup"><span><b>${e(r)}</b> · ${e(c)}</span><em>${e(hr)}</em><small>Como me senti: ${e(f)}</small></div>`).join("")+`</div><div class="sfb"><small>Retorno da Lua · WhatsApp</small>${e(m.fb)}</div>`}
+  if(m.list){h+=`<p class="snote">Marque o que já está no carrinho.</p><div class="slist">`+m.list.map(([g,it])=>`<h4>${e(g)}</h4>`+it.map(x=>`<label><input type="checkbox"><span>${e(x)}</span></label>`).join("")).join("")+`</div>`}
+  if(m.sup){const D=["S","T","Q","Q","S","S","D"];h+=`<div class="slist"><h4>${e(m.sup.nome)}</h4>`+m.sup.i.map(([a,b])=>`<div class="ssup"><span>${e(a)}</span><em>${e(b)}</em></div>`).join("")+`<h4>Marque os dias em que tomou</h4><div class="swk">${D.map(d=>`<label><input type="checkbox"><span>${d}</span></label>`).join("")}</div></div><p class="snote">${e(m.note)}</p>`}
+  body.innerHTML=h;body.scrollTop=0;
+}
+tabs.addEventListener("click",ev=>{const b=ev.target.closest("button");if(b){show(+b.dataset.k);b.scrollIntoView({block:"nearest",inline:"nearest"})}});
+tabs.addEventListener("keydown",ev=>{if(ev.key!=="ArrowRight"&&ev.key!=="ArrowLeft")return;const cur=[...tabs.children].findIndex(b=>b.getAttribute("aria-selected")==="true");const k=(cur+(ev.key==="ArrowRight"?1:-1)+M.length)%M.length;show(k);tabs.children[k].focus()});
+show(1);
+const wk=document.getElementById("wk");if(wk)wk.innerHTML=["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"].map(d=>`<label><input type="checkbox" aria-label="${d}"><span>${d}</span></label>`).join("");
+}
+</script>
+</body>
+</html>
