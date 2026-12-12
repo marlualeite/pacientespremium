@@ -263,7 +263,7 @@ footer .cred{font-size:12px;color:var(--texto-meta);max-width:70ch;margin:16px a
     <div id="suprows"></div>
     <div class="supfoot"><span>Hoje: <b id="cHoje">0 de 9</b></span><span>Na semana: <b id="cSemana">0 de 63</b></span><button type="button" class="btn" id="supreset">Limpar a semana</button></div>
   </div>
-  <p class="aviso"><strong>Receita da Dra. Samara (berberina, glutamina e pancreatina):</strong> manipular o suficiente para 30 dias. Caso tolere bem, manter uso por 60 dias.<br><strong>Glutamina:</strong> escolha uma 100% pura, sem sabor e sem lactose no rótulo. Boas opções de custo-benefício, fáceis de achar em lojas e na internet: Max Titanium, Vitafor Glutamax e Dark Lab.</p>
+  <p class="aviso"><strong>Receita da Dra. Samara (berberina, glutamina e pancreatina):</strong> manipular o suficiente para 30 dias. Caso tolere bem, manter uso por 60 dias.<br><strong>Glutamina:</strong> escolha uma 100% pura, sem sabor e sem lactose no rótulo. Boas opções de custo-benefício, fáceis de achar em lojas e na internet: Vitafor Glutamax, Max Titanium e Nutrify.</p>
 </section>
 
 <div id="meals"></div>
@@ -505,7 +505,7 @@ const SHOP=[
  ["Zero lactose",["Leite zero lactose – 2 L","Iogurte natural zero lactose – 7 un"]],
  ["Mercearia",["Arroz branco","Goma de tapioca – 500 g","Aveia sem glúten certificada – 1 pacote","Biscoito de arroz simples – 2 pacotes","Chia ou linhaça – 1 pacote","Higienizador de hortifrúti ou água sanitária própria para alimentos","Polvilho doce e polvilho azedo – 500 g cada","Pão sem glúten (sem inulina)","Macarrão de arroz – 500 g","Pasta de amendoim integral","Chocolate 70% – 1 barra","Azeite extravirgem","Café solúvel","Leite em pó zero lactose","Cacau 100% ou alcalino","Páprica, cúrcuma e orégano"]],
  ["Chás",["Hortelã","Gengibre","Erva-cidreira"]],
- ["Farmácia",["Probiótico manipulado (B. coagulans + S. boulardii)","Berberina 400 mg – manipulada","Pancreatina 200 mg – manipulada","Glutamina 100% pura – Max Titanium, Vitafor Glutamax ou Dark Lab","Vitamina D3 2.000 UI + K2 (MK-7) 100 mcg","Lactase (kit SOS)"]]
+ ["Farmácia",["Probiótico manipulado (B. coagulans + S. boulardii)","Berberina 400 mg – manipulada","Pancreatina 200 mg – manipulada","Glutamina 100% pura – Vitafor Glutamax, Max Titanium ou Nutrify","Vitamina D3 2.000 UI + K2 (MK-7) 100 mcg","Lactase (kit SOS)"]]
 ];
 const SKEY="kanandra-compras";let sh={};try{sh=JSON.parse(localStorage.getItem(SKEY)||"{}")||{}}catch(e){}
 document.getElementById("shop").innerHTML=SHOP.map(([g,its],gi)=>`<div class="swap"><h3>${esc(g)}</h3><ul class="shop">${its.map((x,ii)=>`<li><label><input type="checkbox" data-k="${gi}-${ii}"><span>${esc(x)}</span></label></li>`).join("")}</ul></div>`).join("");
