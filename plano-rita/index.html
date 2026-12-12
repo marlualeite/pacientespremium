@@ -217,6 +217,13 @@ footer .cred{font-size:12px;color:var(--texto-meta);max-width:70ch;margin:16px a
     <div class="rule out"><h3>Avisem no grupo e a equipe médica</h3><p>Queda de pressão, tontura ou mal-estar, sonolência forte na hora de comer, tosse ou engasgo ao comer ou beber, ou diarreia. Fezes mais escuras são esperadas com o ferro.</p></div>
   </div>
 </section>
+<section class="block wrap" id="compras">
+  <div class="sec"><span class="num">09</span><h2>Lista de compras</h2></div>
+  <p class="lead">Tudo o que o cardápio da semana usa, separado por setor do mercado. Marque o que já tem em casa e acrescente o que faltar.</p>
+  <div class="manuais">
+    <a class="manual" href="compras/"><span><b>Lista de compras da semana</b><small>14/12 a 20/12 · para almoço, jantar, café e lanches</small></span><i aria-hidden="true">→</i></a>
+  </div>
+</section>
 </main>
 
 <footer class="wrap">
@@ -238,26 +245,42 @@ const SUP=[
  ["ferro","20h30 · na ceia","Neutrofer · dose da prescrição","Com um copo de água com limão. Longe de leite e derivados, e 2 horas longe do Oscal."]
 ];
 
+/* Trocas por grupo: quantidades equivalentes às do cardápio */
+const SW={
+ prot:{t:"Proteínas",c:"prot",base:"No lugar de 70 g de frango desfiado ou 64 g de carne moída",i:[["Peito de frango desfiado, cozido","70 g"],["Sobrecoxa sem pele, desfiada","70 g"],["Carne moída (patinho), cozida","65 g"],["Carne de panela desfiada (músculo ou acém)","70 g"],["Peixe branco cozido (tilápia, pescada, merluza)","90 g"]],note:"Sempre desfiada, moída ou bem cozida, com molho, para ficar macia. Um suquinho de limão por cima."},
+ feijao:{t:"Feijões",c:"prot",base:"No lugar de 70 g de feijão preto cozido",i:[["Feijão carioca cozido","70 g"],["Lentilha cozida","70 g"],["Ervilha cozida","70 g"],["Grão-de-bico cozido","50 g"]],note:"Bem cozido e amassado. Nos dias de lentilha, a porção do cartão é de 35 g."},
+ carb:{t:"Carboidratos",c:"carb",base:"No lugar de 85 g de arroz integral cozido",i:[["Arroz branco cozido","80 g"],["Mandioca cozida","75 g"],["Inhame cozido","95 g"],["Batata-doce cozida","120 g"],["Batata inglesa cozida","185 g"],["Macarrão cozido","70 g"],["Cuscuz de milho cozido","85 g"]],note:"Nos dias de batata (80 g) e de mandioca (90 g), vale a quantidade do cartão."},
+ leg:{t:"Legumes",c:"leg",base:"Troque entre si, na mesma quantidade em gramas",i:[["Abobrinha, chuchu ou cenoura","mesma quantidade"],["Abóbora cabotiá ou beterraba","mesma quantidade"],["Brócolis ou couve-flor","mesma quantidade"],["Vagem","mesma quantidade"],["Espinafre ou couve refogados","mesma quantidade"]],note:"Sempre bem cozidos e amassados."},
+ gord:{t:"Gordura no prato",c:"gord",base:"No lugar de 8 g de azeite (1 col. sopa rasa)",i:[["Azeite","8 g"],["Manteiga","8 g"],["Abacate amassado","30 g"]]},
+ pao:{t:"Pão",c:"carb",base:"No lugar de 1 pãozinho francês (50 g)",i:[["Pão de forma integral","2 fatias · 50 g"],["Goma de tapioca","30 g"],["Cuscuz de milho cozido","100 g"]],note:"Se o pão machucar a boca, prefira o cuscuz ou a tapioca macia."},
+ fruta:{t:"Frutas",c:"fruta",base:"No lugar de 1 banana prata (100 g)",i:[["Banana nanica","90 g"],["Mamão papaia","170 g"],["Manga","130 g"],["Maçã cozida ou raspada","150 g"],["Pera cozida","160 g"]],note:"Madura e macia, amassada se precisar."},
+ leite:{t:"Iogurte e leite",c:"liq",base:"No lugar de 160 g de iogurte natural integral",i:[["Coalhada","160 g"],["Leite integral","200 ml"]],note:"Laticínios longe do Neutrofer, que fica na ceia."},
+ cereal:{t:"Aveia",c:"carb",base:"No lugar de 30 g de aveia em flocos finos",i:[["Farinha de aveia","30 g"],["Farelo de aveia","30 g"],["Creme de arroz","30 g"],["Fubá (mingau de milho)","30 g"]],note:"O mingau de milho caseiro, sem açúcar, é uma boa troca."},
+ semente:{t:"Pastas e sementes",c:"gord",base:"No lugar de 8 g de pasta de amendoim",i:[["Pasta de castanha","8 g"],["Castanhas trituradas","10 g"],["Chia","10 g"],["Linhaça moída","10 g"]],note:"Pastas de amendoim e de castanha: até 3 vezes por semana."}
+};
+const WIDE=matchMedia("(min-width:641px)").matches;
+const swapHTML=k=>{const s=SW[k];return `<div class="swap"><h3><i style="background:${col(s.c)}"></i>${s.t}</h3><p class="base">${esc(s.base)}</p><ul>${s.i.map(([f,q])=>`<li><span>${esc(f)}</span><em>${esc(q)}</em></li>`).join("")}</ul>${s.note?`<p class="note">${esc(s.note)}</p>`:""}</div>`};
+
 const MEALS=[
- {id:"cafe",name:"Café da manhã",short:"Café",time:"9h",note:"Todo dia começa com o suco verde: couve, limão e laranja (ou só limão, ou só laranja), batido e servido puro, sem coar. Depois, uma das opções abaixo. Evite leite e laticínios perto do suco, para não atrapalhar o ferro da couve.",opts:[
+ {id:"cafe",name:"Café da manhã",short:"Café",time:"9h",sw:["pao","fruta","cereal"],note:"Todo dia começa com o suco verde: couve, limão e laranja (ou só limão, ou só laranja), batido e servido puro, sem coar. Depois, uma das opções abaixo. Evite leite e laticínios perto do suco, para não atrapalhar o ferro da couve.",opts:[
   {t:"Ovos com pãozinho",i:[["prot","Ovos mexidos ou cozidos","2 unidades"],["carb","Pãozinho francês ou integral","1 unidade"],["gord","Azeite","1 fio"]],tip:"Se o pão machucar a boca, troque por cuscuz ou bolinho."},
   {t:"Cuscuz com queijo",i:[["carb","Cuscuz de milho","50 g"],["prot","Queijo muçarela","2 fatias · 40 g"],["gord","Azeite","1 col. sopa · 8 ml"],["liq","Café com leite","½ xícara · 100 ml"]],tip:"Hidrate o cuscuz por 5 minutos com pouco sal. Sem queijo: 2 ovos."},
   {t:"Bolinho de banana",i:[["fruta","Banana","1 unidade · 100 g"],["prot","Ovo","1 unidade · 50 g"],["carb","Aveia","2 col. sopa · 30 g"],["gord","Azeite","1 g"],["liq","Café com leite","200 ml"]],tip:"Misture com canela e asse a 180 °C até dourar. Agora vai sem o whey."}
  ]},
- {id:"almoco",name:"Almoço",short:"Almoço",time:"12h30",note:"Quatro combinações para ir alternando durante a semana. Legumes bem cozidos e amassados, e um suquinho de limão na carne. O ômega-3 vem logo depois.",opts:[
+ {id:"almoco",name:"Almoço",short:"Almoço",time:"12h30",sw:["prot","feijao","carb","leg","gord"],note:"Quatro combinações para ir alternando durante a semana. Legumes bem cozidos e amassados, e um suquinho de limão na carne. O ômega-3 vem logo depois.",opts:[
   {t:"Frango, arroz e feijão",i:[["prot","Peito de frango desfiado com molho","70 g"],["carb","Arroz integral","85 g"],["prot","Feijão preto","70 g"],["leg","Brócolis","54 g"],["leg","Cenoura","40 g"],["gord","Azeite","8 g"]]},
   {t:"Carne com batata e lentilha",i:[["prot","Carne moída ou desfiada","64 g"],["carb","Batata inglesa cozida","80 g"],["prot","Lentilha cozida","35 g"],["leg","Couve manteiga","45 g"],["leg","Beterraba cozida","18 g"],["gord","Azeite","8 g"]]},
   {t:"Frango com mandioca e feijão",i:[["prot","Peito de frango desfiado com molho","70 g"],["carb","Mandioca cozida picada","90 g"],["prot","Feijão preto","70 g"],["leg","Espinafre cozido","50 g"],["leg","Cenoura cozida","40 g"],["gord","Azeite","8 g"]]},
   {t:"Carne com arroz e lentilha",i:[["prot","Carne moída ou desfiada","64 g"],["carb","Arroz integral","85 g"],["prot","Lentilha cozida","35 g"],["leg","Abobrinha italiana cozida","90 g"],["leg","Beterraba cozida","18 g"],["gord","Azeite","8 g"]]}
  ]},
- {id:"lanche",name:"Lanche da tarde",short:"Lanche",time:"15h30",note:"Alterne entre os dois. O Nutridrink fica mais para o fim da tarde, entre o lanche e o jantar.",opts:[
+ {id:"lanche",name:"Lanche da tarde",short:"Lanche",time:"15h30",sw:["leite","cereal","fruta","semente"],note:"Alterne entre os dois. O Nutridrink fica mais para o fim da tarde, entre o lanche e o jantar.",opts:[
   {t:"Iogurte proteico",glass:1,i:[["prot","Iogurte natural integral","160 g"],["fruta","Banana prata amassada","100 g"],["gord","Pasta de amendoim integral","8 g"],["carb","Farelo de aveia","25 g"]]},
   {t:"Mingau proteico de aveia",glass:1,i:[["liq","Leite integral","200 ml"],["carb","Aveia em flocos finos","30 g"],["gord","Chia ou castanhas trituradas","15 g ou 10 g"]],tip:"Canela a gosto."}
  ]},
- {id:"jantar",name:"Jantar",short:"Jantar",time:"19h",note:"A mesma comida do almoço daquele dia, batida ou amassada até ficar pastosa. O magnésio vem depois.",opts:[
+ {id:"jantar",name:"Jantar",short:"Jantar",time:"19h",sw:["prot","feijao","carb","leg","gord"],note:"A mesma comida do almoço daquele dia, batida ou amassada até ficar pastosa. O magnésio vem depois.",opts:[
   {t:"O almoço, pastoso",i:[["prot","A proteína do almoço","mesma quantidade"],["carb","O carboidrato do almoço","mesma quantidade"],["leg","Os legumes do almoço","mesma quantidade"],["gord","Azeite","8 g"]],tip:"Se ela cansar da textura, sirva os mesmos ingredientes como caldo ou sopa batida. Bem temperado, servido morno."}
  ]},
- {id:"ceia",name:"Ceia",short:"Ceia",time:"20h30",note:"Um chá antes de dormir, junto com o Neutrofer e a água com limão.",opts:[
+ {id:"ceia",name:"Ceia",short:"Ceia",time:"20h30",sw:[],note:"Um chá antes de dormir, junto com o Neutrofer e a água com limão.",opts:[
   {t:"Chá calmante",glass:1,i:[["liq","Chá de melissa ou de erva-doce","1 xícara"]]}
  ]}
 ];
@@ -280,7 +303,7 @@ function picture(o){
 }
 
 document.getElementById("legend").innerHTML=Object.values(G).map(([n,v])=>`<span><i style="background:var(${v})"></i>${n}</span>`).join("");
-document.getElementById("tabs").innerHTML=`<a href="#suplementos" data-id="suplementos">Suplementos</a>`+MEALS.map(m=>`<a href="#${m.id}" data-id="${m.id}">${m.short} <b>${m.time}</b></a>`).join("")+`<a href="#dia" data-id="dia">O dia</a><a href="#lembretes" data-id="lembretes">Para lembrar</a>`;
+document.getElementById("tabs").innerHTML=`<a href="#suplementos" data-id="suplementos">Suplementos</a>`+MEALS.map(m=>`<a href="#${m.id}" data-id="${m.id}">${m.short} <b>${m.time}</b></a>`).join("")+`<a href="#dia" data-id="dia">O dia</a><a href="#lembretes" data-id="lembretes">Para lembrar</a><a href="#compras" data-id="compras">Compras</a>`;
 
 document.getElementById("meals").innerHTML=MEALS.map((m,mi)=>`
 <section class="block wrap" id="${m.id}">
@@ -295,6 +318,7 @@ document.getElementById("meals").innerHTML=MEALS.map((m,mi)=>`
         ${o.tip?`<p class="tip">${esc(o.tip)}</p>`:""}
       </div>
     </article>`).join("")}</div>
+  ${m.sw.length?`<details class="trocas"${WIDE?" open":""}><summary><span>Trocas para o ${m.name.charAt(0).toLowerCase()+m.name.slice(1)}</span><small>quantidades equivalentes</small></summary><div class="swaps">${m.sw.map(swapHTML).join("")}</div></details>`:""}
 </section>`).join("");
 
 for(const img of document.querySelectorAll(".ph img")){

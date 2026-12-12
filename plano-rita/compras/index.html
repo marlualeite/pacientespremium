@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Dona Rita · Compras da semana 14/12 a 20/12</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Mono&family=DM+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+  --terra:#c4845a;--terra-muted:#edd5c2;--sage:#8a9e7f;--sage-muted:#dae5d5;--creme:#faf6f0;--branco:#fff;
+  --ink:#2c2420;--ink-soft:#5c4f48;--terra-texto:#9a5f38;--sage-texto:#5e7354;
+  --fundo:var(--creme);--superficie:var(--branco);--texto:var(--ink);--texto-corpo:var(--ink-soft);--texto-meta:#7d7068;
+  --acento:var(--terra);--acento-texto:var(--terra-texto);--sobre-acento:var(--creme);--linha:#ece4d8;
+  --suave-terra:var(--terra-muted);--suave-sage:var(--sage-muted);--texto-sage:var(--sage-texto);--neutro:#f1ebe2;
+  --font-display:'Cormorant Garamond',Georgia,serif;--font-body:'DM Sans',system-ui,sans-serif;--font-mono:'DM Mono',ui-monospace,monospace;
+  --radius-sm:6px;--radius-md:12px;--radius-full:999px;--sombra-card:0 2px 16px rgba(44,36,32,.08)}
+@media (prefers-color-scheme:dark){:root{
+  --fundo:var(--ink);--superficie:#3a302b;--texto:var(--creme);--texto-corpo:#e6ddd3;--texto-meta:#b3a59c;
+  --acento-texto:var(--terra);--linha:#4a3f39;--suave-terra:#4a3328;--suave-sage:#33402e;--texto-sage:#b5c7ac;--neutro:#433832;
+  --sombra-card:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25)}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--fundo);color:var(--texto-corpo);font:16px/1.6 var(--font-body)}
+h1,h2,h3{font-family:var(--font-display);font-weight:500;color:var(--texto);line-height:1.15;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:var(--acento-texto)}
+:focus-visible{outline:2px solid var(--terra-texto);outline-offset:3px}
+.wrap{max-width:820px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+.barra{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:10px;border-bottom:1px solid var(--linha)}
+.barra a,.barra button{display:inline-flex;align-items:center;min-height:44px;font:600 14px/1 var(--font-body);text-decoration:none;cursor:pointer}
+.barra button{border:0;background:var(--acento);color:var(--sobre-acento);padding:0 18px;border-radius:var(--radius-full)}
+header{text-align:center;padding-block:28px 20px}
+header img{width:200px;height:auto;display:block;margin:0 auto}
+.crn{font-size:13px;color:var(--texto-meta);margin-top:4px}
+.eyebrow{display:block;margin-top:24px;font:600 12px/1.4 var(--font-body);letter-spacing:.1em;text-transform:uppercase;color:var(--acento-texto)}
+h1{font-size:clamp(38px,8vw,52px);margin:6px 0 10px}
+h1 em{font-style:italic;color:var(--terra)}
+.sub{max-width:58ch;margin:0 auto}
+
+/* Barra de progresso fixa */
+.prog{position:sticky;top:0;z-index:5;background:var(--fundo);padding-block:12px 14px;border-bottom:1px solid var(--linha)}
+.prog-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px}
+.prog-top b{font:600 22px/1 var(--font-display);color:var(--texto)}
+.prog-top span{font:400 14px/1 var(--font-mono);color:var(--acento-texto)}
+.track{height:12px;border-radius:var(--radius-full);background:var(--neutro);overflow:hidden}
+.fill{height:100%;width:0;border-radius:var(--radius-full);background:linear-gradient(90deg,var(--terra),var(--sage));transition:width .35s ease}
+.prog.done .prog-top b{color:var(--texto-sage)}
+
+/* Acrescentar item */
+.add{background:var(--superficie);border-radius:var(--radius-md);box-shadow:var(--sombra-card);padding:18px 20px;margin-top:24px}
+.add h2{font-size:24px;margin-bottom:4px}
+.add p{font-size:14px;color:var(--texto-meta);margin-bottom:12px}
+.add form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,190px) auto;gap:8px}
+.add input,.add select{font:16px/1.3 var(--font-body);color:var(--texto);background:var(--fundo);border:1.5px solid var(--linha);border-radius:var(--radius-sm);min-height:48px;padding:0 12px;width:100%}
+.add input:focus,.add select:focus{border-color:var(--terra);outline:none}
+.add button{font:600 15px/1 var(--font-body);min-height:48px;padding:0 20px;border:0;border-radius:var(--radius-full);background:var(--acento);color:var(--sobre-acento);cursor:pointer}
+
+/* Seções e itens */
+section.cat{margin-top:28px}
+.cat-h{display:flex;align-items:baseline;gap:12px;border-top:1px solid var(--linha);padding-top:18px;margin-bottom:10px}
+.cat-h .num{font:400 13px/1 var(--font-mono);color:var(--acento-texto)}
+.cat-h h2{font-size:clamp(26px,5vw,32px);flex:1}
+.cat-h small{font:400 13px/1 var(--font-mono);color:var(--texto-meta);white-space:nowrap}
+ul.list{list-style:none;margin:0;padding:0;background:var(--superficie);border-radius:var(--radius-md);box-shadow:var(--sombra-card);overflow:hidden}
+ul.list li{display:flex;align-items:center;gap:12px;padding:0 16px;border-top:1px solid var(--linha);min-height:56px}
+ul.list li:first-child{border-top:0}
+ul.list label{display:flex;align-items:center;gap:14px;flex:1;cursor:pointer;padding-block:12px}
+ul.list input{appearance:none;flex:none;width:26px;height:26px;margin:0;border:1.5px solid var(--sage);border-radius:var(--radius-sm);background:var(--superficie);cursor:pointer}
+ul.list input:checked{background:var(--sage) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3L15 6.5' fill='none' stroke='%23faf6f0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
+.nome{flex:1;color:var(--texto);font-size:16px;line-height:1.4}
+.nome small{display:block;font-size:13px;color:var(--texto-meta)}
+.qtd{font:400 13px/1.3 var(--font-mono);color:var(--acento-texto);text-align:right;max-width:38%;flex:none}
+li.ok .nome{color:var(--texto-meta);text-decoration:line-through}
+li.ok .qtd{opacity:.55}
+.teste{display:inline-block;font:600 11px/1 var(--font-body);letter-spacing:.06em;text-transform:uppercase;color:var(--texto-sage);background:var(--suave-sage);padding:4px 8px;border-radius:var(--radius-full);margin-left:6px;vertical-align:2px;text-decoration:none}
+.meu{display:inline-block;font:600 11px/1 var(--font-body);letter-spacing:.06em;text-transform:uppercase;color:var(--acento-texto);background:var(--suave-terra);padding:4px 8px;border-radius:var(--radius-full);margin-left:6px;vertical-align:2px}
+.del{flex:none;width:40px;height:40px;border:0;border-radius:50%;background:transparent;color:var(--texto-meta);font-size:22px;line-height:1;cursor:pointer}
+.del:hover{background:var(--neutro);color:var(--texto)}
+
+.aviso{border-radius:var(--radius-md);padding:14px 20px;font-size:15px;line-height:1.55;color:var(--texto);background:var(--suave-terra);margin-top:28px}
+.aviso strong{font-weight:700}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px}
+.btn{font:500 14px/1 var(--font-body);min-height:44px;padding:0 18px;border-radius:var(--radius-full);border:1.5px solid var(--terra);background:transparent;color:var(--acento-texto);cursor:pointer}
+footer{margin-top:40px;padding-block:24px 40px;border-top:1px solid var(--linha);text-align:center}
+footer .assina{font:italic 400 24px/1.3 var(--font-display);color:var(--texto)}
+footer .dados{font-size:13px;color:var(--texto-meta);margin-top:2px}
+
+@media(max-width:600px){
+  .add form{grid-template-columns:1fr 1fr}
+  .add form input{grid-column:1/-1}
+  ul.list li{padding:0 12px}
+}
+@media print{
+  :root{--fundo:#fff;--superficie:#fff;--sombra-card:none}
+  .barra,.add,.acoes,.del{display:none!important}
+  .prog{position:static}
+  ul.list{border:1px solid var(--linha)}
+  section.cat{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap barra"><a href="../">← Voltar ao plano</a><button type="button" onclick="window.print()">Imprimir ou salvar PDF</button></div>
+
+<header class="wrap">
+  <picture><source srcset="../logo-lua-clara.png" media="(prefers-color-scheme: dark)"><img src="../logo-lua.png" alt="Lua Leite Nutricionista" width="200" height="66"></picture>
+  <p class="crn">CRN/DF 16507 · Nutrição para Mentes Diversas</p>
+  <span class="eyebrow">Compras da semana · 14/12 a 20/12</span>
+  <h1>Lista de compras da <em>Dona Rita</em></h1>
+  <p class="sub">Tudo do cardápio da semana, separado por setor do mercado. As quantidades são aproximadas, já contando almoço e jantar. Marque o que já tem em casa e o que for colocando no carrinho. Faltou alguma coisa? Acrescente no campo abaixo.</p>
+</header>
+
+<div class="prog" id="prog"><div class="wrap">
+  <div class="prog-top"><b id="progTxt">0% da lista</b><span id="progNum">0 de 0</span></div>
+  <div class="track" role="progressbar" aria-label="Itens marcados" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="track"><div class="fill" id="fill"></div></div>
+</div></div>
+
+<main class="wrap">
+  <div class="add">
+    <h2>Acrescentar item</h2>
+    <p>Escreva o que quer comprar e escolha o setor. O item entra na lista na hora e fica salvo neste celular.</p>
+    <form id="addForm" autocomplete="off">
+      <input id="addNome" type="text" placeholder="Ex.: guardanapo, mais 1 abobrinha" aria-label="Item" required maxlength="80">
+      <select id="addCat" aria-label="Setor"></select>
+      <button type="submit">Adicionar</button>
+    </form>
+  </div>
+
+  <div id="lista"></div>
+
+  <p class="aviso"><strong>Pausados por enquanto:</strong> whey e creatina, não precisam ser comprados. Prefira temperos naturais (alho, cebola, ervas) aos caldos e temperos prontos.</p>
+
+  <div class="acoes">
+    <button type="button" class="btn" id="desmarcar">Desmarcar tudo</button>
+    <button type="button" class="btn" id="limparMeus">Apagar os itens que eu acrescentei</button>
+  </div>
+</main>
+
+<footer class="wrap">
+  <p class="assina">Com carinho, Lua</p>
+  <p class="dados">Nutricionista · CRN/DF 16507 · @lualeitenutri</p>
+</footer>
+
+<script>
+{
+const SEMANA="2026-12-14";
+const KEY="rita-compras-"+SEMANA;
+
+/* [id, nome, quantidade, observação, em teste] */
+const CATS=[
+ {id:"prot",t:"Proteínas",i:[
+  ["frango","Peito de frango","800 g","Cru. Rende o almoço e o jantar de 4 dias"],
+  ["carne","Carne moída (patinho) ou carne para desfiar","550 g","Crua. Rende o almoço e o jantar de 3 dias"],
+  ["ovos","Ovos","1 dúzia","Café da manhã e bolinho de banana"]]},
+ {id:"grao",t:"Grãos, raízes e cereais",i:[
+  ["arroz","Arroz integral","250 g","Cru"],
+  ["feijao","Feijão preto","250 g","Cru"],
+  ["lentilha","Lentilha","100 g","Crua"],
+  ["batata","Batata inglesa","350 g"],
+  ["mandioca","Mandioca","400 g"],
+  ["flocao","Flocão de milho para cuscuz","1 pacote (500 g)","Dura mais de uma semana"],
+  ["pao","Pãozinho francês ou integral","3 unidades"],
+  ["aveia","Aveia em flocos finos","1 pacote (200 g)"],
+  ["farelo","Farelo de aveia","1 pacote (200 g)"]]},
+ {id:"leg",t:"Legumes e verduras",i:[
+  ["couve","Couve manteiga","2 maços","Almoço e suco verde"],
+  ["cenoura","Cenoura","4 médias"],
+  ["brocolis","Brócolis","1 maço pequeno"],
+  ["espinafre","Espinafre","1 maço"],
+  ["beterraba","Beterraba","1 média"],
+  ["abobrinha","Abobrinha italiana","1 média"],
+  ["cheiro","Alho, cebola, salsinha e cebolinha","para temperar"]]},
+ {id:"fruta",t:"Frutas",i:[
+  ["banana","Banana prata","7 unidades","Bolinho e iogurte"],
+  ["laranja","Laranja","7 unidades","Suco verde"],
+  ["limao","Limão","14 unidades","Suco verde, carne do almoço e água do ferro"]]},
+ {id:"lat",t:"Leite e derivados",i:[
+  ["leite","Leite integral","2 litros","Mingau e café com leite"],
+  ["iogurte","Iogurte natural integral","4 potes (170 g)","Lanche de seg, qua, sex e dom"],
+  ["queijo","Queijo muçarela","4 fatias (80 g)","Cuscuz com queijo"]]},
+ {id:"outros",t:"Gorduras, sementes e outros",i:[
+  ["azeite","Azeite de oliva","1 vidro (250 ml)","Dura mais de uma semana"],
+  ["amendoim","Pasta de amendoim integral","1 pote pequeno","Só se estiver acabando"],
+  ["chia","Chia","1 pacote (100 g)"],
+  ["canela","Canela em pó","1 pote"],
+  ["cafe","Café","1 pacote","Se estiver acabando"],
+  ["chas","Chá de melissa e de erva-doce","1 caixa de cada"],
+  ["nutri","Nutridrink Compact Protein","conforme a prescrição"]]}
+];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let st={c:{},extra:[]};
+try{const v=JSON.parse(localStorage.getItem(KEY)||"null");if(v&&typeof v==="object"){st.c=v.c||{};st.extra=Array.isArray(v.extra)?v.extra:[]}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+
+document.getElementById("addCat").innerHTML=CATS.map(c=>`<option value="${c.id}">${c.t}</option>`).join("")+`<option value="meus">Outros</option>`;
+
+function render(){
+  const all=[...CATS.map(c=>({...c,i:[...c.i.map(x=>({id:x[0],n:x[1],q:x[2],o:x[3]||"",t:!!x[4]})),...st.extra.filter(e=>e.cat===c.id).map(e=>({id:e.id,n:e.n,meu:1}))]}))];
+  const outros=st.extra.filter(e=>!CATS.some(c=>c.id===e.cat));
+  if(outros.length)all.push({id:"meus",t:"Outros",i:outros.map(e=>({id:e.id,n:e.n,meu:1}))});
+  document.getElementById("lista").innerHTML=all.map((c,ci)=>`
+  <section class="cat" id="cat-${c.id}">
+    <div class="cat-h"><span class="num">${String(ci+1).padStart(2,"0")}</span><h2>${esc(c.t)}</h2><small data-cat="${c.id}"></small></div>
+    <ul class="list">${c.i.map(it=>`<li class="${st.c[it.id]?"ok":""}"><label><input type="checkbox" data-id="${esc(it.id)}" ${st.c[it.id]?"checked":""}><span class="nome">${esc(it.n)}${it.t?`<span class="teste">em teste</span>`:""}${it.meu?`<span class="meu">meu</span>`:""}${it.o?`<small>${esc(it.o)}</small>`:""}</span>${it.q?`<span class="qtd">${esc(it.q)}</span>`:""}</label>${it.meu?`<button type="button" class="del" data-del="${esc(it.id)}" aria-label="Apagar ${esc(it.n)}">×</button>`:""}</li>`).join("")}</ul>
+  </section>`).join("");
+  progress();
+}
+function progress(){
+  const boxes=[...document.querySelectorAll("#lista input[type=checkbox]")];
+  const done=boxes.filter(b=>b.checked).length,tot=boxes.length,pct=tot?Math.round(done/tot*100):0;
+  document.getElementById("fill").style.width=pct+"%";
+  document.getElementById("track").setAttribute("aria-valuenow",pct);
+  document.getElementById("progTxt").textContent=pct===100?"100%: lista completa!":pct+"% da lista";
+  document.getElementById("progNum").textContent=`${done} de ${tot}`;
+  document.getElementById("prog").classList.toggle("done",pct===100);
+  document.querySelectorAll(".cat-h small").forEach(s=>{const bs=[...s.closest("section").querySelectorAll("input")];s.textContent=`${bs.filter(b=>b.checked).length}/${bs.length}`});
+}
+document.getElementById("lista").addEventListener("change",e=>{
+  const b=e.target;if(!b.matches("input[type=checkbox]"))return;
+  if(b.checked)st.c[b.dataset.id]=1;else delete st.c[b.dataset.id];
+  b.closest("li").classList.toggle("ok",b.checked);save();progress();
+});
+document.getElementById("lista").addEventListener("click",e=>{
+  const d=e.target.closest("[data-del]");if(!d)return;
+  st.extra=st.extra.filter(x=>x.id!==d.dataset.del);delete st.c[d.dataset.del];save();render();
+});
+document.getElementById("addForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const inp=document.getElementById("addNome"),n=inp.value.trim();if(!n)return;
+  const cat=document.getElementById("addCat").value,id="meu-"+Date.now().toString(36);
+  st.extra.push({id,n,cat});save();render();inp.value="";inp.focus();
+  const li=document.querySelector(`[data-id="${id}"]`);if(li)li.closest("li").scrollIntoView({block:"nearest"});
+});
+document.getElementById("desmarcar").addEventListener("click",()=>{st.c={};save();render()});
+document.getElementById("limparMeus").addEventListener("click",()=>{st.extra.forEach(x=>delete st.c[x.id]);st.extra=[];save();render()});
+render();
+}
+</script>
+</body>
+</html>
