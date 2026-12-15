@@ -171,7 +171,7 @@ footer .cred{font-size:12px;color:var(--texto-meta);max-width:70ch;margin:16px a
   <span class="eyebrow">Plano alimentar</span>
   <h1>Plano visual da <em>Lin</em></h1>
   <p class="sub">Escolha uma opção em cada refeição: dentro da mesma refeição, todas valem o mesmo. Logo abaixo de cada refeição estão as trocas. As fotos são ilustrativas: o que vale é a lista de cada cartão.</p>
-  <span class="novo">Atualizado em 30/11: começamos a reintrodução</span>
+  <span class="novo">Atualizado em 15/12: almoço no automático</span>
   <div class="legend" id="legend" aria-label="Cores dos grupos de alimento"></div>
 </header>
 
@@ -196,7 +196,7 @@ footer .cred{font-size:12px;color:var(--texto-meta);max-width:70ch;margin:16px a
   <ul class="day">
     <li><b>Até 8h30</b><span>Acordar</span><small>Com despertador. Acordou? Levante, sem voltar a dormir. Água com psyllium e glutamina, e sol na varanda.</small></li>
     <li><b>9h30</b><span>Café da manhã</span><small>Com o probiótico.</small></li>
-    <li><b>13h</b><span>Almoço</span><small>Com a vitamina D e a creatina.</small></li>
+    <li><b>13h</b><span>Almoço</span><small>O A, B ou C do dia, sentada e sem celular nos primeiros 5 minutos, com a vitamina D e a creatina. No diário, a nota de 0 a 10 do frio na barriga antes e da dor depois.</small></li>
     <li><b>17h</b><span>Lanche</span><small>Depois dos atendimentos.</small></li>
     <li><b>2x ao dia</b><span>Água de coco</span><small>1 copo de 200 ml de manhã e outro à tarde (400 ml no dia). Natural ou de caixinha com menos conservantes.</small></li>
     <li><b>3x por semana</b><span>Treino</span><small>Com o acompanhamento do personal.</small></li>
@@ -210,6 +210,7 @@ footer .cred{font-size:12px;color:var(--texto-meta);max-width:70ch;margin:16px a
   <div class="rules">
     <div class="rule out"><h3>Fica fora</h3><p>Ovo e tudo que leva ovo, leite e derivados, glúten. No rótulo, confira também o "pode conter".</p></div>
     <div class="rule out"><h3>Fora por enquanto</h3><p>Atum e outros enlatados (a sardinha segue em teste), extrato de tomate e pimentas, inclusive a pimenta de cheiro.</p></div>
+    <div class="rule go"><h3>Almoço no automático</h3><p>Decida uma vez só: no domingo e na quarta você cozinha e separa os almoços A, B e C. Na hora, é só esquentar. Tudo explicado no seu retrato.</p><a class="ver" href="retrato/">Abrir o seu retrato</a></div>
     <div class="rule go"><h3>Nova fase: reintrodução</h3><p>Vamos testar couve e repolho, sempre refogados. Um alimento de cada vez, e anote no diário como o intestino reagiu.</p></div>
     <div class="rule go"><h3>Água</h3><p>Some 500 ml ao que você bebe hoje, chegando perto de 2 litros, mais os 2 copos de água de coco. Em dia de treino, um pouco mais.</p></div>
     <div class="rule"><h3>Sabor sem alho e cebola</h3><p>Aqueça o azeite com alho amassado por 2 a 3 minutos e retire o alho. Use ervas frescas e a parte verde da cebolinha.</p></div>
@@ -269,11 +270,11 @@ const MEALS=[
   {t:"Cuscuz com frango",i:[["carb","Cuscuz de milho","1 pedaço grande"],["prot","Frango desfiado","3 col. sopa cheias"],["gord","Azeite por cima","1 col. sopa"],["fruta","Mamão","1 xícara"]],tip:"Pode regar com um caldinho caseiro sem alho e sem cebola."},
   {t:"Tapioca com frango",i:[["carb","Goma de tapioca","4 col. sopa"],["prot","Frango desfiado","3 col. sopa cheias"],["gord","Azeite","1 col. sopa"],["fruta","Morango","7 unidades"]],tip:"Para somar vegetais, recheie também com alface e tomate. Atum em lata fica fora."}
  ]},
- {id:"almoco",name:"Almoço",short:"Almoço",time:"13h",sw:["prot","carb","leg","gord"],note:"Capriche nos legumes cozidos: escolha 3 por semana entre chuchu, abobrinha, cenoura, beterraba e abóbora, e vá variando. Vitamina D e creatina entram aqui.",opts:[
-  {t:"Frango, arroz e legumes",i:[["prot","Frango grelhado ou assado","1 filé pequeno"],["carb","Arroz branco","7 col. sopa"],["leg","Cenoura e abobrinha cozidas","1 xícara"],["gord","Azeite no prato","1 col. sopa"],["gord","Nozes de sobremesa","1 unidade"]]},
-  {t:"Carne com mandioca e abóbora",i:[["prot","Carne magra","1 bife pequeno"],["carb","Mandioca cozida","3 pedaços médios"],["leg","Abóbora cabotiá","1 xícara"],["gord","Azeite no prato","1 col. sopa"]]},
-  {t:"Peixe com batata e arroz",i:[["prot","Tilápia ou peixe branco","1 filé médio"],["carb","Batata cozida ou assada","1 grande"],["carb","Arroz branco","5 col. sopa"],["leg","Vagem e cenoura cozidas","1 xícara"],["gord","Azeite no prato","1 col. sopa cheia"]]},
-  {t:"Lombo com mix de raízes",i:[["prot","Lombo suíno assado","1 fatia média"],["carb","Arroz branco","5 col. sopa"],["carb","Batata-doce","½ xícara"],["leg","Chuchu e espinafre","1 xícara"],["gord","Azeite no prato","1 col. sopa"]],tip:"A batata-doce tem limite nesta fase: ½ xícara."}
+ {id:"almoco",name:"Almoço",short:"Almoço",time:"13h",sw:["prot","carb","leg","gord"],note:"Almoço no automático: gire entre os almoços A, B e C (segunda A, terça B, quarta C, e começa de novo), cozinhados e separados no domingo e na quarta. Antes de comer, sente-se, faça 3 respirações e deixe o celular longe nos primeiros 5 minutos. O peixe entra quando quiser variar. Vitamina D e creatina entram aqui.",opts:[
+  {t:"Almoço A · Frango, arroz e legumes",i:[["prot","Frango grelhado ou assado","1 filé pequeno"],["carb","Arroz branco","7 col. sopa"],["leg","Cenoura e abobrinha cozidas","1 xícara"],["gord","Azeite no prato","1 col. sopa"],["gord","Nozes de sobremesa","1 unidade"]]},
+  {t:"Almoço B · Carne com mandioca e abóbora",i:[["prot","Carne magra","1 bife pequeno"],["carb","Mandioca cozida","3 pedaços médios"],["leg","Abóbora cabotiá","1 xícara"],["gord","Azeite no prato","1 col. sopa"]]},
+  {t:"Para variar · Peixe com batata e arroz",i:[["prot","Tilápia ou peixe branco","1 filé médio"],["carb","Batata cozida ou assada","1 grande"],["carb","Arroz branco","5 col. sopa"],["leg","Vagem e cenoura cozidas","1 xícara"],["gord","Azeite no prato","1 col. sopa cheia"]]},
+  {t:"Almoço C · Lombo com mix de raízes",i:[["prot","Lombo suíno assado","1 fatia média"],["carb","Arroz branco","5 col. sopa"],["carb","Batata-doce","½ xícara"],["leg","Chuchu e espinafre","1 xícara"],["gord","Azeite no prato","1 col. sopa"]],tip:"A batata-doce tem limite nesta fase: ½ xícara."}
  ]},
  {id:"lanche",name:"Lanche da tarde",short:"Lanche",time:"17h",sw:["liq","fruta","prot","gord"],note:"Se a fome estiver pequena, a vitamina desce mais fácil do que um prato.",opts:[
   {t:"Vitamina pequena",glass:1,i:[["liq","Bebida de castanha-do-pará ou soja","150 ml"],["prot","Proteína de ervilha","15 g"],["fruta","Banana firme","1 média"],["carb","Aveia sem glúten","1 col. sopa"],["gord","Chia","1 col. sopa"]]},
