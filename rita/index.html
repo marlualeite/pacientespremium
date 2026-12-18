@@ -267,7 +267,7 @@ footer .cred{font-size:12px;color:var(--texto-meta);max-width:70ch;margin:16px a
   <span class="eyebrow">Acompanhamento nutricional</span>
   <h1>Tudo da <em>Dona Rita</em>, num lugar só</h1>
   <p class="sub">Para a Micheline, a Kelly, a Deusirene e a Aurelita. Aqui ficam os relatórios das consultas, as medidas, os exames, os suplementos e o cardápio da semana. As cuidadoras podem imprimir o cardápio no botão da seção “Cardápio da semana”.</p>
-  <span class="novo">Atualizado em 18/12/2026, depois da consulta</span>
+  <span class="novo">Atualizado em 18/12/2026, depois da consulta e do diário</span>
 </header>
 
 <nav aria-label="Seções"><div class="wrap tabs" id="tabs"></div></nav>
@@ -296,12 +296,23 @@ footer .cred{font-size:12px;color:var(--texto-meta);max-width:70ch;margin:16px a
         <h3>O que muda</h3>
         <ul class="li t">
           <li><b>Horários novos, com alarme todos os dias:</b> 7h30, 10h30, 13h30, 16h30, 19h30 e chá às 20h30. De 3 em 3 horas. Se ela estiver cheia, espere, mas no máximo 4 horas desde a última refeição.</li>
-          <li><b>Café da manhã mais enxuto:</b> café com leite (que ela adora) e um alimento só. O iogurte vai para o meio da manhã.</li>
+          <li><b>Sai a vitamina das 6h.</b> Ela passa para o lanche das 10h30, em copo menor.</li>
+          <li><b>Café da manhã mais enxuto:</b> café com leite (que ela adora) e um prato só, sem suco.</li>
           <li><b>Almoço:</b> suco em <b>copo pequeno</b>. Sobremesa pequena e só depois da comida.</li>
           <li><b>Lanche da tarde:</b> pão integral com queijo (testar derretido e frio, ela escolhe). Menos peta. Sem ovo, porque ela não gosta.</li>
-          <li><b>À noite:</b> sai a ceia de sopa + mingau. O jantar é <b>sopa ou mingau</b>, um ou outro. Depois, só o chá.</li>
+          <li><b>À noite:</b> um prato só no jantar (sopa, caldo, mingau ou o almoço amassado). Sai a ceia de Nutridrink, leite ou vitamina: depois do jantar, só o chá.</li>
           <li><b>Água entre as refeições</b>, em copinhos, para ajudar o intestino.</li>
           <li><b>Meta:</b> manter o peso ou perder até 2 kg com calma, sem picos nem quedas de glicemia.</li>
+        </ul>
+      </div>
+      <div class="full">
+        <h3>O que o diário mostrou (08 a 18/12)</h3>
+        <ul class="li">
+          <li><b>Eram 7 momentos de comida por dia:</b> uma vitamina ou Nutridrink às 6h, um café da manhã com 4 a 6 itens, lanche às 10h, almoço, lanche, jantar e ceia às 22h30.</li>
+          <li><b>Muita bebida:</b> café, suco verde, suco de laranja, vitamina, suco no almoço e no lanche. Quase 10 copos por dia, e pouca água. É por isso que ela se sente cheia.</li>
+          <li><b>Os almoços estão ótimos:</b> pratos completos, coloridos e bem montados. Eles viraram as opções do plano.</li>
+          <li><b>Ela come ovo cozido</b> no café e come tudo. Ovo pode entrar.</li>
+          <li><b>Está enjoada de sopa à noite.</b> O jantar agora tem quatro opções para alternar.</li>
         </ul>
       </div>
       <div class="full">
@@ -411,7 +422,7 @@ footer .cred{font-size:12px;color:var(--texto-meta);max-width:70ch;margin:16px a
     <div id="suprows"></div>
     <div class="supfoot"><span>Hoje: <b id="cHoje">0</b></span><span>Na semana: <b id="cSemana">0</b></span><button type="button" class="btn" id="supreset">Limpar a semana</button></div>
   </div>
-  <p class="aviso"><strong>Pausados por enquanto:</strong> whey e creatina, até chegarem os exames dos rins. Não ofereçam até a Lua avisar no grupo. Remédios e vitaminas receitados pelo médico seguem a receita dele.</p>
+  <p class="aviso"><strong>Pausados por enquanto:</strong> whey e creatina, até chegarem os exames dos rins. Não ofereçam, nem dentro da vitamina, até a Lua avisar no grupo. Remédios e vitaminas receitados pelo médico seguem a receita dele.</p>
 </section>
 
 <!-- 05 · Cardápio da semana -->
@@ -435,6 +446,7 @@ footer .cred{font-size:12px;color:var(--texto-meta);max-width:70ch;margin:16px a
 <section class="block wrap" id="lembretes" data-tab="Para lembrar">
   <div class="sec"><span class="num" id="numLembra"></span><h2>Para lembrar</h2></div>
   <div class="rules">
+    <div class="rule out"><h3>Nada antes das 7h30</h3><p>Ao acordar, só água com o probiótico. A vitamina e o Nutridrink foram para o lanche das 10h30.</p></div>
     <div class="rule go"><h3>Respeitar a saciedade</h3><p>Se ela disser que está cheia, não insista. Espere e ofereça a próxima refeição no alarme seguinte, sem passar de 4 horas sem comer.</p></div>
     <div class="rule go"><h3>Bem acordada e sentada</h3><p>Ofereça a comida só com ela bem acordada e sentada. Se recusar, espere 30 minutos e ofereça de novo, no máximo duas vezes.</p></div>
     <div class="rule go"><h3>Água entre as refeições</h3><p>Um copinho (150 ml) de água no meio de cada intervalo, em pequenos goles. Na refeição, uma bebida só e em copo pequeno: assim ela não enche antes de comer.</p></div>
@@ -479,61 +491,63 @@ const SW={
  carb:{t:"Carboidratos",c:"carb",base:"No lugar de 70 g de arroz integral cozido",i:[["Arroz branco cozido","65 g"],["Mandioca cozida","60 g"],["Inhame cozido","80 g"],["Batata-doce cozida","100 g"],["Batata inglesa cozida","150 g"],["Macarrão cozido","60 g"]],note:"Um carboidrato por prato: arroz ou batata ou mandioca, não dois juntos."},
  leg:{t:"Legumes",c:"leg",base:"Troque entre si, na mesma quantidade em gramas",i:[["Abobrinha, chuchu ou cenoura","mesma quantidade"],["Abóbora cabotiá ou beterraba","mesma quantidade"],["Brócolis ou couve-flor","mesma quantidade"],["Vagem","mesma quantidade"],["Espinafre ou couve refogados","mesma quantidade"]],note:"Sempre bem cozidos e amassados. Legumes à vontade: são eles que enchem o prato sem subir a glicemia."},
  gord:{t:"Gordura no prato",c:"gord",base:"No lugar de 5 g de azeite (1 colher de chá)",i:[["Azeite","5 g"],["Manteiga","5 g"],["Abacate amassado","20 g"]]},
- pao:{t:"Pão e cuscuz",c:"carb",base:"No lugar de 2 fatias de pão integral (50 g)",i:[["Pãozinho francês","1 unidade · 50 g"],["Cuscuz de milho cozido","80 g"],["Goma de tapioca","25 g"]],note:"Se o pão machucar a boca, prefira o cuscuz ou a tapioca macia."},
+ pao:{t:"Pão, cuscuz e tapioca",c:"carb",base:"No lugar de 1 fatia de pão integral (25 g)",i:[["Pãozinho francês sem miolo","½ unidade · 25 g"],["Cuscuz de milho cozido","40 g"],["Goma de tapioca","20 g"]],note:"Se o pão machucar a boca, prefira o cuscuz ou a tapioca macia."},
  queijo:{t:"Queijos",c:"prot",base:"No lugar de 1 fatia de muçarela (20 g)",i:[["Queijo minas frescal","1 fatia · 30 g"],["Ricota","2 col. sopa · 30 g"],["Requeijão light","1 col. sopa · 20 g"]]},
  fruta:{t:"Frutas",c:"fruta",base:"No lugar de 150 g de mamão",i:[["Banana prata","1 pequena · 60 g"],["Manga","100 g"],["Melão ou melancia","200 g"],["Maçã cozida ou raspada","120 g"],["Pera cozida","120 g"]],note:"Madura e macia, amassada se precisar. Fruta sempre com uma proteína junto (queijo ou iogurte)."},
  leite:{t:"Iogurte e leite",c:"liq",base:"No lugar de 120 g de iogurte natural integral",i:[["Coalhada sem açúcar","120 g"],["Leite integral","150 ml"],["Iogurte natural desnatado","150 g"]],note:"Sem açúcar. Laticínios longe do Neutrofer das 20h30."},
+ semente:{t:"Castanhas e sementes",c:"gord",base:"No lugar de 1 castanha-do-pará",i:[["Castanha de caju","3 unidades"],["Amêndoas","3 unidades"],["Chia ou linhaça moída","1 col. chá · 5 g"]],note:"Trituradas, se for difícil mastigar."},
  cereal:{t:"Aveia",c:"carb",base:"No lugar de 25 g de aveia em flocos finos",i:[["Farinha de aveia","25 g"],["Farelo de aveia","25 g"],["Creme de arroz","20 g"],["Fubá (mingau de milho)","20 g"]]}
 };
 const swapHTML=k=>{const s=SW[k];return `<div class="swap"><h3><i style="background:${col(s.c)}"></i>${s.t}</h3><p class="base">${esc(s.base)}</p><ul>${s.i.map(([f,q])=>`<li><span>${esc(f)}</span><em>${esc(q)}</em></li>`).join("")}</ul>${s.note?`<p class="note">${esc(s.note)}</p>`:""}</div>`};
 
 /* Refeições: cada opção tem um nome curto (s) para o cardápio da semana */
 const MEALS=[
- {id:"cafe",name:"Café da manhã",short:"Café",time:"7h30",sw:["pao","queijo","fruta"],note:"Café com leite todo dia, que ela adora, com o mínimo de açúcar. Junto, só um alimento, em rodízio. Nada de suco, iogurte ou bolo junto: a manhã já é muito líquida e é aqui que a glicemia mais sobe.",opts:[
-  {t:"Cuscuz com queijo",s:"Cuscuz (40 g) com 1 fatia de muçarela e 1 col. chá de manteiga",i:[["carb","Cuscuz de milho","40 g"],["prot","Queijo muçarela","1 fatia · 20 g"],["gord","Manteiga ou azeite","1 col. chá · 5 g"],["liq","Café com leite","1 xícara · 150 ml"]],tip:"Hidrate o cuscuz por 5 minutos com pouco sal e a manteiga, para ficar bem úmido."},
-  {t:"Mamão com granola",s:"Mamão (150 g) + granola sem açúcar (15 g) + 1 fatia de queijo minas",i:[["fruta","Mamão papaia","150 g"],["carb","Granola sem açúcar","1 col. sopa · 15 g"],["prot","Queijo minas frescal","1 fatia · 30 g"],["liq","Café com leite","1 xícara · 150 ml"]],tip:"Ela comeu bem assim no dia 18. O queijo junto segura a subida da glicemia."},
-  {t:"Pão integral com queijo",s:"2 fatias de pão integral com 1 fatia de muçarela",i:[["carb","Pão de forma integral","2 fatias · 50 g"],["prot","Queijo muçarela","1 fatia · 20 g"],["liq","Café com leite","1 xícara · 150 ml"]],tip:"Teste o queijo derretido (alguns segundos no micro-ondas) e frio: vale o que ela preferir."},
-  {t:"Bolinho de banana",s:"Bolinho de banana, ovo e aveia (sem whey)",i:[["fruta","Banana","1 unidade · 100 g"],["prot","Ovo","1 unidade · 50 g"],["carb","Aveia","2 col. sopa · 25 g"],["liq","Café com leite","1 xícara · 150 ml"]],tip:"Misture com canela e asse a 180 °C até dourar. O ovo vai escondido na massa."}
+ {id:"cafe",name:"Café da manhã",short:"Café",time:"7h30",sw:["pao","fruta","semente"],note:"É a primeira refeição do dia: não tem mais a vitamina das 6h antes dele. Café com leite todo dia, que ela adora, com o mínimo de açúcar, e junto um prato só, em rodízio. Sem suco nesta hora: a manhã já é muito líquida e é aqui que a glicemia mais sobe.",opts:[
+  {t:"Ovo cozido com pão integral",s:"1 ovo cozido + 1 fatia de pão integral com manteiga",i:[["prot","Ovo cozido","1 unidade"],["carb","Pão de forma integral","1 fatia · 25 g"],["gord","Manteiga","1 col. chá · 5 g"],["liq","Café com leite","1 xícara · 150 ml"]],tip:"No diário ela comeu o ovo cozido inteiro várias vezes. Se preferir, ovo mexido bem úmido."},
+  {t:"Mamão com granola e castanha",s:"Mamão (150 g) + 1 col. sopa de granola sem açúcar + 1 castanha-do-pará",i:[["fruta","Mamão papaia","150 g"],["carb","Granola sem açúcar","1 col. sopa · 15 g"],["gord","Castanha-do-pará","1 unidade"],["liq","Café com leite","1 xícara · 150 ml"]],tip:"Do jeito que elas já servem. A castanha triturada vai por cima."},
+  {t:"Cuscuz com manteiga",s:"Cuscuz (40 g) úmido com manteiga + 1 ovo mexido",i:[["carb","Cuscuz de milho","40 g"],["prot","Ovo mexido","1 unidade"],["gord","Manteiga","1 col. chá · 5 g"],["liq","Café com leite","1 xícara · 150 ml"]],tip:"Hidrate o cuscuz por 5 minutos com pouco sal e a manteiga, para ficar macio."},
+  {t:"Bolinho de banana com aveia",s:"Bolinho de banana, ovo e aveia (sem açúcar e sem whey)",i:[["fruta","Banana","1 unidade · 100 g"],["prot","Ovo","1 unidade · 50 g"],["carb","Aveia","2 col. sopa · 25 g"],["liq","Café com leite","1 xícara · 150 ml"]],tip:"Misture com canela e asse a 180 °C até dourar. Fica no lugar do bolo comum."}
  ]},
- {id:"manha",name:"Lanche da manhã",short:"Lanche",time:"10h30",sw:["leite","fruta","cereal"],note:"Três horas depois do café. Uma opção por dia, sempre com proteína junto, para ela chegar ao almoço com fome, mas sem picos.",opts:[
-  {t:"Iogurte com aveia",glass:1,s:"Iogurte natural (120 g) + 1 col. sopa de aveia + canela",i:[["prot","Iogurte natural integral","120 g"],["carb","Aveia em flocos finos","1 col. sopa · 10 g"]],tip:"Canela a gosto. Sem açúcar."},
-  {t:"Fruta com queijo",s:"1 fruta (mamão, banana pequena ou manga) + 1 fatia de queijo minas",i:[["fruta","Fruta da estação","1 porção"],["prot","Queijo minas frescal","1 fatia · 30 g"]],tip:"Veja as quantidades de cada fruta nas trocas."},
-  {t:"Nutridrink com banana",glass:1,s:"½ frasco de Nutridrink Compact Protein + ½ banana",i:[["prot","Nutridrink Compact Protein","½ frasco"],["fruta","Banana prata","½ unidade · 50 g"]],tip:"Terça, quinta e sábado. Está no lugar do whey."}
+ {id:"manha",name:"Lanche da manhã",short:"Lanche",time:"10h30",sw:["leite","fruta","semente"],note:"A vitamina que ela tomava às 6h vem para cá, em copo menor. Uma opção por dia, sempre com proteína junto, para ela chegar ao almoço com fome e sem picos.",opts:[
+  {t:"Vitamina pequena",glass:1,s:"Vitamina de banana com iogurte natural e aveia (copo de 200 ml)",i:[["prot","Iogurte natural ou leite","120 g"],["fruta","Banana ou maçã","½ unidade"],["carb","Aveia","1 col. sopa · 10 g"]],tip:"A vitamina da Aurelita, sem açúcar e sem creatina (pausada). Copo de 200 ml."},
+  {t:"Banana com castanhas",s:"1 banana pequena + 2 castanhas-do-pará (ou 5 de caju)",i:[["fruta","Banana prata","1 pequena · 60 g"],["gord","Castanhas","2 do Pará ou 5 de caju"]],tip:"Do jeito que a Deusirene já serve. Castanhas trituradas se for difícil mastigar."},
+  {t:"Nutridrink com banana",glass:1,s:"½ frasco de Nutridrink Compact Protein + ½ banana",i:[["prot","Nutridrink Compact Protein","½ frasco"],["fruta","Banana prata","½ unidade · 50 g"]],tip:"Terça, quinta e sábado. Está no lugar do whey. Não precisa de biscoito junto."}
  ]},
- {id:"almoco",name:"Almoço",short:"Almoço",time:"13h30",sw:["prot","feijao","carb","leg","gord"],note:"Quatro combinações para ir alternando. Legumes bem cozidos e amassados e um suquinho de limão na carne. Para beber, um copo pequeno de suco verde ou de limão, sem açúcar. Sobremesa pequena, só depois. O ômega-3 vem logo depois.",opts:[
-  {t:"Frango, arroz e feijão",s:"Frango desfiado + arroz integral + feijão + brócolis e cenoura",i:[["prot","Peito de frango desfiado com molho","70 g"],["carb","Arroz integral","70 g"],["prot","Feijão preto","70 g"],["leg","Brócolis","60 g"],["leg","Cenoura","40 g"],["gord","Azeite","5 g"]]},
-  {t:"Carne com batata e lentilha",s:"Carne moída + batata + lentilha + couve e beterraba",i:[["prot","Carne moída ou desfiada","65 g"],["carb","Batata inglesa cozida","80 g"],["prot","Lentilha cozida","35 g"],["leg","Couve manteiga","45 g"],["leg","Beterraba cozida","30 g"],["gord","Azeite","5 g"]]},
-  {t:"Peixe com mandioca e feijão",s:"Peixe ao molho + mandioca + feijão + espinafre e cenoura",i:[["prot","Tilápia ao molho","90 g"],["carb","Mandioca cozida","60 g"],["prot","Feijão preto","70 g"],["leg","Espinafre cozido","50 g"],["leg","Cenoura cozida","40 g"],["gord","Azeite","5 g"]],tip:"Ela amou tilápia ao molho com purê. Pode trocar a mandioca por purê de batata (150 g)."},
-  {t:"Carne com arroz e lentilha",s:"Carne desfiada + arroz + lentilha + abobrinha e beterraba",i:[["prot","Carne moída ou desfiada","65 g"],["carb","Arroz integral","70 g"],["prot","Lentilha cozida","35 g"],["leg","Abobrinha italiana cozida","90 g"],["leg","Beterraba cozida","30 g"],["gord","Azeite","5 g"]]}
+ {id:"almoco",name:"Almoço",short:"Almoço",time:"13h30",sw:["prot","feijao","carb","leg","gord"],note:"Os pratos que elas já fazem e que ela come bem. Um carboidrato por prato (arroz ou purê ou batata) e legumes à vontade. Para beber, só um copo pequeno de suco, sem açúcar. Sobremesa: uma fruta pequena, depois da comida. O ômega-3 vem logo depois.",opts:[
+  {t:"Frango ao molho, arroz e feijão",s:"Frango desfiado ao molho + arroz + feijão + brócolis e chuchu",i:[["prot","Frango desfiado ao molho (ou strogonoff caseiro)","70 g"],["carb","Arroz","70 g"],["prot","Feijão","70 g"],["leg","Brócolis","50 g"],["leg","Chuchu ou abobrinha","50 g"],["gord","Azeite","5 g"]]},
+  {t:"Carne moída com purê e ervilha",s:"Carne moída + purê de batata + ervilha e cenoura",i:[["prot","Carne moída","65 g"],["carb","Purê de batata","120 g"],["leg","Ervilha","40 g"],["leg","Cenoura","40 g"],["gord","Azeite","5 g"]],tip:"Purê feito com um pouco do leite e manteiga, sem exagero."},
+  {t:"Tilápia ao molho com legumes",s:"Tilápia ao molho + purê ou mandioca + beterraba e abóbora",i:[["prot","Tilápia ao molho","90 g"],["carb","Purê de mandioquinha ou mandioca","100 g"],["leg","Beterraba","40 g"],["leg","Abóbora","50 g"],["gord","Azeite","5 g"]],tip:"Ela amou a tilápia ao molho."},
+  {t:"Almôndegas, arroz e lentilha",s:"Almôndegas ao molho + arroz + lentilha + abobrinha e cenoura",i:[["prot","Almôndegas caseiras ao molho","70 g"],["carb","Arroz","70 g"],["prot","Lentilha","35 g"],["leg","Abobrinha","60 g"],["leg","Cenoura","40 g"],["gord","Azeite","5 g"]]}
  ]},
- {id:"tarde",name:"Lanche da tarde",short:"Lanche",time:"16h30",sw:["pao","queijo","leite","fruta"],note:"Uma opção por dia. Peta e biscoitinhos são gostosos, mas têm bastante gordura: no máximo 2 vezes por semana.",opts:[
-  {t:"Pão integral com queijo",s:"1 fatia de pão integral com queijo (derretido ou frio) + chá",i:[["carb","Pão de forma integral","1 fatia · 25 g"],["prot","Queijo muçarela","1 fatia · 20 g"],["liq","Chá sem açúcar","1 xícara"]],tip:"Ela disse que prefere o queijo derretido: alguns segundos no micro-ondas."},
-  {t:"Iogurte com banana",glass:1,s:"Iogurte natural (120 g) + ½ banana amassada + 1 col. sopa de farelo de aveia",i:[["prot","Iogurte natural integral","120 g"],["fruta","Banana prata amassada","½ unidade · 50 g"],["carb","Farelo de aveia","1 col. sopa · 10 g"]]},
-  {t:"Biscoitinhos com queijo",s:"4 petas ou biscoitos de polvilho + 1 fatia de queijo minas",i:[["carb","Peta ou biscoito de polvilho","4 unidades · 10 g"],["prot","Queijo minas frescal","1 fatia · 30 g"],["liq","Chá ou café com leite","½ xícara · 100 ml"]],tip:"No máximo 2 vezes por semana."}
+ {id:"tarde",name:"Lanche da tarde",short:"Lanche",time:"16h30",sw:["pao","fruta","leite"],note:"Uma opção por dia, com uma bebida só: café com leite ou chá. Biscoitinhos e bolo, no máximo 2 vezes por semana cada. Fritura, só de vez em quando.",opts:[
+  {t:"Pão integral com queijo",s:"1 fatia de pão integral com 1 fatia de queijo (derretido ou frio) + chá",i:[["carb","Pão de forma integral","1 fatia · 25 g"],["prot","Queijo muçarela ou minas","1 fatia · 20–30 g"],["liq","Chá sem açúcar","1 xícara"]],tip:"O único queijo do dia. Teste derretido e frio: vale o que ela preferir."},
+  {t:"Fruta com iogurte",s:"Manga ou mamão picado com 2 col. sopa de iogurte natural",i:[["fruta","Manga ou mamão","100 g"],["prot","Iogurte natural","2 col. sopa · 40 g"]],tip:"Ela gosta de manga no lanche: o iogurte junto segura a glicemia."},
+  {t:"Biscoitinhos com café com leite",s:"4 biscoitos de polvilho ou peta + café com leite (100 ml)",i:[["carb","Biscoito de polvilho ou peta","4 unidades · 10 g"],["liq","Café com leite","½ xícara · 100 ml"]],tip:"No máximo 2 vezes por semana."},
+  {t:"Bolo caseiro com chá",s:"1 fatia pequena de bolo caseiro (banana, cenoura ou fubá) + chá",i:[["carb","Bolo caseiro sem cobertura","1 fatia pequena · 40 g"],["liq","Chá sem açúcar","1 xícara"]],tip:"Fatia do tamanho de uma caixa de fósforo. Sem cobertura de chocolate."}
  ]},
- {id:"jantar",name:"Jantar",short:"Jantar",time:"19h30",sw:["prot","carb","leg","cereal"],note:"Sopa ou mingau: um ou outro, nunca os dois. Quando ela quiser algo salgadinho, sopa ou caldo; quando quiser docinho, o mingau. Pode trocar o dia à vontade. O magnésio vem depois.",opts:[
-  {t:"Sopa de legumes com carne",s:"Sopa de legumes com frango ou carne e batata",i:[["leg","Legumes variados","100 g"],["prot","Frango ou carne desfiados","60 g"],["carb","Batata, mandioca ou macarrão","60 g"],["gord","Azeite","5 g"]],tip:"1 prato fundo (cerca de 300 ml), batida ou bem amassada, servida morna."},
-  {t:"Caldinho de feijão com carne",glass:1,s:"Caldinho de feijão com carne desfiada e abóbora",i:[["prot","Caldo de feijão","200 ml"],["prot","Carne desfiada","40 g"],["leg","Abóbora cabotiá","50 g"],["gord","Azeite","5 g"]]},
-  {t:"Mingau de aveia com banana",glass:1,s:"Mingau de aveia na água com banana e canela",i:[["carb","Aveia em flocos finos","25 g"],["fruta","Banana amassada","½ unidade · 50 g"],["gord","Chia","1 col. chá · 5 g"],["liq","Água","200 ml"]],tip:"Feito na água, sem leite: o Neutrofer vem logo depois, às 20h30, e o leite atrapalha o ferro. Sem açúcar, a banana já adoça."}
+ {id:"jantar",name:"Jantar",short:"Jantar",time:"19h30",sw:["prot","carb","leg","cereal"],note:"Um prato só: sopa, caldo, mingau ou o almoço amassado. Ela anda enjoada de sopa, então vale alternar. Sem fruta ou gelatina junto. O magnésio vem depois.",opts:[
+  {t:"Sopa de lentilha com legumes",s:"Sopa de lentilha ou feijão com legumes e carne",i:[["prot","Lentilha ou feijão","60 g"],["prot","Carne desfiada","40 g"],["leg","Legumes (cenoura, abóbora, chuchu)","100 g"],["gord","Azeite","5 g"]],tip:"1 prato fundo (cerca de 300 ml), servida morna."},
+  {t:"Caldinho de feijão com carne",glass:1,s:"Caldinho de feijão com carne desfiada",i:[["prot","Caldo de feijão","200 ml"],["prot","Carne desfiada","40 g"],["leg","Abóbora","50 g"],["gord","Azeite","5 g"]],tip:"Ela tomou tudo no dia 11."},
+  {t:"Mingau de aveia com canela",glass:1,s:"Mingau de aveia na água com banana e canela",i:[["carb","Aveia em flocos finos","25 g"],["fruta","Banana amassada","½ unidade · 50 g"],["gord","Chia","1 col. chá · 5 g"],["liq","Água","200 ml"]],tip:"Feito na água, sem leite: o Neutrofer vem às 20h30 e o leite atrapalha o ferro. Sem açúcar, a banana adoça."},
+  {t:"O almoço, amassado",s:"A comida do almoço amassada, em porção menor",i:[["prot","A proteína do almoço","50 g"],["carb","O carboidrato do almoço","50 g"],["leg","Os legumes do almoço","à vontade"]],tip:"Para os dias em que ela não quer sopa, como no dia 10."}
  ]},
- {id:"cha",name:"Chá da noite",short:"Chá",time:"20h30",sw:[],note:"Só o chá, sem comida, junto com o Neutrofer e a água com limão. Antes de dormir, escaneie o Libre: abaixo de 110, ofereça a ceia leve.",opts:[
+ {id:"cha",name:"Chá da noite",short:"Chá",time:"20h30",sw:[],note:"Só o chá, sem comida, junto com o Neutrofer e a água com limão. Não tem mais ceia de Nutridrink, leite ou vitamina. Antes de dormir, escaneie o Libre: abaixo de 110, ofereça a ceia leve.",opts:[
   {t:"Chá calmante",glass:1,s:"Chá de melissa, erva-doce ou camomila + Neutrofer",i:[["liq","Chá de melissa, erva-doce ou camomila","1 xícara"]],tip:"Sem açúcar."},
-  {t:"Ceia leve · só se precisar",s:"",i:[["fruta","Banana amassada","½ unidade · 50 g"],["prot","Iogurte natural","2 col. sopa · 30 g"]],tip:"Só se o Libre der abaixo de 110 na hora de dormir. Outra opção: 1 fatia de pão integral com queijo."}
+  {t:"Ceia leve · só se precisar",s:"",i:[["fruta","Banana amassada","½ unidade · 50 g"],["prot","Iogurte natural","2 col. sopa · 30 g"]],tip:"Só se o Libre der abaixo de 110 na hora de dormir. Outra opção: 1 fatia de pão integral."}
  ]}
 ];
 
-/* Semana: escala das cuidadoras e índice da opção de cada refeição (0 = opção 1) */
+/* Semana: índice da opção de cada refeição (0 = opção 1). A escala das cuidadoras gira (2 dias Deusirene, 1 Aurelita), por isso não vai nomes na grade. */
 const DN=["Segunda","Terça","Quarta","Quinta","Sexta","Sábado","Domingo"];
-const QUEM=["Deusirene","Deusirene","Aurelita","Deusirene","Deusirene","Aurelita","Aurelita"];
 const PLAN={
- cafe:  [0,1,2,3,0,1,3],
- manha: [0,2,0,2,1,2,1],
+ cafe:  [0,1,2,3,1,0,3],
+ manha: [0,2,1,2,0,2,1],
  almoco:[0,1,2,3,0,1,2],
- tarde: [0,1,2,0,1,0,2],
- jantar:[0,2,0,1,0,2,1],
+ tarde: [0,1,2,1,0,3,1],
+ jantar:[0,2,1,3,0,2,1],
  cha:   [0,0,0,0,0,0,0]
 };
-const PHOTO={"cafe-1":"https://commons.wikimedia.org/wiki/Special:FilePath/Cuscuz_nordestino.jpg?width=700","cafe-4":16248206,"manha-1":35663668,"almoco-1":34134206,"almoco-2":34429592,"almoco-3":28992209,"almoco-4":34429593,"tarde-2":35663668,"jantar-1":29850843,"jantar-3":4725734,"cha-1":29632130};
+const PHOTO={"cafe-3":"https://commons.wikimedia.org/wiki/Special:FilePath/Cuscuz_nordestino.jpg?width=700","cafe-4":16248206,"manha-1":35663668,"almoco-1":34134206,"almoco-2":34429592,"almoco-3":28992209,"almoco-4":34429593,"jantar-1":29850843,"jantar-3":4725734,"cha-1":29632130};
 const PX=id=>typeof id==="string"?id:`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=700`;
 function picture(o){
   const groups=o.i.map(x=>x[0]);
@@ -576,11 +590,11 @@ const now=new Date(),todayIdx=(now.getDay()+6)%7;
 const optOf=(m,d)=>m.opts[PLAN[m.id][d]];
 const label=(m,o)=>o.s||o.t;
 function dayHTML(d){
-  return `<div class="dayhead"><h3>${DN[d]}${d===todayIdx?" · hoje":""}</h3><span class="quem">Responsável: ${QUEM[d]}</span></div>
-  <ul class="dlist">${MEALS.map(m=>{const o=optOf(m,d);return `<li><div class="h">${m.time}<small>${esc(m.short)}</small></div><div><strong>${esc(o.t)}</strong><p>${esc(label(m,o))}</p>${m.id==="cafe"?`<p class="obs">+ café com leite</p>`:""}${m.id==="cha"?`<p class="obs">Ceia leve só se o Libre der abaixo de 110 ao dormir.</p>`:""}</div></li>`}).join("")}</ul>`;
+  return `<div class="dayhead"><h3>${DN[d]}${d===todayIdx?" · hoje":""}</h3><span class="quem">Responsável: quem está na escala do dia</span></div>
+  <ul class="dlist">${MEALS.map(m=>{const o=optOf(m,d);return `<li><div class="h">${m.time}<small>${esc(m.short)}</small></div><div><strong>${esc(o.t)}</strong><p>${esc(label(m,o))}</p>${m.id==="cafe"?`<p class="obs">+ café com leite · sem suco</p>`:""}${m.id==="cha"?`<p class="obs">Ceia leve só se o Libre der abaixo de 110 ao dormir.</p>`:""}</div></li>`}).join("")}</ul>`;
 }
 const pick=document.getElementById("dpick"),view=document.getElementById("dayview");
-pick.innerHTML=DN.map((n,i)=>`<button type="button" role="tab" data-d="${i}">${n.slice(0,3)}<small>${i===todayIdx?"hoje":QUEM[i]}</small></button>`).join("");
+pick.innerHTML=DN.map((n,i)=>`<button type="button" role="tab" data-d="${i}">${n.slice(0,3)}<small>${i===todayIdx?"hoje":""}</small></button>`).join("");
 function show(d){view.innerHTML=dayHTML(d);pick.querySelectorAll("button").forEach(b=>{const on=+b.dataset.d===d;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)})}
 pick.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(+b.dataset.d)});
 show(todayIdx);
@@ -588,20 +602,20 @@ show(todayIdx);
 function gridHTML(ds){
   const cell=(m,d)=>{const o=optOf(m,d);
     if(m.id==="cha")return `<b>Chá de melissa, erva-doce ou camomila</b><small>+ Neutrofer com água e limão. Ceia leve só se o Libre der abaixo de 110 ao dormir.</small>`;
-    const extra=m.id==="cafe"?"<small>+ café com leite (150 ml), pouco açúcar</small>":m.id==="almoco"?"<small>Suco em copo pequeno · limão na carne · ômega-3 depois</small>":m.id==="jantar"?"<small>Sopa ou mingau: um ou outro · magnésio depois</small>":m.id==="manha"&&PLAN.manha[d]===2?"<small>Dia do Nutridrink</small>":"";
+    const extra=m.id==="cafe"?"<small>+ café com leite (150 ml), pouco açúcar · sem suco</small>":m.id==="almoco"?"<small>Suco em copo pequeno · fruta pequena de sobremesa · ômega-3 depois</small>":m.id==="jantar"?"<small>Um prato só, sem fruta junto · magnésio depois</small>":m.id==="manha"&&PLAN.manha[d]===2?"<small>Dia do Nutridrink</small>":"";
     return `<b>${esc(o.t)}</b>${esc(label(m,o))}${extra}`};
-  return `<table class="grid"><thead><tr><th>Refeição</th>${ds.map(d=>`<th>${DN[d]}<small>${QUEM[d]}</small></th>`).join("")}</tr></thead><tbody>${MEALS.map(m=>`<tr><th><span>${m.time}</span><br>${esc(m.name)}</th>${ds.map(d=>`<td>${cell(m,d)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  return `<table class="grid"><thead><tr><th>Refeição</th>${ds.map(d=>`<th>${DN[d]}</th>`).join("")}</tr></thead><tbody>${MEALS.map(m=>`<tr><th><span>${m.time}</span><br>${esc(m.name)}</th>${ds.map(d=>`<td>${cell(m,d)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
 }
 document.getElementById("weektable").innerHTML=gridHTML([0,1,2,3,4,5,6]);
 
 /* Versão para imprimir: 2 folhas, como o cardápio de outubro */
 const lembra=`<div class="lembra">
- <div><b>Ao acordar</b>Glicemia em jejum no Libre · probiótico com água, 30 min antes do café.</div>
+ <div><b>Ao acordar</b>Glicemia em jejum no Libre · probiótico com água. Sem vitamina, Nutridrink ou café antes das 7h30.</div>
  <div><b>Água entre as refeições</b>1 copinho (150 ml) no meio de cada intervalo. Na refeição, uma bebida só, em copo pequeno.</div>
  <div><b>Respeitar a saciedade</b>Se disser que está cheia, não insista. No máximo 4 horas sem comer.</div>
  <div class="al"><b>Glicemia abaixo de 70</b>¾ de copo de suco de laranja e medir de novo em 15 min. Sonolenta e sem engolir: emergência.</div>
 </div>`;
-const folha=(ds,t)=>`<div class="pp"><header><div><p class="eyebrow">Cardápio semanal · cuidadoras · dezembro</p><h1>Dona Rita</h1><p>${t} · horários, o que servir e responsável do dia. Tudo pastoso, bem temperado e morno.</p></div><img src="logo-lua.png" alt="Lua Leite Nutricionista"></header>${gridHTML(ds)}${lembra}<div class="rodape"><span>Quantidades e trocas: na página da Dona Rita, seção de cada refeição.</span><span><b>Lua Leite Nutricionista</b> · CRN/DF 16507</span></div></div>`;
+const folha=(ds,t)=>`<div class="pp"><header><div><p class="eyebrow">Cardápio semanal · cuidadoras · a partir de 19/12</p><h1>Dona Rita</h1><p>${t} · o que servir em cada alarme. Tudo pastoso, bem temperado e morno. Responsável: conforme a escala do mês.</p></div><img src="logo-lua.png" alt="Lua Leite Nutricionista"></header>${gridHTML(ds)}${lembra}<div class="rodape"><span>Quantidades e trocas: na página da Dona Rita, seção de cada refeição.</span><span><b>Lua Leite Nutricionista</b> · CRN/DF 16507</span></div></div>`;
 document.getElementById("print").innerHTML=folha([0,1,2,3],"Segunda a quinta-feira")+folha([4,5,6],"Sexta-feira a domingo");
 document.getElementById("imprimir").addEventListener("click",()=>window.print());
 
