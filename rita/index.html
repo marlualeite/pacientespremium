@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Acompanhamento da Dona Rita</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Mono&family=DM+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Design system Marlua (Lua Leite Nutricionista): creme, terra, sage e ink;
+   Cormorant Garamond nos títulos, DM Sans no texto, DM Mono em horários e numeração. */
+:root{color-scheme:light dark;
+  --terra:#c4845a;--terra-light:#d9a07e;--terra-muted:#edd5c2;--sage:#8a9e7f;--sage-light:#b5c7ac;--sage-muted:#dae5d5;
+  --creme:#faf6f0;--branco:#fff;--ink:#2c2420;--ink-soft:#5c4f48;--ink-muted:#9c8e86;--terra-texto:#9a5f38;--sage-texto:#5e7354;
+  --fundo:var(--creme);--superficie:var(--branco);--texto:var(--ink);--texto-corpo:var(--ink-soft);--texto-meta:#7d7068;
+  --acento:var(--terra);--acento-texto:var(--terra-texto);--sobre-acento:var(--creme);--linha:#ece4d8;
+  --suave-terra:var(--terra-muted);--suave-sage:var(--sage-muted);--texto-sage:var(--sage-texto);--neutro:#f1ebe2;--alerta:#b5543a;
+  --font-display:'Cormorant Garamond','Lora',Georgia,serif;--font-body:'DM Sans','Poppins',system-ui,sans-serif;--font-mono:'DM Mono',ui-monospace,monospace;
+  --radius-sm:6px;--radius-md:12px;--radius-full:999px;--sombra-card:0 2px 16px rgba(44,36,32,.08);
+  --g-prot:#c4845a;--g-carb:#e2b867;--g-leg:#8a9e7f;--g-fruta:#d9788a;--g-gord:#7f8031;--g-liq:#edd5c2}
+@media (prefers-color-scheme:dark){:root{
+  --fundo:var(--ink);--superficie:#3a302b;--texto:var(--creme);--texto-corpo:#e6ddd3;--texto-meta:#b3a59c;
+  --acento-texto:var(--terra);--linha:#4a3f39;--suave-terra:#4a3328;--suave-sage:#33402e;--texto-sage:#b5c7ac;--neutro:#433832;--alerta:#e0896f;
+  --sombra-card:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25)}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--fundo);color:var(--texto-corpo);font:16px/1.65 var(--font-body);overflow-x:clip}
+h1,h2,h3{font-family:var(--font-display);font-weight:500;color:var(--texto);line-height:1.15;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:var(--acento-texto)}
+:focus-visible{outline:2px solid var(--terra-texto);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+.eyebrow{font:600 12px/1.4 var(--font-body);letter-spacing:.1em;text-transform:uppercase;color:var(--acento-texto)}
+.num{font:400 13px/1.4 var(--font-mono);color:var(--acento-texto)}
+
+header{padding-block:36px 28px;text-align:center}
+header img{width:220px;height:auto;display:block;margin:0 auto}
+.crn{font-size:13px;color:var(--texto-meta);margin-top:6px}
+header .eyebrow{display:block;margin-top:28px}
+h1{font-size:clamp(40px,7vw,56px);margin:6px 0 12px}
+h1 em{font-style:italic;color:var(--terra)}
+.sub{max-width:62ch;margin:0 auto}
+.novo{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:var(--suave-sage);color:var(--texto-sage);font-weight:600;font-size:14px;padding:6px 16px;border-radius:var(--radius-full)}
+.legend{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--texto-meta);margin-top:18px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:11px;height:11px;border-radius:50%;display:inline-block}
+
+nav{position:sticky;top:0;z-index:5;background:var(--fundo);border-block:1px solid var(--linha);padding-top:env(safe-area-inset-top)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:var(--radius-full);background:var(--neutro);color:var(--texto);text-decoration:none;font-size:15px;font-weight:500}
+.tabs a b{font:400 12px/1 var(--font-mono);color:var(--acento-texto)}
+.tabs a.on{background:var(--acento);color:var(--sobre-acento);font-weight:700}
+.tabs a.on b{color:var(--sobre-acento)}
+
+.sec{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-top:1px solid var(--linha);padding-top:24px;margin-bottom:8px}
+.sec h2{font-size:clamp(30px,4.4vw,40px)}
+.sec .time{font:400 15px/1 var(--font-mono);color:var(--acento-texto);background:var(--suave-terra);padding:6px 12px;border-radius:var(--radius-full)}
+.lead{max-width:66ch;margin-bottom:20px}
+section.block{padding-block:40px 8px}
+main section.block:first-child .sec{border-top:0}
+.panel{background:var(--superficie);border-radius:var(--radius-md);box-shadow:var(--sombra-card);padding:20px 24px}
+.aviso{border-radius:var(--radius-md);padding:14px 20px;font-size:15px;line-height:1.55;color:var(--texto);background:var(--suave-terra);margin-top:16px}
+.aviso.ok{background:var(--suave-sage)}
+.aviso.alerta{background:var(--superficie);border:1.5px solid var(--alerta)}
+.aviso strong{font-weight:700}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 15px/1 var(--font-body);min-height:44px;padding:0 20px;border-radius:var(--radius-full);border:1.5px solid var(--terra);background:transparent;color:var(--acento-texto);cursor:pointer;text-decoration:none}
+.btn.cheio{background:var(--acento);color:var(--sobre-acento)}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+
+/* Relatórios */
+details.rel{background:var(--superficie);border-radius:var(--radius-md);box-shadow:var(--sombra-card);margin-bottom:14px}
+details.rel>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;padding:18px 24px;min-height:64px}
+details.rel>summary::-webkit-details-marker{display:none}
+details.rel>summary .d{font:400 14px/1 var(--font-mono);color:var(--acento-texto);background:var(--suave-terra);padding:8px 12px;border-radius:var(--radius-full);flex:none}
+details.rel>summary span{font:500 24px/1.2 var(--font-display);color:var(--texto);flex:1}
+details.rel>summary::after{content:"";flex:none;width:10px;height:10px;border-right:1.5px solid var(--terra);border-bottom:1.5px solid var(--terra);transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}
+details.rel[open]>summary::after{transform:rotate(225deg)}
+.relbody{padding:4px 24px 24px;border-top:1px solid var(--linha);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:8px 32px}
+.relbody h3{font-size:22px;font-weight:600;margin:18px 0 6px}
+.relbody .full{grid-column:1/-1}
+ul.li{margin:0;padding:0;list-style:none}
+ul.li li{position:relative;padding:6px 0 6px 20px;border-bottom:1px dashed var(--linha);font-size:15px;line-height:1.55}
+ul.li li:last-child{border-bottom:0}
+ul.li li::before{content:"";position:absolute;left:3px;top:14px;width:7px;height:7px;border-radius:50%;background:var(--sage)}
+ul.li.t li::before{background:var(--terra)}
+ul.li b{color:var(--texto);font-weight:600}
+.frase{font:italic 400 24px/1.3 var(--font-display);color:var(--acento-texto);margin-top:16px}
+
+/* Medidas */
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.metric{background:var(--superficie);border-radius:var(--radius-md);box-shadow:var(--sombra-card);padding:14px 16px}
+.metric small{display:block;font:400 12px/1.4 var(--font-mono);color:var(--texto-meta);text-transform:uppercase;letter-spacing:.04em}
+.metric b{display:block;font:500 34px/1.1 var(--font-display);color:var(--texto);margin-top:4px}
+.metric b u{text-decoration:none;font:400 13px var(--font-body);color:var(--texto-meta);margin-left:4px}
+.metric p{font-size:13px;line-height:1.45;margin-top:2px}
+.metric.atencao{box-shadow:none;border:1.5px solid var(--alerta)}
+table.t{width:100%;border-collapse:collapse;font-size:15px}
+table.t th{font:600 12px/1.3 var(--font-body);letter-spacing:.06em;text-transform:uppercase;color:var(--texto-meta);text-align:left;padding:10px 12px;border-bottom:1px solid var(--linha)}
+table.t td{padding:10px 12px;border-bottom:1px dotted var(--linha);vertical-align:top}
+table.t td:first-child{font:400 14px var(--font-mono);color:var(--acento-texto);white-space:nowrap}
+.faixas{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:16px}
+.faixa{border-radius:var(--radius-md);padding:16px 18px;background:var(--superficie);box-shadow:var(--sombra-card)}
+.faixa b{display:block;font:500 22px/1.2 var(--font-display);color:var(--texto)}
+.faixa p{font-size:14px;line-height:1.5;margin-top:4px}
+.faixa.baixa{background:var(--suave-terra);box-shadow:none}
+.faixa.alta{border:1.5px solid var(--alerta);box-shadow:none}
+.scroll{overflow-x:auto}
+
+/* Exames */
+.exams{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.exam{background:var(--superficie);border-radius:var(--radius-md);box-shadow:var(--sombra-card);padding:18px 20px;display:flex;flex-direction:column;gap:6px}
+.exam h3{font-size:22px;font-weight:600}
+.exam .st{align-self:flex-start;font:600 12px/1 var(--font-body);letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:var(--radius-full)}
+.st.ok{background:var(--suave-sage);color:var(--texto-sage)}
+.st.ol{background:var(--suave-terra);color:var(--acento-texto)}
+.st.at{background:var(--alerta);color:#fff}
+.exam p{font-size:15px;line-height:1.55}
+
+/* Suplementos */
+.sup{background:var(--superficie);border-radius:var(--radius-md);box-shadow:var(--sombra-card);padding:8px 24px 20px}
+.days,.srow{display:grid;grid-template-columns:minmax(0,1fr) repeat(7,40px);gap:6px;align-items:center}
+.days{position:sticky;top:66px;background:var(--superficie);padding:14px 0 10px;border-bottom:1px solid var(--linha);z-index:2}
+.days span{font:600 12px/1 var(--font-body);letter-spacing:.06em;text-transform:uppercase;text-align:center;color:var(--texto-meta)}
+.days span.hoje{color:var(--acento-texto)}
+.days .lbl{text-align:left;letter-spacing:.1em}
+.shead{font:400 12px/1.4 var(--font-mono);color:var(--acento-texto);margin:18px 0 2px;text-transform:uppercase;letter-spacing:.04em}
+.srow{padding:10px 0;border-bottom:1px dotted var(--linha)}
+.srow strong{display:block;color:var(--texto);font-weight:600;font-size:16px;line-height:1.35}
+.srow small{display:block;font-size:14px;line-height:1.45;color:var(--texto-corpo);margin-top:2px}
+.srow label{display:flex;justify-content:center;cursor:pointer;min-height:40px;align-items:center}
+.srow input{appearance:none;width:30px;height:30px;margin:0;border:1.5px solid var(--sage);border-radius:var(--radius-sm);background:var(--superficie);cursor:pointer;transition:background .15s}
+.srow input:checked{background:var(--sage) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3L15 6.5' fill='none' stroke='%23faf6f0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat;border-color:var(--sage)}
+.srow input.hoje{border-width:2.5px;border-color:var(--terra)}
+.srow input.hoje:checked{border-color:var(--sage)}
+.supfoot{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:16px;font-size:14px}
+.supfoot b{color:var(--texto);font-weight:600}
+.supfoot .btn{min-height:40px;font-size:14px;font-weight:500}
+
+/* Cardápio da semana */
+.dpick{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none;margin-bottom:14px}
+.dpick::-webkit-scrollbar{display:none}
+.dpick button{flex:none;min-height:56px;min-width:64px;padding:6px 14px;border-radius:var(--radius-md);border:1.5px solid var(--linha);background:var(--superficie);color:var(--texto);font:600 15px/1.2 var(--font-body);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.dpick button small{font:400 11px/1 var(--font-body);color:var(--texto-meta)}
+.dpick button.on{background:var(--acento);border-color:var(--acento);color:var(--sobre-acento)}
+.dpick button.on small{color:var(--sobre-acento)}
+.dayhead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.dayhead h3{font-size:28px}
+.quem{display:inline-flex;align-items:center;gap:8px;background:var(--suave-sage);color:var(--texto-sage);font-weight:600;font-size:14px;padding:6px 14px;border-radius:var(--radius-full)}
+.dlist{list-style:none;margin:0;padding:0}
+.dlist li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px dotted var(--linha)}
+.dlist li:first-child{border-top:0}
+.dlist .h{font:400 15px/1.3 var(--font-mono);color:var(--acento-texto)}
+.dlist .h small{display:block;font:600 11px/1.3 var(--font-body);letter-spacing:.06em;text-transform:uppercase;color:var(--texto-meta);margin-top:4px}
+.dlist strong{display:block;font:600 21px/1.2 var(--font-display);color:var(--texto)}
+.dlist p{font-size:15px;line-height:1.5;margin-top:2px}
+.dlist .obs{font-size:13px;color:var(--texto-sage);margin-top:4px}
+details.semana{margin-top:16px}
+details.semana summary{cursor:pointer;font-weight:600;color:var(--acento-texto);min-height:44px;display:flex;align-items:center}
+.grid{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;line-height:1.4;min-width:900px}
+.grid th,.grid td{vertical-align:top;text-align:left;padding:8px 10px;border-bottom:1px solid var(--linha)}
+.grid thead th{background:var(--suave-sage);color:var(--texto);font:600 17px/1.2 var(--font-display)}
+.grid thead th small{display:block;font:600 11px/1.3 var(--font-body);color:var(--texto-sage);margin-top:2px}
+.grid thead th:first-child{background:transparent;font:600 11px var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--texto-meta)}
+.grid tbody th{width:110px;font-weight:600;color:var(--texto);font-size:13px}
+.grid tbody th span{display:inline-block;font:400 12px/1 var(--font-mono);background:var(--terra);color:#fff;padding:4px 8px;border-radius:var(--radius-full);margin-bottom:4px}
+.grid td b{display:block;color:var(--texto);font-weight:600}
+.grid td small{display:block;color:var(--texto-meta);font-size:11.5px;margin-top:2px}
+
+/* Refeições */
+.row{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{background:var(--superficie);border-radius:var(--radius-md);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--sombra-card)}
+.ph{position:relative;aspect-ratio:4/3;background:var(--suave-terra);display:grid;place-items:center;overflow:hidden}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;transition:opacity .3s}
+.ph.nophoto img{opacity:0}
+.plate{width:62%;aspect-ratio:1;border-radius:50%;background:var(--superficie);display:grid;place-items:center;box-shadow:0 10px 24px rgb(0 0 0 / .1),inset 0 0 0 10px var(--superficie)}
+.plate div{width:78%;aspect-ratio:1;border-radius:50%}
+.glass{width:34%;aspect-ratio:3/5;border-radius:10px 10px 22px 22px;background:var(--superficie);padding:10px 9px 14px;box-shadow:0 10px 24px rgb(0 0 0 / .1);display:flex}
+.glass div{flex:1;border-radius:6px 6px 16px 16px}
+.ph:not(.nophoto) .plate,.ph:not(.nophoto) .glass{display:none}
+.ph .opt{position:absolute;left:10px;top:10px;z-index:2;font:400 12px/1 var(--font-mono);background:var(--creme);color:var(--terra-texto);padding:6px 10px;border-radius:var(--radius-full)}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.body h3{font-size:23px;font-weight:600}
+.items{list-style:none;margin:0;padding:0}
+.items li{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:6px 0;border-top:1px dotted var(--linha);font-size:15px}
+.items li:first-child{border-top:0}
+.items i{width:9px;height:9px;border-radius:50%;transform:translateY(-1px)}
+.items em,.swap li em{font-style:normal;color:var(--acento-texto);font-size:13px;text-align:right;white-space:nowrap}
+.tip{margin-top:auto;font-size:14px;line-height:1.5;color:var(--texto);background:var(--suave-terra);border-radius:var(--radius-sm);padding:10px 12px}
+details.trocas{margin-top:18px;background:var(--superficie);border:1px solid var(--linha);border-radius:var(--radius-md)}
+details.trocas summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;min-height:52px}
+details.trocas summary::-webkit-details-marker{display:none}
+details.trocas summary span{font:500 22px/1.2 var(--font-display);color:var(--texto);flex:1}
+details.trocas summary small{font-size:13px;color:var(--texto-meta)}
+details.trocas summary::after{content:"";flex:none;width:10px;height:10px;border-right:1.5px solid var(--terra);border-bottom:1.5px solid var(--terra);transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}
+details.trocas[open] summary::after{transform:rotate(225deg)}
+.swaps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:22px;padding:4px 20px 20px;border-top:1px solid var(--linha)}
+.swap{display:flex;flex-direction:column;gap:6px;padding-top:14px}
+.swap h3{font:600 12px/1.4 var(--font-body);letter-spacing:.1em;text-transform:uppercase;color:var(--texto);display:flex;align-items:center;gap:8px}
+.swap h3 i{width:10px;height:10px;border-radius:50%;flex:none}
+.swap .base{font-size:14px;color:var(--texto-meta)}
+.swap ul{list-style:none;margin:0;padding:0}
+.swap li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:6px 0;border-top:1px dotted var(--linha);font-size:15px;align-items:baseline}
+.swap .note{font-size:13px;line-height:1.5;color:var(--texto-sage);margin-top:4px}
+
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.rule{border-radius:var(--radius-md);padding:18px 20px;background:var(--superficie);box-shadow:var(--sombra-card)}
+.rule h3{font-size:22px;font-weight:600;margin-bottom:6px}
+.rule p{font-size:15px;line-height:1.55}
+.rule.out{background:var(--suave-terra);box-shadow:none}
+.rule.go{background:var(--suave-sage);box-shadow:none}
+
+footer{margin-top:56px;padding-block:28px 44px;border-top:1px solid var(--linha);text-align:center}
+footer .assina{font:italic 400 26px/1.3 var(--font-display);color:var(--texto)}
+footer .dados{font-size:13px;color:var(--texto-meta);margin-top:4px}
+footer .cred{font-size:12px;color:var(--texto-meta);max-width:70ch;margin:16px auto 0}
+#print{display:none}
+
+@media(max-width:640px){
+  .panel{padding:16px}
+  .sup{padding:4px 14px 16px}
+  .days,.srow{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+  .days .lbl{display:none}
+  .srow>div{grid-column:1/-1;margin-bottom:4px}
+  .row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:10px;margin-inline:calc(-1*max(20px,env(safe-area-inset-left)));padding-inline:max(20px,env(safe-area-inset-left))}
+  .row .card{flex:0 0 84%;scroll-snap-align:center}
+  .swaps{padding:4px 16px 16px}
+  details.rel>summary{padding:16px;gap:12px;flex-wrap:wrap}
+  details.rel>summary span{font-size:21px;flex-basis:70%}
+  .relbody{padding:4px 16px 18px}
+  .dlist li{grid-template-columns:62px minmax(0,1fr);gap:10px}
+}
+
+/* Impressão: só o cardápio semanal, em A4 deitado, como o de outubro */
+@media print{
+  @page{size:A4 landscape;margin:9mm}
+  :root{--fundo:#fff;--superficie:#fff;--texto:#2c2420;--texto-corpo:#5c4f48;--texto-meta:#7d7068;--acento-texto:#9a5f38;--linha:#e7ddd0;--suave-sage:#dae5d5;--texto-sage:#5e7354;--suave-terra:#edd5c2}
+  body{background:#fff;font-size:11px}
+  body>*:not(#print){display:none!important}
+  #print{display:block}
+  .pp{page-break-after:always}
+  .pp:last-child{page-break-after:auto}
+  .pp header{padding:0 0 8px;text-align:left;display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1.5px solid #c4845a;margin-bottom:6px}
+  .pp header .eyebrow{margin:0;font-size:9px}
+  .pp h1{font-size:26px;margin:2px 0 0}
+  .pp header p{font-size:10.5px;color:#7d7068}
+  .pp header img{width:120px;margin:0}
+  .pp .grid{min-width:0;font-size:11px;line-height:1.38}
+  .pp .grid th,.pp .grid td{padding:7px 7px}
+  .pp .grid thead th{font-size:16px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .pp .grid tbody th{width:92px;font-size:11px}
+  .pp .grid tbody th span{-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:9.5px;padding:3px 6px}
+  .pp .grid td small{font-size:9.6px}
+  .pp .rodape{display:flex;justify-content:space-between;gap:16px;font-size:9px;color:#7d7068;margin-top:6px}
+  .pp .rodape b{color:#9a5f38}
+  .pp .lembra{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}
+  .pp .lembra div{background:#faf6f0;border-radius:6px;padding:6px 8px;font-size:10px;line-height:1.35;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .pp .lembra b{display:block;color:#2c2420;font-size:10.5px}
+  .pp .lembra .al{background:#fff;border:1px solid #b5543a}
+}
+</style>
+<body>
+<header class="wrap">
+  <picture><source srcset="logo-lua-clara.png" media="(prefers-color-scheme: dark)"><img src="logo-lua.png" alt="Lua Leite Nutricionista" width="220" height="72"></picture>
+  <p class="crn">CRN/DF 16507 · Nutrição para Mentes Diversas</p>
+  <span class="eyebrow">Acompanhamento nutricional</span>
+  <h1>Tudo da <em>Dona Rita</em>, num lugar só</h1>
+  <p class="sub">Para a Micheline, a Kelly, a Deusirene e a Aurelita. Aqui ficam os relatórios das consultas, as medidas, os exames, os suplementos e o cardápio da semana. As cuidadoras podem imprimir o cardápio no botão da seção “Cardápio da semana”.</p>
+  <span class="novo">Atualizado em 18/12/2026, depois da consulta</span>
+</header>
+
+<nav aria-label="Seções"><div class="wrap tabs" id="tabs"></div></nav>
+
+<main>
+<!-- 01 · Relatórios -->
+<section class="block wrap" id="relatorios" data-tab="Relatórios">
+  <div class="sec" style="border-top:0"><span class="num">01</span><h2>Relatórios das consultas</h2></div>
+  <p class="lead">O mais recente fica aberto. Toque no título para abrir ou fechar.</p>
+
+  <details class="rel" open>
+    <summary><b class="d">18/12/2026</b><span>Consulta de dezembro · depois da internação</span></summary>
+    <div class="relbody">
+      <div>
+        <h3>Como ela está</h3>
+        <ul class="li">
+          <li><b>Lembrou de muita coisa:</b> a Bahia, o DR, o TCU, o irmão (pai da Micheline). Perguntou o nome da Lua algumas vezes, mas estava na hora da soneca da tarde. Para as cuidadoras, o esquecimento está no jeito de sempre.</li>
+          <li><b>Comendo bem e respeitando a saciedade.</b> Quando diz “tô cheia”, é verdade: o almoço vinha com suco e sobremesa juntos, e o lanche das 10h ficava muito perto do almoço.</li>
+          <li><b>Engolindo bem</b> na consistência pastosa. Pele hidratada. Xixi normal na fralda.</li>
+          <li><b>Intestino:</b> todo dia de manhã, sem dor, mas com as fezes <b>um pouco ressecadas</b>.</li>
+          <li><b>Nariz entupido</b> e com casquinhas: pode ser o ar-condicionado.</li>
+          <li><b>Glicemia oscilando</b> depois das quedas de novembro. Hoje: 126 em jejum, 163 depois do café, 137 antes do almoço.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>O que muda</h3>
+        <ul class="li t">
+          <li><b>Horários novos, com alarme todos os dias:</b> 7h30, 10h30, 13h30, 16h30, 19h30 e chá às 20h30. De 3 em 3 horas. Se ela estiver cheia, espere, mas no máximo 4 horas desde a última refeição.</li>
+          <li><b>Café da manhã mais enxuto:</b> café com leite (que ela adora) e um alimento só. O iogurte vai para o meio da manhã.</li>
+          <li><b>Almoço:</b> suco em <b>copo pequeno</b>. Sobremesa pequena e só depois da comida.</li>
+          <li><b>Lanche da tarde:</b> pão integral com queijo (testar derretido e frio, ela escolhe). Menos peta. Sem ovo, porque ela não gosta.</li>
+          <li><b>À noite:</b> sai a ceia de sopa + mingau. O jantar é <b>sopa ou mingau</b>, um ou outro. Depois, só o chá.</li>
+          <li><b>Água entre as refeições</b>, em copinhos, para ajudar o intestino.</li>
+          <li><b>Meta:</b> manter o peso ou perder até 2 kg com calma, sem picos nem quedas de glicemia.</li>
+        </ul>
+      </div>
+      <div class="full">
+        <h3>Combinados</h3>
+        <ul class="li">
+          <li>Medir a glicemia no Libre em jejum, depois do café, antes e depois do almoço e antes de dormir. Mandar nos dois grupos.</li>
+          <li>Deixar a janela aberta em vez do ar-condicionado quando der, conferir a limpeza do aparelho e avisar se ela sentir frio.</li>
+          <li>Fralda mais aberta, sem apertar. As duas cuidadoras fazem do mesmo jeito.</li>
+          <li>Continuar o diário no grupo: foto antes, foto depois e “comeu tudo”, “comeu metade” ou “não quis”.</li>
+          <li>Retorno em janeiro, com pesagem.</li>
+        </ul>
+        <p class="frase">Respeitar a fome e a saciedade dela: não precisa comer por obrigação, nem passar fome.</p>
+      </div>
+    </div>
+  </details>
+
+  <details class="rel">
+    <summary><b class="d">30/09/2026</b><span>Consulta de setembro · reavaliação pós-internação</span></summary>
+    <div class="relbody">
+      <div>
+        <h3>Como ela estava</h3>
+        <ul class="li">
+          <li><b>Estado geral ótimo,</b> bem melhor que no dia anterior: cantou e até fez movimento de dança.</li>
+          <li><b>Confusão mental diminuindo:</b> achou que era segunda, era quarta. Esperado depois de uma internação.</li>
+          <li><b>Indisposição e sonolência</b> ligadas à medicação nova do neuropsiquiatra e ao ferro baixo.</li>
+          <li><b>Força voltando:</b> com o Caio, levantou, colocou a prótese e andou no andador.</li>
+          <li><b>Comendo todas as refeições,</b> sem engasgos, e o soluço parou. A comida pastosa e caseira funcionou.</li>
+          <li><b>Intestino</b> de volta ao normal.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>O que mudou</h3>
+        <ul class="li t">
+          <li><b>Ferro (Neutrofer)</b> à noite, com água e limão. Longe de leite e derivados, e 2 horas longe do Oscal.</li>
+          <li><b>Probiótico de volta,</b> com fórmula nova, para recuperar o intestino depois dos antibióticos.</li>
+          <li><b>Cardápio novo</b> com mais ferro e vitamina C: suco de couve com laranja e limão, carne com limão no almoço, comida caseira bem temperada.</li>
+          <li><b>Diário alimentar</b> com foto antes e depois: foi aí que nasceu o grupo.</li>
+        </ul>
+        <h3>Sinais de alerta combinados</h3>
+        <ul class="li t">
+          <li>Queda de pressão, tontura ou mal-estar: avisar também a equipe médica.</li>
+          <li>Sonolência forte na hora de comer: oferecer a comida só com ela bem acordada e sentada.</li>
+          <li>Tosse ou engasgo ao comer ou beber, ou diarreia.</li>
+        </ul>
+      </div>
+    </div>
+  </details>
+</section>
+
+<!-- 02 · Medidas -->
+<section class="block wrap" id="medidas" data-tab="Medidas">
+  <div class="sec"><span class="num">02</span><h2>Glicemia e pressão</h2></div>
+  <p class="lead">Ela usa o sensor FreeStyle Libre: é só aproximar o leitor e anotar o número no grupo, com o horário.</p>
+  <p class="eyebrow" style="margin-bottom:10px">Medidas de 18/12</p>
+  <div class="metrics">
+    <div class="metric"><small>5h45 · jejum</small><b>126<u>mg/dL</u></b><p>De madrugada veio descendo devagar, de ~190 às 21h. Sem queda.</p></div>
+    <div class="metric"><small>8h40 · depois do café</small><b>163<u>mg/dL</u></b><p>Subiu com o café da manhã.</p></div>
+    <div class="metric"><small>11h32 · antes do almoço</small><b>137<u>mg/dL</u></b><p>Estável.</p></div>
+    <div class="metric"><small>12h47 · almoço</small><b>156<u>mg/dL</u></b><p>Subindo com a refeição.</p></div>
+    <div class="metric"><small>6h17 · pressão</small><b>131/70</b><p>Saturação 96%. Na noite anterior, 116/69.</p></div>
+    <div class="metric atencao"><small>6h17 · pulso</small><b>105<u>bpm</u></b><p>Pulso alto em repouso. Vale mostrar ao médico e reforçar a água.</p></div>
+  </div>
+
+  <div class="panel" style="margin-top:18px">
+    <p class="eyebrow" style="margin-bottom:6px">Quando medir</p>
+    <div class="scroll"><table class="t">
+      <thead><tr><th>Horário</th><th>Medida</th><th>Por quê</th></tr></thead>
+      <tbody>
+        <tr><td>~6h</td><td>Em jejum, na troca da fralda</td><td>Ver como foi a noite.</td></tr>
+        <tr><td>~9h30</td><td>Depois do café</td><td>O café da manhã é onde ela mais sobe.</td></tr>
+        <tr><td>~13h15</td><td>Antes do almoço</td><td>Ponto de partida do almoço.</td></tr>
+        <tr><td>~15h30</td><td>Depois do almoço</td><td>Ver a subida do almoço.</td></tr>
+        <tr><td>~21h</td><td>Antes de dormir</td><td>Decide se ela precisa da ceia leve.</td></tr>
+      </tbody>
+    </table></div>
+    <p style="font-size:14px;margin-top:10px">Pressão e saturação: uma vez de manhã e uma à noite, como já fazem. Sempre com foto e horário no grupo.</p>
+  </div>
+
+  <div class="faixas">
+    <div class="faixa baixa"><b>Abaixo de 70</b><p>Acordada: ¾ de copo de suco de laranja (ou 1 colher de sopa cheia de açúcar ou mel). Medir de novo em 15 minutos. Muito sonolenta e sem conseguir engolir: <b>emergência</b>.</p></div>
+    <div class="faixa"><b>Abaixo de 110 ao dormir</b><p>Oferecer a ceia leve: ½ banana amassada com 2 colheres de sopa de iogurte natural, ou 1 fatia de pão integral com queijo.</p></div>
+    <div class="faixa alta"><b>Acima de 250</b><p>Avisar no grupo e a equipe médica, com o horário e o que ela comeu antes.</p></div>
+  </div>
+</section>
+
+<!-- 03 · Exames -->
+<section class="block wrap" id="exames" data-tab="Exames">
+  <div class="sec"><span class="num">03</span><h2>Exames</h2></div>
+  <p class="lead">Resumo da análise da Lua. Os valores estão nos laudos com a família. Depois da internação de novembro, alguns exames serão refeitos: este quadro é atualizado quando chegarem.</p>
+  <div class="exams">
+    <div class="exam"><span class="st at">Atenção</span><h3>Função dos rins</h3><p>Estava preservada no começo do acompanhamento. Piorou de setembro até a internação de novembro. Por isso o <b>whey e a creatina estão pausados</b> até os exames novos.</p></div>
+    <div class="exam"><span class="st at">Atenção</span><h3>Glicemia</h3><p>Era bem controlada. Em novembro houve quedas de madrugada e a medicação foi ajustada (um remédio foi retirado na alta). Agora oscila entre 120 e 165. O plano evita picos e quedas.</p></div>
+    <div class="exam"><span class="st ol">Acompanhar</span><h3>Anemia e ferro</h3><p>Anemia leve desde o início. Em setembro o ferro estava baixo e entrou o <b>Neutrofer</b>. Hoje, a parte de baixo dos olhos estava clarinha: vale conferir hemograma e ferritina.</p></div>
+    <div class="exam"><span class="st ol">Acompanhar</span><h3>Vitaminas do complexo B</h3><p>A B12 estava adequada no início. Em dezembro o Dr. João receitou uma caixa de vitamina B, com exame refeito em 2 a 3 meses.</p></div>
+    <div class="exam"><span class="st ol">Acompanhar</span><h3>Fígado</h3><p>Uma enzima ainda elevada, mas melhor que antes. Por isso o protocolo é enxuto e sem fitoterápicos.</p></div>
+    <div class="exam"><span class="st ok">Em dia</span><h3>Colesterol</h3><p>Baixo, por efeito dos remédios. Por isso o plano usa gorduras boas, como azeite e castanhas.</p></div>
+  </div>
+  <p class="aviso"><strong>Próximos exames:</strong> função renal (creatinina e ureia), hemograma, ferritina, glicemia e hemoglobina glicada e vitamina B12. Quando sair o resultado, mandem a foto do laudo no grupo.</p>
+</section>
+
+<!-- 04 · Suplementos -->
+<section class="block wrap" id="suplementos" data-tab="Suplementos">
+  <div class="sec"><span class="num">04</span><h2>Suplementos da semana</h2></div>
+  <p class="lead">Marque cada dia em que ela tomou. A coluna de hoje fica destacada, e na segunda-feira a tabela começa limpa. Fica salvo no celular de quem marcou.</p>
+  <div class="sup">
+    <div class="days" id="days" aria-hidden="true"></div>
+    <div id="suprows"></div>
+    <div class="supfoot"><span>Hoje: <b id="cHoje">0</b></span><span>Na semana: <b id="cSemana">0</b></span><button type="button" class="btn" id="supreset">Limpar a semana</button></div>
+  </div>
+  <p class="aviso"><strong>Pausados por enquanto:</strong> whey e creatina, até chegarem os exames dos rins. Não ofereçam até a Lua avisar no grupo. Remédios e vitaminas receitados pelo médico seguem a receita dele.</p>
+</section>
+
+<!-- 05 · Cardápio da semana -->
+<section class="block wrap" id="semana" data-tab="Cardápio da semana">
+  <div class="sec"><span class="num">05</span><h2>Cardápio da semana</h2></div>
+  <p class="lead">Escolha o dia para ver o que servir em cada alarme. Tudo pastoso, bem temperado e servido morno. As quantidades e as trocas estão nas seções de cada refeição, logo abaixo.</p>
+  <div class="panel">
+    <div class="dpick" id="dpick" role="tablist" aria-label="Dia da semana"></div>
+    <div id="dayview"></div>
+    <details class="semana"><summary>Ver a semana inteira numa tabela</summary><div class="scroll" id="weektable"></div></details>
+  </div>
+  <div class="acoes">
+    <button type="button" class="btn cheio" id="imprimir">Imprimir o cardápio</button>
+    <a class="btn" href="cardapio-dezembro-rita.pdf">Baixar o cardápio em PDF</a>
+  </div>
+</section>
+
+<div id="meals"></div>
+
+<!-- Para lembrar -->
+<section class="block wrap" id="lembretes" data-tab="Para lembrar">
+  <div class="sec"><span class="num" id="numLembra"></span><h2>Para lembrar</h2></div>
+  <div class="rules">
+    <div class="rule go"><h3>Respeitar a saciedade</h3><p>Se ela disser que está cheia, não insista. Espere e ofereça a próxima refeição no alarme seguinte, sem passar de 4 horas sem comer.</p></div>
+    <div class="rule go"><h3>Bem acordada e sentada</h3><p>Ofereça a comida só com ela bem acordada e sentada. Se recusar, espere 30 minutos e ofereça de novo, no máximo duas vezes.</p></div>
+    <div class="rule go"><h3>Água entre as refeições</h3><p>Um copinho (150 ml) de água no meio de cada intervalo, em pequenos goles. Na refeição, uma bebida só e em copo pequeno: assim ela não enche antes de comer.</p></div>
+    <div class="rule"><h3>Ferro (Neutrofer)</h3><p>Às 20h30, com um copo de água com limão. Longe de leite, queijo e iogurte, e 2 horas longe do Oscal.</p></div>
+    <div class="rule"><h3>Doce depois da comida</h3><p>Sobremesa pequena e só depois que ela comer a refeição. Gelatina zero ou uma fruta.</p></div>
+    <div class="rule out"><h3>Sem bebida com gás</h3><p>Refrigerante e água com gás irritam a garganta e aumentam a chance de engasgo.</p></div>
+    <div class="rule"><h3>Ar-condicionado e janela</h3><p>Quando der, prefira a janela aberta. Confira a limpeza do aparelho: sujeira dá alergia e nariz entupido.</p></div>
+    <div class="rule"><h3>Fralda mais aberta</h3><p>Sem apertar. As duas cuidadoras fazem do mesmo jeito.</p></div>
+    <div class="rule out"><h3>Avisem no grupo e a equipe médica</h3><p>Glicemia abaixo de 70 ou acima de 250, queda de pressão, tontura, sonolência forte na hora de comer, tosse ou engasgo, diarreia, ou pulso alto que não baixa.</p></div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <p class="assina">Com carinho, Lua</p>
+  <p class="dados">Nutricionista · CRN/DF 16507 · @lualeitenutri</p>
+  <p class="cred">Plano individual da Dona Rita. Fotos ilustrativas (Pexels; cuscuz: André Koehne, CC BY-SA 4.0, via Wikimedia Commons): o prato da foto pode ter ingredientes que não estão no plano; vale sempre a lista do cartão.</p>
+</footer>
+
+<div id="print"></div>
+
+<script>
+{
+const G={prot:["Proteína","--g-prot"],carb:["Carboidrato","--g-carb"],leg:["Legumes","--g-leg"],fruta:["Fruta","--g-fruta"],gord:["Gordura boa","--g-gord"],liq:["Bebida","--g-liq"]};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const col=k=>`var(${G[k][1]})`;
+const pad=n=>String(n).padStart(2,"0");
+
+/* Suplementos: [id, horário, nome · dose, como tomar] */
+const SUP=[
+ ["probio","Ao acordar · em jejum","Probiótico · 1 cápsula","Com um copo de água, pelo menos 30 minutos antes do café das 7h30."],
+ ["nutri","10h30 · lanche da manhã","Nutridrink Compact Protein · ½ frasco","Terça, quinta e sábado, no lanche da manhã. Está no lugar do whey."],
+ ["omega","13h30 · depois do almoço","Ômega-3 · 1 cápsula","Se der arroto com gosto de peixe, guarde as cápsulas no congelador."],
+ ["magnesio","19h30 · depois do jantar","Magnésio · 1 cápsula","Ajuda no sono e no relaxamento dos músculos."],
+ ["ferro","20h30 · com o chá","Neutrofer · dose da prescrição","Com um copo de água com limão. Longe de leite e derivados, e 2 horas longe do Oscal."]
+];
+
+/* Trocas por grupo */
+const SW={
+ prot:{t:"Proteínas",c:"prot",base:"No lugar de 70 g de frango desfiado ou 65 g de carne moída",i:[["Peito de frango desfiado, cozido","70 g"],["Sobrecoxa sem pele, desfiada","70 g"],["Carne moída (patinho), cozida","65 g"],["Carne de panela desfiada (músculo ou acém)","70 g"],["Peixe branco cozido (tilápia, pescada, merluza)","90 g"]],note:"Sempre desfiada, moída ou bem cozida, com molho, para ficar macia. Um suquinho de limão por cima ajuda a aproveitar o ferro."},
+ feijao:{t:"Feijões",c:"prot",base:"No lugar de 70 g de feijão preto cozido",i:[["Feijão carioca cozido","70 g"],["Lentilha cozida","70 g"],["Ervilha cozida","70 g"]],note:"Bem cozido e amassado. Nos dias de lentilha, a porção do cartão é de 35 g."},
+ carb:{t:"Carboidratos",c:"carb",base:"No lugar de 70 g de arroz integral cozido",i:[["Arroz branco cozido","65 g"],["Mandioca cozida","60 g"],["Inhame cozido","80 g"],["Batata-doce cozida","100 g"],["Batata inglesa cozida","150 g"],["Macarrão cozido","60 g"]],note:"Um carboidrato por prato: arroz ou batata ou mandioca, não dois juntos."},
+ leg:{t:"Legumes",c:"leg",base:"Troque entre si, na mesma quantidade em gramas",i:[["Abobrinha, chuchu ou cenoura","mesma quantidade"],["Abóbora cabotiá ou beterraba","mesma quantidade"],["Brócolis ou couve-flor","mesma quantidade"],["Vagem","mesma quantidade"],["Espinafre ou couve refogados","mesma quantidade"]],note:"Sempre bem cozidos e amassados. Legumes à vontade: são eles que enchem o prato sem subir a glicemia."},
+ gord:{t:"Gordura no prato",c:"gord",base:"No lugar de 5 g de azeite (1 colher de chá)",i:[["Azeite","5 g"],["Manteiga","5 g"],["Abacate amassado","20 g"]]},
+ pao:{t:"Pão e cuscuz",c:"carb",base:"No lugar de 2 fatias de pão integral (50 g)",i:[["Pãozinho francês","1 unidade · 50 g"],["Cuscuz de milho cozido","80 g"],["Goma de tapioca","25 g"]],note:"Se o pão machucar a boca, prefira o cuscuz ou a tapioca macia."},
+ queijo:{t:"Queijos",c:"prot",base:"No lugar de 1 fatia de muçarela (20 g)",i:[["Queijo minas frescal","1 fatia · 30 g"],["Ricota","2 col. sopa · 30 g"],["Requeijão light","1 col. sopa · 20 g"]]},
+ fruta:{t:"Frutas",c:"fruta",base:"No lugar de 150 g de mamão",i:[["Banana prata","1 pequena · 60 g"],["Manga","100 g"],["Melão ou melancia","200 g"],["Maçã cozida ou raspada","120 g"],["Pera cozida","120 g"]],note:"Madura e macia, amassada se precisar. Fruta sempre com uma proteína junto (queijo ou iogurte)."},
+ leite:{t:"Iogurte e leite",c:"liq",base:"No lugar de 120 g de iogurte natural integral",i:[["Coalhada sem açúcar","120 g"],["Leite integral","150 ml"],["Iogurte natural desnatado","150 g"]],note:"Sem açúcar. Laticínios longe do Neutrofer das 20h30."},
+ cereal:{t:"Aveia",c:"carb",base:"No lugar de 25 g de aveia em flocos finos",i:[["Farinha de aveia","25 g"],["Farelo de aveia","25 g"],["Creme de arroz","20 g"],["Fubá (mingau de milho)","20 g"]]}
+};
+const swapHTML=k=>{const s=SW[k];return `<div class="swap"><h3><i style="background:${col(s.c)}"></i>${s.t}</h3><p class="base">${esc(s.base)}</p><ul>${s.i.map(([f,q])=>`<li><span>${esc(f)}</span><em>${esc(q)}</em></li>`).join("")}</ul>${s.note?`<p class="note">${esc(s.note)}</p>`:""}</div>`};
+
+/* Refeições: cada opção tem um nome curto (s) para o cardápio da semana */
+const MEALS=[
+ {id:"cafe",name:"Café da manhã",short:"Café",time:"7h30",sw:["pao","queijo","fruta"],note:"Café com leite todo dia, que ela adora, com o mínimo de açúcar. Junto, só um alimento, em rodízio. Nada de suco, iogurte ou bolo junto: a manhã já é muito líquida e é aqui que a glicemia mais sobe.",opts:[
+  {t:"Cuscuz com queijo",s:"Cuscuz (40 g) com 1 fatia de muçarela e 1 col. chá de manteiga",i:[["carb","Cuscuz de milho","40 g"],["prot","Queijo muçarela","1 fatia · 20 g"],["gord","Manteiga ou azeite","1 col. chá · 5 g"],["liq","Café com leite","1 xícara · 150 ml"]],tip:"Hidrate o cuscuz por 5 minutos com pouco sal e a manteiga, para ficar bem úmido."},
+  {t:"Mamão com granola",s:"Mamão (150 g) + granola sem açúcar (15 g) + 1 fatia de queijo minas",i:[["fruta","Mamão papaia","150 g"],["carb","Granola sem açúcar","1 col. sopa · 15 g"],["prot","Queijo minas frescal","1 fatia · 30 g"],["liq","Café com leite","1 xícara · 150 ml"]],tip:"Ela comeu bem assim no dia 18. O queijo junto segura a subida da glicemia."},
+  {t:"Pão integral com queijo",s:"2 fatias de pão integral com 1 fatia de muçarela",i:[["carb","Pão de forma integral","2 fatias · 50 g"],["prot","Queijo muçarela","1 fatia · 20 g"],["liq","Café com leite","1 xícara · 150 ml"]],tip:"Teste o queijo derretido (alguns segundos no micro-ondas) e frio: vale o que ela preferir."},
+  {t:"Bolinho de banana",s:"Bolinho de banana, ovo e aveia (sem whey)",i:[["fruta","Banana","1 unidade · 100 g"],["prot","Ovo","1 unidade · 50 g"],["carb","Aveia","2 col. sopa · 25 g"],["liq","Café com leite","1 xícara · 150 ml"]],tip:"Misture com canela e asse a 180 °C até dourar. O ovo vai escondido na massa."}
+ ]},
+ {id:"manha",name:"Lanche da manhã",short:"Lanche",time:"10h30",sw:["leite","fruta","cereal"],note:"Três horas depois do café. Uma opção por dia, sempre com proteína junto, para ela chegar ao almoço com fome, mas sem picos.",opts:[
+  {t:"Iogurte com aveia",glass:1,s:"Iogurte natural (120 g) + 1 col. sopa de aveia + canela",i:[["prot","Iogurte natural integral","120 g"],["carb","Aveia em flocos finos","1 col. sopa · 10 g"]],tip:"Canela a gosto. Sem açúcar."},
+  {t:"Fruta com queijo",s:"1 fruta (mamão, banana pequena ou manga) + 1 fatia de queijo minas",i:[["fruta","Fruta da estação","1 porção"],["prot","Queijo minas frescal","1 fatia · 30 g"]],tip:"Veja as quantidades de cada fruta nas trocas."},
+  {t:"Nutridrink com banana",glass:1,s:"½ frasco de Nutridrink Compact Protein + ½ banana",i:[["prot","Nutridrink Compact Protein","½ frasco"],["fruta","Banana prata","½ unidade · 50 g"]],tip:"Terça, quinta e sábado. Está no lugar do whey."}
+ ]},
+ {id:"almoco",name:"Almoço",short:"Almoço",time:"13h30",sw:["prot","feijao","carb","leg","gord"],note:"Quatro combinações para ir alternando. Legumes bem cozidos e amassados e um suquinho de limão na carne. Para beber, um copo pequeno de suco verde ou de limão, sem açúcar. Sobremesa pequena, só depois. O ômega-3 vem logo depois.",opts:[
+  {t:"Frango, arroz e feijão",s:"Frango desfiado + arroz integral + feijão + brócolis e cenoura",i:[["prot","Peito de frango desfiado com molho","70 g"],["carb","Arroz integral","70 g"],["prot","Feijão preto","70 g"],["leg","Brócolis","60 g"],["leg","Cenoura","40 g"],["gord","Azeite","5 g"]]},
+  {t:"Carne com batata e lentilha",s:"Carne moída + batata + lentilha + couve e beterraba",i:[["prot","Carne moída ou desfiada","65 g"],["carb","Batata inglesa cozida","80 g"],["prot","Lentilha cozida","35 g"],["leg","Couve manteiga","45 g"],["leg","Beterraba cozida","30 g"],["gord","Azeite","5 g"]]},
+  {t:"Peixe com mandioca e feijão",s:"Peixe ao molho + mandioca + feijão + espinafre e cenoura",i:[["prot","Tilápia ao molho","90 g"],["carb","Mandioca cozida","60 g"],["prot","Feijão preto","70 g"],["leg","Espinafre cozido","50 g"],["leg","Cenoura cozida","40 g"],["gord","Azeite","5 g"]],tip:"Ela amou tilápia ao molho com purê. Pode trocar a mandioca por purê de batata (150 g)."},
+  {t:"Carne com arroz e lentilha",s:"Carne desfiada + arroz + lentilha + abobrinha e beterraba",i:[["prot","Carne moída ou desfiada","65 g"],["carb","Arroz integral","70 g"],["prot","Lentilha cozida","35 g"],["leg","Abobrinha italiana cozida","90 g"],["leg","Beterraba cozida","30 g"],["gord","Azeite","5 g"]]}
+ ]},
+ {id:"tarde",name:"Lanche da tarde",short:"Lanche",time:"16h30",sw:["pao","queijo","leite","fruta"],note:"Uma opção por dia. Peta e biscoitinhos são gostosos, mas têm bastante gordura: no máximo 2 vezes por semana.",opts:[
+  {t:"Pão integral com queijo",s:"1 fatia de pão integral com queijo (derretido ou frio) + chá",i:[["carb","Pão de forma integral","1 fatia · 25 g"],["prot","Queijo muçarela","1 fatia · 20 g"],["liq","Chá sem açúcar","1 xícara"]],tip:"Ela disse que prefere o queijo derretido: alguns segundos no micro-ondas."},
+  {t:"Iogurte com banana",glass:1,s:"Iogurte natural (120 g) + ½ banana amassada + 1 col. sopa de farelo de aveia",i:[["prot","Iogurte natural integral","120 g"],["fruta","Banana prata amassada","½ unidade · 50 g"],["carb","Farelo de aveia","1 col. sopa · 10 g"]]},
+  {t:"Biscoitinhos com queijo",s:"4 petas ou biscoitos de polvilho + 1 fatia de queijo minas",i:[["carb","Peta ou biscoito de polvilho","4 unidades · 10 g"],["prot","Queijo minas frescal","1 fatia · 30 g"],["liq","Chá ou café com leite","½ xícara · 100 ml"]],tip:"No máximo 2 vezes por semana."}
+ ]},
+ {id:"jantar",name:"Jantar",short:"Jantar",time:"19h30",sw:["prot","carb","leg","cereal"],note:"Sopa ou mingau: um ou outro, nunca os dois. Quando ela quiser algo salgadinho, sopa ou caldo; quando quiser docinho, o mingau. Pode trocar o dia à vontade. O magnésio vem depois.",opts:[
+  {t:"Sopa de legumes com carne",s:"Sopa de legumes com frango ou carne e batata",i:[["leg","Legumes variados","100 g"],["prot","Frango ou carne desfiados","60 g"],["carb","Batata, mandioca ou macarrão","60 g"],["gord","Azeite","5 g"]],tip:"1 prato fundo (cerca de 300 ml), batida ou bem amassada, servida morna."},
+  {t:"Caldinho de feijão com carne",glass:1,s:"Caldinho de feijão com carne desfiada e abóbora",i:[["prot","Caldo de feijão","200 ml"],["prot","Carne desfiada","40 g"],["leg","Abóbora cabotiá","50 g"],["gord","Azeite","5 g"]]},
+  {t:"Mingau de aveia com banana",glass:1,s:"Mingau de aveia na água com banana e canela",i:[["carb","Aveia em flocos finos","25 g"],["fruta","Banana amassada","½ unidade · 50 g"],["gord","Chia","1 col. chá · 5 g"],["liq","Água","200 ml"]],tip:"Feito na água, sem leite: o Neutrofer vem logo depois, às 20h30, e o leite atrapalha o ferro. Sem açúcar, a banana já adoça."}
+ ]},
+ {id:"cha",name:"Chá da noite",short:"Chá",time:"20h30",sw:[],note:"Só o chá, sem comida, junto com o Neutrofer e a água com limão. Antes de dormir, escaneie o Libre: abaixo de 110, ofereça a ceia leve.",opts:[
+  {t:"Chá calmante",glass:1,s:"Chá de melissa, erva-doce ou camomila + Neutrofer",i:[["liq","Chá de melissa, erva-doce ou camomila","1 xícara"]],tip:"Sem açúcar."},
+  {t:"Ceia leve · só se precisar",s:"",i:[["fruta","Banana amassada","½ unidade · 50 g"],["prot","Iogurte natural","2 col. sopa · 30 g"]],tip:"Só se o Libre der abaixo de 110 na hora de dormir. Outra opção: 1 fatia de pão integral com queijo."}
+ ]}
+];
+
+/* Semana: escala das cuidadoras e índice da opção de cada refeição (0 = opção 1) */
+const DN=["Segunda","Terça","Quarta","Quinta","Sexta","Sábado","Domingo"];
+const QUEM=["Deusirene","Deusirene","Aurelita","Deusirene","Deusirene","Aurelita","Aurelita"];
+const PLAN={
+ cafe:  [0,1,2,3,0,1,3],
+ manha: [0,2,0,2,1,2,1],
+ almoco:[0,1,2,3,0,1,2],
+ tarde: [0,1,2,0,1,0,2],
+ jantar:[0,2,0,1,0,2,1],
+ cha:   [0,0,0,0,0,0,0]
+};
+const PHOTO={"cafe-1":"https://commons.wikimedia.org/wiki/Special:FilePath/Cuscuz_nordestino.jpg?width=700","cafe-4":16248206,"manha-1":35663668,"almoco-1":34134206,"almoco-2":34429592,"almoco-3":28992209,"almoco-4":34429593,"tarde-2":35663668,"jantar-1":29850843,"jantar-3":4725734,"cha-1":29632130};
+const PX=id=>typeof id==="string"?id:`https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=700`;
+function picture(o){
+  const groups=o.i.map(x=>x[0]);
+  if(o.glass){const stops=groups.map((g,n)=>`${col(g)} ${n/groups.length*100}% ${(n+1)/groups.length*100}%`).join(",");return `<div class="glass" aria-hidden="true"><div style="background:linear-gradient(to top,${stops})"></div></div>`}
+  const w={prot:3,carb:3,leg:3,fruta:2,gord:1,liq:1},tot=groups.reduce((a,g)=>a+w[g],0);let acc=0;
+  const stops=groups.map(g=>{const a=acc;acc+=w[g]/tot*360;return `${col(g)} ${a}deg ${acc}deg`}).join(",");
+  return `<div class="plate" aria-hidden="true"><div style="background:conic-gradient(${stops})"></div></div>`;
+}
+
+/* Seções de refeições */
+const WIDE=matchMedia("(min-width:641px)").matches;
+document.getElementById("meals").innerHTML=MEALS.map((m,mi)=>`
+<section class="block wrap" id="${m.id}" data-tab="${m.short}" data-time="${m.time}">
+  <div class="sec"><span class="num">${pad(mi+6)}</span><h2>${esc(m.name)}</h2><span class="time">${m.time}</span></div>
+  <p class="lead">${esc(m.note)}</p>
+  <div class="row">${m.opts.map((o,n)=>{const k=m.id+"-"+(n+1);const p=PHOTO[k];return `
+    <article class="card">
+      <div class="ph nophoto">${picture(o)}${p?`<img src="${PX(p)}" alt="${esc(o.t)}" loading="lazy" referrerpolicy="no-referrer">`:""}<span class="opt">Opção ${n+1}</span></div>
+      <div class="body"><h3>${esc(o.t)}</h3>
+        <ul class="items">${o.i.map(([g,f,q])=>`<li><i style="background:${col(g)}"></i><span>${esc(f)}</span><em>${esc(q)}</em></li>`).join("")}</ul>
+        ${o.tip?`<p class="tip">${esc(o.tip)}</p>`:""}</div>
+    </article>`}).join("")}</div>
+  ${m.sw.length?`<details class="trocas"${WIDE?" open":""}><summary><span>Trocas para o ${m.name.charAt(0).toLowerCase()+m.name.slice(1)}</span><small>quantidades equivalentes</small></summary><div class="swaps">${m.sw.map(swapHTML).join("")}</div></details>`:""}
+</section>`).join("");
+document.getElementById("numLembra").textContent=pad(MEALS.length+6);
+for(const img of document.querySelectorAll(".ph img")){
+  const ok=()=>{if(img.naturalWidth>0)img.parentElement.classList.remove("nophoto")};
+  img.addEventListener("load",ok);if(img.complete)ok();
+}
+
+/* Navegação */
+const secs=[...document.querySelectorAll("main section.block")];
+document.getElementById("tabs").innerHTML=secs.map(s=>`<a href="#${s.id}" data-id="${s.id}">${esc(s.dataset.tab)}${s.dataset.time?` <b>${s.dataset.time}</b>`:""}</a>`).join("");
+const links=[...document.querySelectorAll(".tabs a")],bar=document.getElementById("tabs");let cur="";
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&e.target.id!==cur){cur=e.target.id;links.forEach(a=>a.classList.toggle("on",a.dataset.id===cur));const on=links.find(a=>a.dataset.id===cur);if(on)bar.scrollTo({left:on.offsetLeft-bar.clientWidth/2+on.offsetWidth/2})}},{rootMargin:"-40% 0px -55% 0px"});
+secs.forEach(s=>io.observe(s));
+
+/* Cardápio da semana */
+const now=new Date(),todayIdx=(now.getDay()+6)%7;
+const optOf=(m,d)=>m.opts[PLAN[m.id][d]];
+const label=(m,o)=>o.s||o.t;
+function dayHTML(d){
+  return `<div class="dayhead"><h3>${DN[d]}${d===todayIdx?" · hoje":""}</h3><span class="quem">Responsável: ${QUEM[d]}</span></div>
+  <ul class="dlist">${MEALS.map(m=>{const o=optOf(m,d);return `<li><div class="h">${m.time}<small>${esc(m.short)}</small></div><div><strong>${esc(o.t)}</strong><p>${esc(label(m,o))}</p>${m.id==="cafe"?`<p class="obs">+ café com leite</p>`:""}${m.id==="cha"?`<p class="obs">Ceia leve só se o Libre der abaixo de 110 ao dormir.</p>`:""}</div></li>`}).join("")}</ul>`;
+}
+const pick=document.getElementById("dpick"),view=document.getElementById("dayview");
+pick.innerHTML=DN.map((n,i)=>`<button type="button" role="tab" data-d="${i}">${n.slice(0,3)}<small>${i===todayIdx?"hoje":QUEM[i]}</small></button>`).join("");
+function show(d){view.innerHTML=dayHTML(d);pick.querySelectorAll("button").forEach(b=>{const on=+b.dataset.d===d;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)})}
+pick.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(+b.dataset.d)});
+show(todayIdx);
+
+function gridHTML(ds){
+  const cell=(m,d)=>{const o=optOf(m,d);
+    if(m.id==="cha")return `<b>Chá de melissa, erva-doce ou camomila</b><small>+ Neutrofer com água e limão. Ceia leve só se o Libre der abaixo de 110 ao dormir.</small>`;
+    const extra=m.id==="cafe"?"<small>+ café com leite (150 ml), pouco açúcar</small>":m.id==="almoco"?"<small>Suco em copo pequeno · limão na carne · ômega-3 depois</small>":m.id==="jantar"?"<small>Sopa ou mingau: um ou outro · magnésio depois</small>":m.id==="manha"&&PLAN.manha[d]===2?"<small>Dia do Nutridrink</small>":"";
+    return `<b>${esc(o.t)}</b>${esc(label(m,o))}${extra}`};
+  return `<table class="grid"><thead><tr><th>Refeição</th>${ds.map(d=>`<th>${DN[d]}<small>${QUEM[d]}</small></th>`).join("")}</tr></thead><tbody>${MEALS.map(m=>`<tr><th><span>${m.time}</span><br>${esc(m.name)}</th>${ds.map(d=>`<td>${cell(m,d)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+}
+document.getElementById("weektable").innerHTML=gridHTML([0,1,2,3,4,5,6]);
+
+/* Versão para imprimir: 2 folhas, como o cardápio de outubro */
+const lembra=`<div class="lembra">
+ <div><b>Ao acordar</b>Glicemia em jejum no Libre · probiótico com água, 30 min antes do café.</div>
+ <div><b>Água entre as refeições</b>1 copinho (150 ml) no meio de cada intervalo. Na refeição, uma bebida só, em copo pequeno.</div>
+ <div><b>Respeitar a saciedade</b>Se disser que está cheia, não insista. No máximo 4 horas sem comer.</div>
+ <div class="al"><b>Glicemia abaixo de 70</b>¾ de copo de suco de laranja e medir de novo em 15 min. Sonolenta e sem engolir: emergência.</div>
+</div>`;
+const folha=(ds,t)=>`<div class="pp"><header><div><p class="eyebrow">Cardápio semanal · cuidadoras · dezembro</p><h1>Dona Rita</h1><p>${t} · horários, o que servir e responsável do dia. Tudo pastoso, bem temperado e morno.</p></div><img src="logo-lua.png" alt="Lua Leite Nutricionista"></header>${gridHTML(ds)}${lembra}<div class="rodape"><span>Quantidades e trocas: na página da Dona Rita, seção de cada refeição.</span><span><b>Lua Leite Nutricionista</b> · CRN/DF 16507</span></div></div>`;
+document.getElementById("print").innerHTML=folha([0,1,2,3],"Segunda a quinta-feira")+folha([4,5,6],"Sexta-feira a domingo");
+document.getElementById("imprimir").addEventListener("click",()=>window.print());
+
+/* Suplementos */
+const DS=["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"];
+const mon=new Date(now.getFullYear(),now.getMonth(),now.getDate()-todayIdx).toLocaleDateString("sv-SE");
+const KEY="rita-sup-semana-v2";
+let st={};try{const v=JSON.parse(localStorage.getItem(KEY)||"{}");if(v.w===mon)st=v.c||{}}catch(e){}
+document.getElementById("days").innerHTML=`<span class="lbl">Suplemento</span>`+DS.map((d,i)=>`<span class="${i===todayIdx?"hoje":""}">${i===todayIdx?"Hoje":d}</span>`).join("");
+document.getElementById("suprows").innerHTML=SUP.map(([id,slot,name,how])=>`<p class="shead">${esc(slot)}</p><div class="srow"><div><strong>${esc(name)}</strong><small>${esc(how)}</small></div>${DS.map((d,i)=>`<label title="${d}"><input type="checkbox" data-k="${id}-${i}" class="${i===todayIdx?"hoje":""}" aria-label="${esc(name)}: ${d}"></label>`).join("")}</div>`).join("");
+const boxes=[...document.querySelectorAll("#suprows input")];
+const count=()=>{document.getElementById("cHoje").textContent=`${boxes.filter(b=>b.checked&&b.dataset.k.endsWith("-"+todayIdx)).length} de ${SUP.length}`;document.getElementById("cSemana").textContent=`${boxes.filter(b=>b.checked).length} de ${boxes.length}`};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({w:mon,c:st}))}catch(e){}};
+for(const b of boxes){b.checked=!!st[b.dataset.k];b.addEventListener("change",()=>{st[b.dataset.k]=b.checked;save();count()})}
+document.getElementById("supreset").addEventListener("click",()=>{st={};boxes.forEach(b=>b.checked=false);save();count()});
+count();
+}
+</script>
+</body>
+</html>
