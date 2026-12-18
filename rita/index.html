@@ -297,7 +297,7 @@ footer .cred{font-size:12px;color:var(--texto-meta);max-width:70ch;margin:16px a
         <ul class="li t">
           <li><b>Horários novos, com alarme todos os dias:</b> 7h30, 10h30, 13h30, 16h30, 19h30 e chá às 20h30. De 3 em 3 horas. Se ela estiver cheia, espere, mas no máximo 4 horas desde a última refeição.</li>
           <li><b>Sai a vitamina das 6h.</b> Ela passa para o lanche da tarde, em copo menor.</li>
-          <li><b>Neutrofer muda para as 10h30</b>, com água com limão e um lanche de fruta com castanha, sem leite. Assim o mingau da noite pode ser feito com leite, que traz proteína.</li>
+          <li><b>Neutrofer muda para as 12h30</b>, uma hora antes do almoço, com água com limão. O almoço é sem leite. Assim o mingau da noite pode ser feito com leite, que traz proteína.</li>
           <li><b>Café da manhã mais enxuto:</b> café com leite (que ela adora) e um prato só, sem suco.</li>
           <li><b>Almoço:</b> suco em <b>copo pequeno</b>. Sobremesa pequena e só depois da comida.</li>
           <li><b>Lanche da tarde:</b> pão integral com queijo (testar derretido e frio, ela escolhe). Menos peta. Sem ovo, porque ela não gosta.</li>
@@ -438,7 +438,7 @@ footer .cred{font-size:12px;color:var(--texto-meta);max-width:70ch;margin:16px a
   <div class="acoes">
     <button type="button" class="btn cheio" id="imprimir">Imprimir o cardápio</button>
     <a class="btn" href="cardapio-dezembro-rita.pdf">Baixar o cardápio em PDF</a>
-    <a class="btn" href="https://drive.google.com/file/d/1DxFd5huyJjfQWjoF32UmzuKxeKwCH8EP/view">Cardápio no Drive</a>
+    <a class="btn" href="https://drive.google.com/file/d/1EVgvo45rK2twtTS3STPlWIkmrP6YuDI8/view">Cardápio no Drive</a>
   </div>
 </section>
 
@@ -452,7 +452,7 @@ footer .cred{font-size:12px;color:var(--texto-meta);max-width:70ch;margin:16px a
     <div class="rule go"><h3>Respeitar a saciedade</h3><p>Se ela disser que está cheia, não insista. Espere e ofereça a próxima refeição no alarme seguinte, sem passar de 4 horas sem comer.</p></div>
     <div class="rule go"><h3>Bem acordada e sentada</h3><p>Ofereça a comida só com ela bem acordada e sentada. Se recusar, espere 30 minutos e ofereça de novo, no máximo duas vezes.</p></div>
     <div class="rule go"><h3>Água entre as refeições</h3><p>Um copinho (150 ml) de água no meio de cada intervalo, em pequenos goles. Na refeição, uma bebida só e em copo pequeno: assim ela não enche antes de comer.</p></div>
-    <div class="rule"><h3>Ferro (Neutrofer) às 10h30</h3><p>No lanche da manhã, com água com limão ou um copinho de suco de laranja. Esse lanche é sem leite, iogurte ou queijo. O Oscal fica para depois do almoço.</p></div>
+    <div class="rule"><h3>Ferro (Neutrofer) às 12h30</h3><p>Uma hora antes do almoço, com um copo de água com limão, longe de qualquer refeição. O almoço é sem leite, queijo ou iogurte. O Oscal, de preferência 2 horas depois do ferro.</p></div>
     <div class="rule"><h3>Doce depois da comida</h3><p>Sobremesa pequena e só depois que ela comer a refeição. Gelatina zero ou uma fruta.</p></div>
     <div class="rule out"><h3>Sem bebida com gás</h3><p>Refrigerante e água com gás irritam a garganta e aumentam a chance de engasgo.</p></div>
     <div class="rule"><h3>Ar-condicionado e janela</h3><p>Quando der, prefira a janela aberta. Confira a limpeza do aparelho: sujeira dá alergia e nariz entupido.</p></div>
@@ -480,7 +480,7 @@ const pad=n=>String(n).padStart(2,"0");
 /* Suplementos: [id, horário, nome · dose, como tomar] */
 const SUP=[
  ["probio","Ao acordar · em jejum","Probiótico · 1 cápsula","Com um copo de água, pelo menos 30 minutos antes do café das 7h30."],
- ["ferro","10h30 · lanche da manhã","Neutrofer · dose da prescrição","Com um copo de água com limão ou um copinho de suco de laranja. Nesse lanche não vai leite nem iogurte: o café com leite fica 3 horas antes e o Oscal, depois do almoço."],
+ ["ferro","12h30 · antes do almoço","Neutrofer · dose da prescrição","Com um copo de água com limão, uma hora antes do almoço, longe de qualquer refeição. O almoço é sem leite. O Oscal, que também é cálcio, de preferência 2 horas depois do ferro."],
  ["omega","13h30 · depois do almoço","Ômega-3 · 1 cápsula","Se der arroto com gosto de peixe, guarde as cápsulas no congelador."],
  ["nutri","16h30 · lanche da tarde","Nutridrink Compact Protein · ½ frasco","Terça, quinta e sábado. Está no lugar do whey."],
  ["magnesio","19h30 · depois do jantar","Magnésio · 1 cápsula","Ajuda no sono e no relaxamento dos músculos."]
@@ -496,7 +496,7 @@ const SW={
  pao:{t:"Pão, cuscuz e tapioca",c:"carb",base:"No lugar de 1 fatia de pão integral (25 g)",i:[["Pãozinho francês sem miolo","½ unidade · 25 g"],["Cuscuz de milho cozido","40 g"],["Goma de tapioca","20 g"]],note:"Se o pão machucar a boca, prefira o cuscuz ou a tapioca macia."},
  queijo:{t:"Queijos",c:"prot",base:"No lugar de 1 fatia de muçarela (20 g)",i:[["Queijo minas frescal","1 fatia · 30 g"],["Ricota","2 col. sopa · 30 g"],["Requeijão light","1 col. sopa · 20 g"]]},
  fruta:{t:"Frutas",c:"fruta",base:"No lugar de 150 g de mamão",i:[["Banana prata","1 pequena · 60 g"],["Manga","100 g"],["Melão ou melancia","200 g"],["Maçã cozida ou raspada","120 g"],["Pera cozida","120 g"]],note:"Madura e macia, amassada se precisar. Fruta sempre com uma proteína junto (queijo ou iogurte)."},
- leite:{t:"Iogurte e leite",c:"liq",base:"No lugar de 120 g de iogurte natural integral",i:[["Coalhada sem açúcar","120 g"],["Leite integral","150 ml"],["Iogurte natural desnatado","150 g"]],note:"Sem açúcar. Nunca no lanche das 10h30, que é a hora do ferro."},
+ leite:{t:"Iogurte e leite",c:"liq",base:"No lugar de 120 g de iogurte natural integral",i:[["Coalhada sem açúcar","120 g"],["Leite integral","150 ml"],["Iogurte natural desnatado","150 g"]],note:"Sem açúcar. Nunca no almoço: o Neutrofer vem às 12h30."},
  semente:{t:"Castanhas e sementes",c:"gord",base:"No lugar de 1 castanha-do-pará",i:[["Castanha de caju","3 unidades"],["Amêndoas","3 unidades"],["Chia ou linhaça moída","1 col. chá · 5 g"]],note:"Trituradas, se for difícil mastigar."},
  cereal:{t:"Aveia",c:"carb",base:"No lugar de 25 g de aveia em flocos finos",i:[["Farinha de aveia","25 g"],["Farelo de aveia","25 g"],["Creme de arroz","20 g"],["Fubá (mingau de milho)","20 g"]]}
 };
@@ -510,12 +510,12 @@ const MEALS=[
   {t:"Cuscuz com manteiga",s:"Cuscuz (40 g) úmido com manteiga + 1 ovo mexido",i:[["carb","Cuscuz de milho","40 g"],["prot","Ovo mexido","1 unidade"],["gord","Manteiga","1 col. chá · 5 g"],["liq","Café com leite","1 xícara · 150 ml"]],tip:"Hidrate o cuscuz por 5 minutos com pouco sal e a manteiga, para ficar macio."},
   {t:"Bolinho de banana com aveia",s:"Bolinho de banana, ovo e aveia (sem açúcar e sem whey)",i:[["fruta","Banana","1 unidade · 100 g"],["prot","Ovo","1 unidade · 50 g"],["carb","Aveia","2 col. sopa · 25 g"],["liq","Café com leite","1 xícara · 150 ml"]],tip:"Misture com canela e asse a 180 °C até dourar. Fica no lugar do bolo comum."}
  ]},
- {id:"manha",name:"Lanche da manhã",short:"Lanche",time:"10h30",sw:["fruta","semente"],note:"É a hora do ferro (Neutrofer), com água com limão ou um copinho de suco de laranja. Por isso este lanche é sem leite, iogurte ou queijo: fruta com castanha, que ajuda a chegar ao almoço sem picos.",opts:[
+ {id:"manha",name:"Lanche da manhã",short:"Lanche",time:"10h30",sw:["fruta","semente"],note:"Três horas depois do café. Fruta com castanha, que ajuda a chegar ao almoço com fome e sem picos. A vitamina e o Nutridrink ficam para o lanche da tarde.",opts:[
   {t:"Banana com castanhas",s:"1 banana pequena + 2 castanhas-do-pará (ou 5 de caju)",i:[["fruta","Banana prata","1 pequena · 60 g"],["gord","Castanhas","2 do Pará ou 5 de caju"]],tip:"Do jeito que a Deusirene já serve. Castanhas trituradas se for difícil mastigar."},
   {t:"Fruta picada com chia",s:"Mamão ou manga picados + 1 col. chá de chia + 3 castanhas de caju",i:[["fruta","Mamão ou manga","120 g"],["gord","Chia","1 col. chá · 5 g"],["gord","Castanha de caju","3 unidades"]]},
   {t:"Maçã ou pera cozida com canela",s:"Maçã ou pera cozida com canela + 2 castanhas-do-pará",i:[["fruta","Maçã ou pera cozida","120 g"],["gord","Castanha-do-pará","2 unidades"]],tip:"Bem macia, amassada se precisar."}
  ]},
- {id:"almoco",name:"Almoço",short:"Almoço",time:"13h30",sw:["prot","feijao","carb","leg","gord"],note:"Os pratos que elas já fazem e que ela come bem. Um carboidrato por prato (arroz ou purê ou batata) e legumes à vontade. Para beber, só um copo pequeno de suco, sem açúcar. Sobremesa: uma fruta pequena, depois da comida. O ômega-3 vem logo depois.",opts:[
+ {id:"almoco",name:"Almoço",short:"Almoço",time:"13h30",sw:["prot","feijao","carb","leg","gord"],note:"O Neutrofer vem às 12h30, uma hora antes, com água com limão, e o almoço é sem leite. Os pratos são os que elas já fazem e que ela come bem. Um carboidrato por prato (arroz ou purê ou batata) e legumes à vontade. Para beber, só um copo pequeno de suco, sem açúcar. Sobremesa: uma fruta pequena, depois da comida. O ômega-3 vem logo depois.",opts:[
   {t:"Frango ao molho, arroz e feijão",s:"Frango desfiado ao molho + arroz + feijão + brócolis e chuchu",i:[["prot","Frango desfiado ao molho (ou strogonoff caseiro)","70 g"],["carb","Arroz","70 g"],["prot","Feijão","70 g"],["leg","Brócolis","50 g"],["leg","Chuchu ou abobrinha","50 g"],["gord","Azeite","5 g"]]},
   {t:"Carne moída com purê e ervilha",s:"Carne moída + purê de batata + ervilha e cenoura",i:[["prot","Carne moída","65 g"],["carb","Purê de batata","120 g"],["leg","Ervilha","40 g"],["leg","Cenoura","40 g"],["gord","Azeite","5 g"]],tip:"Purê feito com um pouco do leite e manteiga, sem exagero."},
   {t:"Tilápia ao molho com legumes",s:"Tilápia ao molho + purê ou mandioca + beterraba e abóbora",i:[["prot","Tilápia ao molho","90 g"],["carb","Purê de mandioquinha ou mandioca","100 g"],["leg","Beterraba","40 g"],["leg","Abóbora","50 g"],["gord","Azeite","5 g"]],tip:"Ela amou a tilápia ao molho."},
@@ -612,7 +612,7 @@ function gridHTML(cols){
   const ds=cols.map(c=>typeof c==="number"?{d:c,h:DN[c],q:""}:c);
   const cell=(m,d)=>{const o=optOf(m,d);
     if(m.id==="cha")return `<b>Chá de melissa, erva-doce ou camomila</b><small>Ceia leve só se o Libre der abaixo de 110 ao dormir.</small>`;
-    const extra=m.id==="cafe"?"<small>+ café com leite (150 ml), pouco açúcar · sem suco</small>":m.id==="almoco"?"<small>Suco em copo pequeno · fruta pequena de sobremesa · ômega-3 depois</small>":m.id==="jantar"?"<small>Um prato só, sem fruta junto · magnésio depois</small>":m.id==="manha"?"<small>+ Neutrofer com água e limão · sem leite</small>":m.id==="tarde"&&PLAN.tarde[d]===2?"<small>Dia do Nutridrink</small>":"";
+    const extra=m.id==="cafe"?"<small>+ café com leite (150 ml), pouco açúcar · sem suco</small>":m.id==="almoco"?"<small>Neutrofer às 12h30, com água e limão · sem leite no almoço · suco em copo pequeno · ômega-3 depois</small>":m.id==="jantar"?"<small>Um prato só, sem fruta junto · magnésio depois</small>":m.id==="almoco"&&false?"":m.id==="tarde"&&PLAN.tarde[d]===2?"<small>Dia do Nutridrink</small>":"";
     return `<b>${esc(o.t)}</b>${esc(label(m,o))}${extra}`};
   return `<table class="grid"><thead><tr><th>Refeição</th>${ds.map(c=>`<th>${c.h}${c.q?`<small>${c.q}</small>`:""}</th>`).join("")}</tr></thead><tbody>${MEALS.map(m=>`<tr><th><span>${m.time}</span><br>${esc(m.name)}</th>${ds.map(c=>`<td>${cell(m,c.d)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
 }
@@ -620,7 +620,7 @@ document.getElementById("weektable").innerHTML=gridHTML([0,1,2,3,4,5,6]);
 
 /* Versão para imprimir: 2 folhas, como o cardápio de outubro */
 const lembra=`<div class="lembra">
- <div><b>Ao acordar</b>Glicemia em jejum no Libre · probiótico com água. Sem vitamina, Nutridrink ou café antes das 7h30. <b style="display:inline">Neutrofer às 10h30</b>, longe do leite.</div>
+ <div><b>Ao acordar</b>Glicemia em jejum no Libre · probiótico com água. Sem vitamina, Nutridrink ou café antes das 7h30. <b style="display:inline">Neutrofer às 12h30</b>, antes do almoço.</div>
  <div><b>Água entre as refeições</b>1 copinho (150 ml) no meio de cada intervalo. Na refeição, uma bebida só, em copo pequeno.</div>
  <div><b>Respeitar a saciedade</b>Se disser que está cheia, não insista. No máximo 4 horas sem comer.</div>
  <div class="al"><b>Glicemia abaixo de 70</b>¾ de copo de suco de laranja e medir de novo em 15 min. Sonolenta e sem engolir: emergência.</div>
