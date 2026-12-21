@@ -299,6 +299,7 @@ footer .cred{font-size:12px;color:var(--texto-meta);max-width:70ch;margin:16px a
           <li><b>Sai a vitamina das 6h.</b> Ela passa para o lanche da tarde, em copo menor.</li>
           <li><b>Neutrofer muda para as 12h30</b>, com água com limão, 2 horas depois do lanche da manhã e antes do almoço, que é sem leite. Assim o mingau da noite pode ser feito com leite, que traz proteína.</li>
           <li><b>Café da manhã mais enxuto:</b> café com leite (que ela adora) e um prato só, sem suco.</li>
+          <li><b>Sem açúcar:</b> café com leite, sucos e vitaminas adoçados só com stevia.</li>
           <li><b>Almoço:</b> suco em <b>copo pequeno</b>. Sobremesa pequena e só depois da comida.</li>
           <li><b>Lanche da tarde:</b> pão integral com queijo (testar derretido e frio, ela escolhe). Menos peta. Sem ovo, porque ela não gosta.</li>
           <li><b>À noite:</b> um prato só no jantar (sopa, caldo, mingau ou o almoço amassado). Sai a ceia de Nutridrink, leite ou vitamina: depois do jantar, só o chá.</li>
@@ -438,7 +439,7 @@ footer .cred{font-size:12px;color:var(--texto-meta);max-width:70ch;margin:16px a
   <div class="acoes">
     <button type="button" class="btn cheio" id="imprimir">Imprimir o cardápio</button>
     <a class="btn" href="cardapio-dezembro-rita.pdf">Baixar o cardápio em PDF</a>
-    <a class="btn" href="https://drive.google.com/file/d/1ucfcRO2VHq_L6wtUB7CpT7pAW9U9V7Y3/view">Cardápio no Drive</a>
+    <a class="btn" href="https://drive.google.com/file/d/1WvHnr8lheRY_xHKwG4jDyFGB8uvQH5TN/view">Cardápio no Drive</a>
   </div>
 </section>
 
@@ -453,6 +454,7 @@ footer .cred{font-size:12px;color:var(--texto-meta);max-width:70ch;margin:16px a
     <div class="rule go"><h3>Bem acordada e sentada</h3><p>Ofereça a comida só com ela bem acordada e sentada. Se recusar, espere 30 minutos e ofereça de novo, no máximo duas vezes.</p></div>
     <div class="rule go"><h3>Água entre as refeições</h3><p>Um copinho (150 ml) de água no meio de cada intervalo, em pequenos goles. Na refeição, uma bebida só e em copo pequeno: assim ela não enche antes de comer.</p></div>
     <div class="rule"><h3>Ferro (Neutrofer) às 12h30</h3><p>Com um copo de água com limão, 2 horas depois do lanche da manhã e 1 hora antes do almoço. O almoço é sem leite, queijo ou iogurte. O Oscal segue no horário do médico.</p></div>
+    <div class="rule out"><h3>Sem açúcar: só stevia</h3><p>Café com leite, sucos, vitaminas, mingau e chá sem açúcar. Se precisar adoçar, use stevia, poucas gotas.</p></div>
     <div class="rule"><h3>Doce depois da comida</h3><p>Sobremesa pequena e só depois que ela comer a refeição. Gelatina zero ou uma fruta.</p></div>
     <div class="rule out"><h3>Sem bebida com gás</h3><p>Refrigerante e água com gás irritam a garganta e aumentam a chance de engasgo.</p></div>
     <div class="rule"><h3>Ar-condicionado e janela</h3><p>Quando der, prefira a janela aberta. Confira a limpeza do aparelho: sujeira dá alergia e nariz entupido.</p></div>
@@ -504,18 +506,18 @@ const swapHTML=k=>{const s=SW[k];return `<div class="swap"><h3><i style="backgro
 
 /* Refeições: cada opção tem um nome curto (s) para o cardápio da semana */
 const MEALS=[
- {id:"cafe",name:"Café da manhã",short:"Café",time:"7h30",sw:["pao","fruta","semente"],note:"É a primeira refeição do dia: não tem mais a vitamina das 6h antes dele. Café com leite todo dia, que ela adora, com o mínimo de açúcar, e junto um prato só, em rodízio. Sem suco nesta hora: a manhã já é muito líquida e é aqui que a glicemia mais sobe.",opts:[
-  {t:"Ovos cozidos com pão integral",s:"2 ovos cozidos + 1 fatia de pão integral com manteiga",i:[["prot","Ovos cozidos","2 unidades"],["carb","Pão de forma integral","1 fatia · 25 g"],["gord","Manteiga","1 col. chá · 5 g"],["liq","Café com leite","1 xícara · 150 ml"]],tip:"No diário ela comeu o ovo cozido inteiro várias vezes. Se preferir, ovo mexido bem úmido."},
-  {t:"Mamão com granola e ovo",s:"Mamão (150 g) + 1 col. sopa de granola sem açúcar + 1 ovo cozido",i:[["fruta","Mamão papaia","150 g"],["carb","Granola sem açúcar","1 col. sopa · 15 g"],["prot","Ovo cozido","1 unidade"],["gord","Castanha-do-pará (se tiver)","1 unidade"],["liq","Café com leite","1 xícara · 150 ml"]],tip:"Do jeito que elas já servem. A castanha triturada vai por cima."},
-  {t:"Cuscuz com ovos mexidos",s:"Cuscuz (40 g) úmido com manteiga + 2 ovos mexidos",i:[["carb","Cuscuz de milho","40 g"],["prot","Ovos mexidos","2 unidades"],["gord","Manteiga","1 col. chá · 5 g"],["liq","Café com leite","1 xícara · 150 ml"]],tip:"Hidrate o cuscuz por 5 minutos com pouco sal e a manteiga, para ficar macio."},
-  {t:"Banana amassada com aveia e ovos",s:"Banana amassada com aveia e canela + 2 ovos cozidos",i:[["fruta","Banana","1 unidade · 100 g"],["carb","Aveia","2 col. sopa · 20 g"],["prot","Ovos cozidos","2 unidades"],["liq","Café com leite","1 xícara · 150 ml"]],tip:"Fica pronto em 2 minutos, sem forno. O ovo pode ser cozido na véspera."}
+ {id:"cafe",name:"Café da manhã",short:"Café",time:"7h30",sw:["pao","fruta","semente"],note:"É a primeira refeição do dia: não tem mais a vitamina das 6h antes dele. Café com leite todo dia, que ela adora, sem açúcar: adoçado com stevia, e junto um prato só, em rodízio. Sem suco nesta hora: a manhã já é muito líquida e é aqui que a glicemia mais sobe.",opts:[
+  {t:"Ovos cozidos com pão integral",s:"2 ovos cozidos + 1 fatia de pão integral com manteiga",i:[["prot","Ovos cozidos","2 unidades"],["carb","Pão de forma integral","1 fatia · 25 g"],["gord","Manteiga","1 col. chá · 5 g"],["liq","Café com leite com stevia","1 xícara · 150 ml"]],tip:"No diário ela comeu o ovo cozido inteiro várias vezes. Se preferir, ovo mexido bem úmido."},
+  {t:"Mamão com granola e ovo",s:"Mamão (150 g) + 1 col. sopa de granola sem açúcar + 1 ovo cozido",i:[["fruta","Mamão papaia","150 g"],["carb","Granola sem açúcar","1 col. sopa · 15 g"],["prot","Ovo cozido","1 unidade"],["gord","Castanha-do-pará (se tiver)","1 unidade"],["liq","Café com leite com stevia","1 xícara · 150 ml"]],tip:"Do jeito que elas já servem. A castanha triturada vai por cima."},
+  {t:"Cuscuz com ovos mexidos",s:"Cuscuz (40 g) úmido com manteiga + 2 ovos mexidos",i:[["carb","Cuscuz de milho","40 g"],["prot","Ovos mexidos","2 unidades"],["gord","Manteiga","1 col. chá · 5 g"],["liq","Café com leite com stevia","1 xícara · 150 ml"]],tip:"Hidrate o cuscuz por 5 minutos com pouco sal e a manteiga, para ficar macio."},
+  {t:"Banana amassada com aveia e ovos",s:"Banana amassada com aveia e canela + 2 ovos cozidos",i:[["fruta","Banana","1 unidade · 100 g"],["carb","Aveia","2 col. sopa · 20 g"],["prot","Ovos cozidos","2 unidades"],["liq","Café com leite com stevia","1 xícara · 150 ml"]],tip:"Fica pronto em 2 minutos, sem forno. O ovo pode ser cozido na véspera."}
  ]},
  {id:"manha",name:"Lanche da manhã",short:"Lanche",time:"10h30",sw:["fruta","leite","cereal"],note:"Três horas depois do café e duas antes do Neutrofer (12h30). Fruta sempre com iogurte, que traz proteína, para ela chegar ao almoço com fome e sem picos.",opts:[
   {t:"Banana com iogurte, aveia e chia",s:"1 banana pequena + 3 col. sopa de iogurte natural + aveia e chia",i:[["fruta","Banana prata","1 pequena · 60 g"],["prot","Iogurte natural","3 col. sopa · 60 g"],["carb","Aveia","1 col. sopa · 10 g"],["gord","Chia","1 col. chá · 5 g"]],tip:"Canela a gosto. Sem açúcar."},
   {t:"Fruta picada com iogurte",s:"Mamão ou manga picados + 3 col. sopa de iogurte natural",i:[["fruta","Mamão ou manga","120 g"],["prot","Iogurte natural","3 col. sopa · 60 g"]]},
   {t:"Maçã ou pera cozida com iogurte",s:"Maçã ou pera cozida com canela + 3 col. sopa de iogurte natural + aveia",i:[["fruta","Maçã ou pera cozida","120 g"],["prot","Iogurte natural","3 col. sopa · 60 g"],["carb","Aveia","1 col. sopa · 10 g"]],tip:"Bem macia, amassada se precisar."}
  ]},
- {id:"almoco",name:"Almoço",short:"Almoço",time:"13h30",sw:["prot","feijao","carb","leg","gord"],note:"O almoço é sem leite, queijo ou iogurte, por causa do Neutrofer das 12h30. Os pratos são os que elas já fazem e que ela come bem. Um carboidrato por prato (arroz ou purê ou batata) e legumes à vontade. Para beber, só um copo pequeno de suco, sem açúcar. Sobremesa: uma fruta pequena, depois da comida. O ômega-3 vem logo depois.",opts:[
+ {id:"almoco",name:"Almoço",short:"Almoço",time:"13h30",sw:["prot","feijao","carb","leg","gord"],note:"O almoço é sem leite, queijo ou iogurte, por causa do Neutrofer das 12h30. Os pratos são os que elas já fazem e que ela come bem. Um carboidrato por prato (arroz ou purê ou batata) e legumes à vontade. Para beber, só um copo pequeno de suco, sem açúcar (stevia, se precisar adoçar). Sobremesa: uma fruta pequena, depois da comida. O ômega-3 vem logo depois.",opts:[
   {t:"Frango ao molho, arroz e feijão",s:"Frango desfiado ao molho + arroz + feijão + brócolis e chuchu",i:[["prot","Frango desfiado ao molho (ou strogonoff caseiro)","70 g"],["carb","Arroz","70 g"],["prot","Feijão","70 g"],["leg","Brócolis","50 g"],["leg","Chuchu ou abobrinha","50 g"],["gord","Azeite","5 g"]]},
   {t:"Carne moída com purê e ervilha",s:"Carne moída + purê de batata + ervilha e cenoura",i:[["prot","Carne moída","65 g"],["carb","Purê de batata","120 g"],["leg","Ervilha","40 g"],["leg","Cenoura","40 g"],["gord","Azeite","5 g"]],tip:"Purê sem leite (por causa do Neutrofer das 12h30): batata amassada com a água do cozimento e um fio de azeite."},
   {t:"Frango desfiado com purê de batata",s:"Frango desfiado ao molho + purê de batata + beterraba e abóbora",i:[["prot","Frango desfiado ao molho","70 g"],["carb","Purê de batata","120 g"],["leg","Beterraba","40 g"],["leg","Abóbora","50 g"],["gord","Azeite","5 g"]],tip:"Purê sem leite, por causa do Neutrofer das 12h30: amasse a batata com um pouco da água do cozimento e um fio de azeite."},
@@ -525,7 +527,7 @@ const MEALS=[
   {t:"Pão integral com queijo",s:"1 fatia de pão integral com 1 fatia de queijo (derretido ou frio) + chá",i:[["carb","Pão de forma integral","1 fatia · 25 g"],["prot","Queijo muçarela ou minas","1 fatia · 20–30 g"],["liq","Chá sem açúcar","1 xícara"]],tip:"Teste derretido e frio: vale o que ela preferir."},
   {t:"Vitamina pequena",glass:1,s:"Vitamina de banana com iogurte natural e aveia (copo de 200 ml)",i:[["prot","Iogurte natural ou leite","120 g"],["fruta","Banana ou maçã","½ unidade"],["carb","Aveia","1 col. sopa · 10 g"]],tip:"A vitamina da Aurelita, sem açúcar e sem creatina (pausada)."},
   {t:"Nutridrink com banana",glass:1,s:"½ frasco de Nutridrink Compact Protein + ½ banana",i:[["prot","Nutridrink Compact Protein","½ frasco"],["fruta","Banana prata","½ unidade · 50 g"]],tip:"Terça, quinta e sábado. Está no lugar do whey."},
-  {t:"Biscoitinhos com café com leite",s:"4 biscoitos de polvilho ou peta + café com leite (100 ml)",i:[["carb","Biscoito de polvilho ou peta","4 unidades · 10 g"],["liq","Café com leite","½ xícara · 100 ml"]],tip:"Uma vez por semana."},
+  {t:"Biscoitinhos com café com leite",s:"4 biscoitos de polvilho ou peta + café com leite (100 ml)",i:[["carb","Biscoito de polvilho ou peta","4 unidades · 10 g"],["liq","Café com leite com stevia","½ xícara · 100 ml"]],tip:"Uma vez por semana."},
   {t:"Vitamina de frutas",glass:1,s:"Vitamina de mamão ou morango com leite e aveia (copo de 200 ml)",i:[["prot","Leite ou iogurte natural","150 ml"],["fruta","Mamão ou morango","80 g"],["carb","Aveia","1 col. sopa · 10 g"]],tip:"Sem açúcar: a fruta já adoça. Sempre com leite ou iogurte, que traz a proteína e segura a glicemia."}
  ]},
  {id:"jantar",name:"Jantar",short:"Jantar",time:"19h30",sw:["prot","carb","leg","cereal"],note:"Um prato só: sopa, caldo, mingau ou o almoço amassado. Ela anda enjoada de sopa, então vale alternar. Sem fruta ou gelatina junto. O magnésio vem depois.",opts:[
@@ -600,7 +602,7 @@ const label=(m,o)=>o.s||o.t;
 const dateOfWd=d=>new Date(now.getFullYear(),now.getMonth(),now.getDate()-todayIdx+d);
 function dayHTML(d){const dt=dateOfWd(d),q=quem(dt);
   return `<div class="dayhead"><h3>${DN[d]}, ${fmt(dt)}${d===todayIdx?" · hoje":""}</h3><span class="quem">Responsável: ${q||"conforme a escala do mês"}</span></div>
-  <ul class="dlist">${MEALS.map(m=>{const o=optOf(m,d);return `<li><div class="h">${m.time}<small>${esc(m.short)}</small></div><div><strong>${esc(o.t)}</strong><p>${esc(label(m,o))}</p>${m.id==="cafe"?`<p class="obs">+ café com leite · sem suco</p>`:""}${m.id==="cha"?`<p class="obs">Ceia leve só se o Libre der abaixo de 110 ao dormir.</p>`:""}</div></li>`}).join("")}</ul>`;
+  <ul class="dlist">${MEALS.map(m=>{const o=optOf(m,d);return `<li><div class="h">${m.time}<small>${esc(m.short)}</small></div><div><strong>${esc(o.t)}</strong><p>${esc(label(m,o))}</p>${m.id==="cafe"?`<p class="obs">+ café com leite com stevia · sem suco</p>`:""}${m.id==="cha"?`<p class="obs">Ceia leve só se o Libre der abaixo de 110 ao dormir.</p>`:""}</div></li>`}).join("")}</ul>`;
 }
 const pick=document.getElementById("dpick"),view=document.getElementById("dayview");
 pick.innerHTML=DN.map((n,i)=>`<button type="button" role="tab" data-d="${i}">${n.slice(0,3)}<small>${i===todayIdx?"hoje":(quem(dateOfWd(i))||fmt(dateOfWd(i)))}</small></button>`).join("");
@@ -612,7 +614,7 @@ function gridHTML(cols){
   const ds=cols.map(c=>typeof c==="number"?{d:c,h:DN[c],q:""}:c);
   const cell=(m,d)=>{const o=optOf(m,d);
     if(m.id==="cha")return `<b>Chá de melissa, erva-doce ou camomila</b><small>Ceia leve só se o Libre der abaixo de 110 ao dormir.</small>`;
-    const extra=m.id==="cafe"?"<small>+ café com leite (150 ml), pouco açúcar · sem suco</small>":m.id==="almoco"?"<small>Neutrofer às 12h30, com água e limão · almoço sem leite · suco em copo pequeno · ômega-3 depois</small>":m.id==="jantar"?"<small>Um prato só, sem fruta junto · magnésio depois</small>":m.id==="manha"?"":m.id==="tarde"&&PLAN.tarde[d]===2?"<small>Dia do Nutridrink</small>":"";
+    const extra=m.id==="cafe"?"<small>+ café com leite (150 ml) com stevia, sem açúcar · sem suco</small>":m.id==="almoco"?"<small>Neutrofer às 12h30, com água e limão · almoço sem leite · suco em copo pequeno, com stevia · ômega-3 depois</small>":m.id==="jantar"?"<small>Um prato só, sem fruta junto · magnésio depois</small>":m.id==="manha"?"":m.id==="tarde"&&PLAN.tarde[d]===2?"<small>Dia do Nutridrink</small>":"";
     return `<b>${esc(o.t)}</b>${esc(label(m,o))}${extra}`};
   return `<table class="grid"><thead><tr><th>Refeição</th>${ds.map(c=>`<th>${c.h}${c.q?`<small>${c.q}</small>`:""}</th>`).join("")}</tr></thead><tbody>${MEALS.map(m=>`<tr><th><span>${m.time}</span><br>${esc(m.name)}</th>${ds.map(c=>`<td>${cell(m,c.d)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
 }
@@ -622,7 +624,7 @@ document.getElementById("weektable").innerHTML=gridHTML([0,1,2,3,4,5,6]);
 const lembra=`<div class="lembra">
  <div><b>Ao acordar</b>Glicemia em jejum no Libre · probiótico com água. Sem vitamina, Nutridrink ou café antes das 7h30. <b style="display:inline">Neutrofer às 12h30</b>, com água e limão.</div>
  <div><b>Água entre as refeições</b>1 copinho (150 ml) no meio de cada intervalo. Na refeição, uma bebida só, em copo pequeno.</div>
- <div><b>Respeitar a saciedade</b>Se disser que está cheia, não insista. No máximo 4 horas sem comer.</div>
+ <div><b>Sem açúcar · saciedade</b>Só stevia no café com leite, suco e vitamina. Se disser que está cheia, não insista: no máximo 4 horas sem comer.</div>
  <div class="al"><b>Glicemia abaixo de 70</b>¾ de copo de suco de laranja e medir de novo em 15 min. Sonolenta e sem engolir: emergência.</div>
 </div>`;
 const folha=(ds,t)=>`<div class="pp"><header><div><p class="eyebrow">Cardápio · cuidadoras · dezembro de 2026</p><h1>Dona Rita</h1><p>${t} · o que servir em cada alarme e quem está no dia. Tudo pastoso, bem temperado e morno.</p></div><img src="logo-lua.png" alt="Lua Leite Nutricionista"></header>${gridHTML(ds)}${lembra}<div class="rodape"><span>Quantidades e trocas: na página da Dona Rita, seção de cada refeição.</span><span><b>Lua Leite Nutricionista</b> · CRN/DF 16507</span></div></div>`;
