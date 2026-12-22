@@ -276,7 +276,7 @@ footer .cred{font-size:12px;color:var(--texto-meta);max-width:70ch;margin:16px a
 <section class="block wrap" id="relatorios" data-tab="Relatórios">
   <div class="sec" style="border-top:0"><span class="num">01</span><h2>Relatórios das consultas</h2></div>
   <p class="lead">O mais recente fica aberto. Toque no título para abrir ou fechar.</p>
-  <div class="acoes" style="margin:0 0 18px"><a class="btn cheio" href="relatorio-18-12-rita.pdf">Relatório de 18/12 em PDF</a><a class="btn" href="https://drive.google.com/drive/folders/1-BJOkzvMFtlyzMboxv_osmhRSLWMpGUG">Pasta da Dona Rita no Drive</a></div>
+  <div class="acoes" style="margin:0 0 18px"><a class="btn cheio" href="relatorio-18-12-rita.pdf">Relatório de 18/12 em PDF</a><a class="btn" href="https://drive.google.com/file/d/1Sv0RXuvpY-yQW0Ct_w7153XfJ9yII87K/view">Relatório no Drive</a><a class="btn" href="https://drive.google.com/drive/folders/1-BJOkzvMFtlyzMboxv_osmhRSLWMpGUG">Pasta da Dona Rita no Drive</a></div>
 
   <details class="rel" open>
     <summary><b class="d">18/12/2026</b><span>Consulta de dezembro · depois da internação</span></summary>
@@ -440,7 +440,7 @@ footer .cred{font-size:12px;color:var(--texto-meta);max-width:70ch;margin:16px a
   <div class="acoes">
     <button type="button" class="btn cheio" id="imprimir">Imprimir o cardápio</button>
     <a class="btn" href="cardapio-dezembro-rita.pdf">Baixar o cardápio em PDF</a>
-    <a class="btn" href="https://drive.google.com/file/d/1NGItimDvy5RNN3EChr-y2t5qi_O0jrXL/view">Cardápio no Drive</a>
+    <a class="btn" href="https://drive.google.com/file/d/1XsXPd4iCQMAAjmPt8JKNRvreieF60Btw/view">Cardápio no Drive</a>
   </div>
 </section>
 
@@ -514,10 +514,10 @@ const MEALS=[
   {t:"Cuscuz com ovos mexidos",s:"Cuscuz (40 g) úmido com manteiga + 2 ovos mexidos",i:[["carb","Cuscuz de milho","40 g"],["prot","Ovos mexidos","2 unidades"],["gord","Manteiga","1 col. chá · 5 g"],["liq","Café com leite com stevia","1 xícara · 150 ml"]],tip:"Hidrate o cuscuz por 5 minutos com pouco sal e a manteiga, para ficar macio."},
   {t:"Banana amassada com aveia e ovos",s:"Banana amassada com aveia e canela + 2 ovos cozidos",i:[["fruta","Banana","1 unidade · 100 g"],["carb","Aveia","2 col. sopa · 20 g"],["prot","Ovos cozidos","2 unidades"],["liq","Café com leite com stevia","1 xícara · 150 ml"]],tip:"Fica pronto em 2 minutos, sem forno. O ovo pode ser cozido na véspera."}
  ]},
- {id:"manha",name:"Lanche da manhã",short:"Lanche",time:"10h30",sw:["fruta","leite","cereal"],note:"Três horas depois do café e duas antes do Neutrofer (12h30). Fruta sempre com iogurte, que traz proteína, para ela chegar ao almoço com fome e sem picos.",opts:[
-  {t:"Banana com iogurte, aveia e chia",s:"1 banana pequena + 3 col. sopa de iogurte natural + aveia e chia",i:[["fruta","Banana prata","1 pequena · 60 g"],["prot","Iogurte natural","3 col. sopa · 60 g"],["carb","Aveia","1 col. sopa · 10 g"],["gord","Chia","1 col. chá · 5 g"]],tip:"Canela a gosto. Sem açúcar."},
-  {t:"Fruta picada com iogurte",s:"Mamão ou manga picados + 3 col. sopa de iogurte natural",i:[["fruta","Mamão ou manga","120 g"],["prot","Iogurte natural","3 col. sopa · 60 g"]]},
-  {t:"Maçã ou pera cozida com iogurte",s:"Maçã ou pera cozida com canela + 3 col. sopa de iogurte natural + aveia",i:[["fruta","Maçã ou pera cozida","120 g"],["prot","Iogurte natural","3 col. sopa · 60 g"],["carb","Aveia","1 col. sopa · 10 g"]],tip:"Bem macia, amassada se precisar."}
+ {id:"manha",name:"Lanche da manhã",short:"Lanche",time:"10h30",sw:["fruta","leite","cereal"],note:"Três horas depois do café e duas antes do Neutrofer (12h30). Fruta sempre com iogurte e 2 colheres de sopa de aveia: a aveia segura a glicemia até o almoço, sem deixar cair, para ela chegar ao almoço com fome e sem picos.",opts:[
+  {t:"Banana com iogurte, aveia e chia",s:"1 banana pequena + 3 col. sopa de iogurte natural + 2 col. sopa de aveia + chia",i:[["fruta","Banana prata","1 pequena · 60 g"],["prot","Iogurte natural","3 col. sopa · 60 g"],["carb","Aveia","2 col. sopa · 20 g"],["gord","Chia","1 col. chá · 5 g"]],tip:"Canela a gosto. Sem açúcar."},
+  {t:"Fruta picada com iogurte",s:"Mamão ou manga picados + 3 col. sopa de iogurte natural + 2 col. sopa de aveia",i:[["fruta","Mamão ou manga","120 g"],["prot","Iogurte natural","3 col. sopa · 60 g"],["carb","Aveia","2 col. sopa · 20 g"]]},
+  {t:"Maçã ou pera cozida com iogurte",s:"Maçã ou pera cozida com canela + 3 col. sopa de iogurte natural + 2 col. sopa de aveia",i:[["fruta","Maçã ou pera cozida","120 g"],["prot","Iogurte natural","3 col. sopa · 60 g"],["carb","Aveia","2 col. sopa · 20 g"]],tip:"Bem macia, amassada se precisar."}
  ]},
  {id:"almoco",name:"Almoço",short:"Almoço",time:"13h30",sw:["prot","feijao","carb","leg","gord"],note:"O almoço é sem leite, queijo ou iogurte, por causa do Neutrofer das 12h30. Os pratos são os que elas já fazem e que ela come bem. Um carboidrato por prato (arroz ou purê ou batata) e legumes à vontade. Para beber, só um copo pequeno de suco, sem açúcar (stevia, se precisar adoçar). Sobremesa: uma fruta pequena, depois da comida. O ômega-3 vem logo depois.",opts:[
   {t:"Frango ao molho, arroz e feijão",s:"Frango desfiado ao molho + arroz + feijão + brócolis e chuchu",i:[["prot","Frango desfiado ao molho (ou strogonoff caseiro)","70 g"],["carb","Arroz","70 g"],["prot","Feijão","70 g"],["leg","Brócolis","50 g"],["leg","Chuchu ou abobrinha","50 g"],["gord","Azeite","5 g"]]},
@@ -525,12 +525,12 @@ const MEALS=[
   {t:"Frango desfiado com purê de batata",s:"Frango desfiado ao molho + purê de batata + beterraba e abóbora",i:[["prot","Frango desfiado ao molho","70 g"],["carb","Purê de batata","120 g"],["leg","Beterraba","40 g"],["leg","Abóbora","50 g"],["gord","Azeite","5 g"]],tip:"Purê sem leite, por causa do Neutrofer das 12h30: amasse a batata com um pouco da água do cozimento e um fio de azeite."},
   {t:"Almôndegas, arroz e lentilha",s:"Almôndegas ao molho + arroz + lentilha + abobrinha e cenoura",i:[["prot","Almôndegas caseiras ao molho","70 g"],["carb","Arroz","70 g"],["prot","Lentilha","35 g"],["leg","Abobrinha","60 g"],["leg","Cenoura","40 g"],["gord","Azeite","5 g"]]}
  ]},
- {id:"tarde",name:"Lanche da tarde",short:"Lanche",time:"16h30",sw:["pao","fruta","leite"],note:"Uma opção por dia, com uma bebida só. É aqui que entram as vitaminas e o Nutridrink. Biscoitinhos, no máximo 1 vez por semana. Fritura, só de vez em quando.",opts:[
+ {id:"tarde",name:"Lanche da tarde",short:"Lanche",time:"16h30",sw:["pao","fruta","leite"],note:"Uma opção por dia, com uma bebida só. É aqui que entram as vitaminas e o Nutridrink, sempre com aveia ou banana, para a glicemia não cair antes do jantar. Biscoitinhos, no máximo 1 vez por semana. Fritura, só de vez em quando.",opts:[
   {t:"Pão integral com queijo",s:"1 fatia de pão integral com 1 fatia de queijo (derretido ou frio) + chá",i:[["carb","Pão de forma integral","1 fatia · 25 g"],["prot","Queijo muçarela ou minas","1 fatia · 20–30 g"],["liq","Chá sem açúcar","1 xícara"]],tip:"Teste derretido e frio: vale o que ela preferir."},
-  {t:"Vitamina pequena",glass:1,s:"Vitamina de banana com iogurte natural e aveia (copo de 200 ml)",i:[["prot","Iogurte natural ou leite","120 g"],["fruta","Banana ou maçã","½ unidade"],["carb","Aveia","1 col. sopa · 10 g"]],tip:"A vitamina da Aurelita, sem açúcar e sem creatina (pausada)."},
-  {t:"Nutridrink com banana",glass:1,s:"½ frasco de Nutridrink Compact Protein + ½ banana",i:[["prot","Nutridrink Compact Protein","½ frasco"],["fruta","Banana prata","½ unidade · 50 g"]],tip:"Terça, quinta e sábado. Está no lugar do whey."},
+  {t:"Vitamina pequena",glass:1,s:"Vitamina de banana com iogurte natural e 2 col. sopa de aveia (copo de 200 ml)",i:[["prot","Iogurte natural ou leite","120 g"],["fruta","Banana ou maçã","½ unidade"],["carb","Aveia","2 col. sopa · 20 g"]],tip:"A vitamina da Aurelita, sem açúcar e sem creatina (pausada)."},
+  {t:"Nutridrink com banana",glass:1,s:"½ frasco de Nutridrink Compact Protein + 1 banana",i:[["prot","Nutridrink Compact Protein","½ frasco"],["fruta","Banana prata","1 unidade · 100 g"]],tip:"Terça, quinta e sábado. Está no lugar do whey."},
   {t:"Biscoitinhos com café com leite",s:"4 biscoitos de polvilho ou peta + café com leite (100 ml)",i:[["carb","Biscoito de polvilho ou peta","4 unidades · 10 g"],["liq","Café com leite com stevia","½ xícara · 100 ml"]],tip:"Uma vez por semana."},
-  {t:"Vitamina de frutas",glass:1,s:"Vitamina de mamão ou morango com leite e aveia (copo de 200 ml)",i:[["prot","Leite ou iogurte natural","150 ml"],["fruta","Mamão ou morango","80 g"],["carb","Aveia","1 col. sopa · 10 g"]],tip:"Sem açúcar: a fruta já adoça. Sempre com leite ou iogurte, que traz a proteína e segura a glicemia."}
+  {t:"Vitamina de frutas",glass:1,s:"Vitamina de mamão ou morango com leite e 2 col. sopa de aveia (copo de 200 ml)",i:[["prot","Leite ou iogurte natural","150 ml"],["fruta","Mamão ou morango","80 g"],["carb","Aveia","2 col. sopa · 20 g"]],tip:"Sem açúcar: a fruta já adoça. Sempre com leite ou iogurte, que traz a proteína e segura a glicemia."}
  ]},
  {id:"jantar",name:"Jantar",short:"Jantar",time:"19h30",sw:["prot","carb","leg","cereal"],note:"Um prato só: sopa, caldo, mingau ou o almoço amassado. Ela anda enjoada de sopa, então vale alternar. Sem fruta ou gelatina junto. O magnésio vem depois.",opts:[
   {t:"Sopa de lentilha com legumes",s:"Sopa de lentilha ou feijão com legumes e carne",i:[["prot","Lentilha ou feijão","60 g"],["prot","Carne ou frango desfiado","60 g"],["leg","Legumes (cenoura, abóbora, chuchu)","100 g"],["gord","Azeite","5 g"]],tip:"1 prato fundo (cerca de 300 ml), servida morna."},
