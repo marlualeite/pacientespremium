@@ -266,7 +266,7 @@ footer .cred{font-size:12px;color:var(--texto-meta);max-width:70ch;margin:16px a
   <span class="eyebrow">Acompanhamento nutricional</span>
   <h1>Tudo da <em>Dona Rita</em>, num lugar só</h1>
   <p class="sub">Para a Micheline, a Kelly, a Deusirene e a Aurelita. Aqui ficam os relatórios das consultas, as medidas, os exames, os suplementos e o cardápio da semana. As cuidadoras podem imprimir o cardápio no botão da seção “Cardápio da semana”.</p>
-  <span class="novo">Atualizado em 18/12/2026, depois da consulta e do diário</span>
+  <span class="novo">Atualizado em 22/12/2026</span>
 </header>
 
 <nav aria-label="Seções"><div class="wrap tabs" id="tabs"></div></nav>
@@ -394,6 +394,7 @@ footer .cred{font-size:12px;color:var(--texto-meta);max-width:70ch;margin:16px a
   </div>
 
   <div class="faixas">
+    <div class="faixa baixa"><b>Abaixo de 90 antes de uma refeição</b><p>½ copo de suco de laranja e já oferece a refeição, sem esperar o horário (por exemplo, o almoço antes das 13h30).</p></div>
     <div class="faixa baixa"><b>Abaixo de 70</b><p>Acordada: ¾ de copo de suco de laranja (ou 1 colher de sopa cheia de açúcar ou mel). Medir de novo em 15 minutos. Muito sonolenta e sem conseguir engolir: <b>emergência</b>.</p></div>
     <div class="faixa"><b>Abaixo de 110 ao dormir</b><p>Oferecer a ceia leve: ½ banana amassada com 2 colheres de sopa de iogurte natural, ou 1 fatia de pão integral com queijo.</p></div>
     <div class="faixa alta"><b>Acima de 250</b><p>Avisar no grupo e a equipe médica, com o horário e o que ela comeu antes.</p></div>
@@ -439,7 +440,7 @@ footer .cred{font-size:12px;color:var(--texto-meta);max-width:70ch;margin:16px a
   <div class="acoes">
     <button type="button" class="btn cheio" id="imprimir">Imprimir o cardápio</button>
     <a class="btn" href="cardapio-dezembro-rita.pdf">Baixar o cardápio em PDF</a>
-    <a class="btn" href="https://drive.google.com/file/d/1WvHnr8lheRY_xHKwG4jDyFGB8uvQH5TN/view">Cardápio no Drive</a>
+    <a class="btn" href="https://drive.google.com/file/d/1NGItimDvy5RNN3EChr-y2t5qi_O0jrXL/view">Cardápio no Drive</a>
   </div>
 </section>
 
@@ -459,6 +460,7 @@ footer .cred{font-size:12px;color:var(--texto-meta);max-width:70ch;margin:16px a
     <div class="rule out"><h3>Sem bebida com gás</h3><p>Refrigerante e água com gás irritam a garganta e aumentam a chance de engasgo.</p></div>
     <div class="rule"><h3>Ar-condicionado e janela</h3><p>Quando der, prefira a janela aberta. Confira a limpeza do aparelho: sujeira dá alergia e nariz entupido.</p></div>
     <div class="rule"><h3>Fralda mais aberta</h3><p>Sem apertar. As duas cuidadoras fazem do mesmo jeito.</p></div>
+    <div class="rule out"><h3>Glicemia baixa antes de comer</h3><p><b>Abaixo de 90:</b> ½ copo de suco de laranja e já oferece a refeição, sem esperar o horário. <b>Abaixo de 70:</b> ¾ de copo de suco de laranja e mede de novo em 15 minutos. Nada de refrigerante: o gás aumenta o risco de engasgo.</p></div>
     <div class="rule out"><h3>Avisem no grupo e a equipe médica</h3><p>Glicemia abaixo de 70 ou acima de 250, queda de pressão, tontura, sonolência forte na hora de comer, tosse ou engasgo, diarreia, ou pulso alto que não baixa.</p></div>
   </div>
 </section>
@@ -625,7 +627,7 @@ const lembra=`<div class="lembra">
  <div><b>Ao acordar</b>Glicemia em jejum no Libre · probiótico com água. Sem vitamina, Nutridrink ou café antes das 7h30. <b style="display:inline">Neutrofer às 12h30</b>, com água e limão.</div>
  <div><b>Água entre as refeições</b>1 copinho (150 ml) no meio de cada intervalo. Na refeição, uma bebida só, em copo pequeno.</div>
  <div><b>Sem açúcar · saciedade</b>Só stevia no café com leite, suco e vitamina. Se disser que está cheia, não insista: no máximo 4 horas sem comer.</div>
- <div class="al"><b>Glicemia abaixo de 70</b>¾ de copo de suco de laranja e medir de novo em 15 min. Sonolenta e sem engolir: emergência.</div>
+ <div class="al"><b>Glicemia baixa</b>Abaixo de 90: ½ copo de suco de laranja e já oferece a refeição. Abaixo de 70: ¾ de copo e medir de novo em 15 min. Sem engolir: emergência.</div>
 </div>`;
 const folha=(ds,t)=>`<div class="pp"><header><div><p class="eyebrow">Cardápio · cuidadoras · dezembro de 2026</p><h1>Dona Rita</h1><p>${t} · o que servir em cada alarme e quem está no dia. Tudo pastoso, bem temperado e morno.</p></div><img src="logo-lua.png" alt="Lua Leite Nutricionista"></header>${gridHTML(ds)}${lembra}<div class="rodape"><span>Quantidades e trocas: na página da Dona Rita, seção de cada refeição.</span><span><b>Lua Leite Nutricionista</b> · CRN/DF 16507</span></div></div>`;
 const colDia=n=>{const dt=new Date(2026,11,n);return {d:wd(dt),h:`${DN[wd(dt)].replace("-feira","")} ${fmt(dt)}`,q:quem(dt)}};
