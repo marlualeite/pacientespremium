@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Lin · Seus exames de dezembro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Mono&family=DM+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+  --terra:#c4845a;--terra-muted:#edd5c2;--sage:#8a9e7f;--sage-muted:#dae5d5;--creme:#faf6f0;--branco:#fff;
+  --ink:#2c2420;--ink-soft:#5c4f48;--terra-texto:#9a5f38;--sage-texto:#5e7354;
+  --fundo:var(--creme);--superficie:var(--branco);--texto:var(--ink);--texto-corpo:var(--ink-soft);--texto-meta:#7d7068;
+  --acento:var(--terra);--acento-texto:var(--terra-texto);--sobre-acento:var(--creme);--linha:#ece4d8;
+  --suave-terra:var(--terra-muted);--suave-sage:var(--sage-muted);--texto-sage:var(--sage-texto);--neutro:#f1ebe2;
+  --font-display:'Cormorant Garamond',Georgia,serif;--font-body:'DM Sans',system-ui,sans-serif;--font-mono:'DM Mono',ui-monospace,monospace;
+  --radius-sm:6px;--radius-md:12px;--radius-full:999px;--sombra-card:0 2px 16px rgba(44,36,32,.08)}
+@media (prefers-color-scheme:dark){:root{
+  --fundo:var(--ink);--superficie:#3a302b;--texto:var(--creme);--texto-corpo:#e6ddd3;--texto-meta:#b3a59c;
+  --acento-texto:var(--terra);--linha:#4a3f39;--suave-terra:#4a3328;--suave-sage:#33402e;--texto-sage:#b5c7ac;--neutro:#433832;
+  --sombra-card:0 2px 16px rgba(0,0,0,.3)}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--fundo);color:var(--texto-corpo);font:16px/1.65 var(--font-body);overflow-x:clip}
+h1,h2,h3{font-family:var(--font-display);font-weight:500;color:var(--texto);line-height:1.15;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:var(--acento-texto)}
+:focus-visible{outline:2px solid var(--terra-texto);outline-offset:3px}
+.wrap{max-width:900px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
+.barra{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:10px;border-bottom:1px solid var(--linha)}
+.barra a,.barra button{display:inline-flex;align-items:center;min-height:44px;font:600 14px/1 var(--font-body);text-decoration:none;cursor:pointer}
+.barra button{border:0;background:var(--acento);color:var(--sobre-acento);padding:0 18px;border-radius:var(--radius-full)}
+header{text-align:center;padding-block:28px 12px}
+header img{width:200px;height:auto;display:block;margin:0 auto}
+.crn{font-size:13px;color:var(--texto-meta);margin-top:4px}
+.eyebrow{display:block;margin-top:24px;font:600 12px/1.4 var(--font-body);letter-spacing:.1em;text-transform:uppercase;color:var(--acento-texto)}
+h1{font-size:clamp(38px,8vw,52px);margin:6px 0 12px}
+h1 em,h2 em{font-style:italic;color:var(--terra)}
+.sub{max-width:62ch;margin:0 auto}
+.sec{display:flex;align-items:baseline;gap:12px;border-top:1px solid var(--linha);padding-top:22px;margin:40px 0 14px}
+.sec .num{font:400 13px/1 var(--font-mono);color:var(--acento-texto)}
+.sec h2{font-size:clamp(28px,5vw,36px)}
+.lead{margin-bottom:16px;max-width:66ch}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.rc{border-radius:var(--radius-md);padding:18px 20px;background:var(--superficie);box-shadow:var(--sombra-card)}
+.rc.ok{background:var(--suave-sage);box-shadow:none}
+.rc.at{background:var(--suave-terra);box-shadow:none}
+.rc small{display:block;font:600 12px/1.4 var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--texto-meta);margin-bottom:4px}
+.rc h3{font-size:23px;font-weight:600;margin-bottom:6px}
+.rc p{font-size:15px}
+.grupo{margin-top:22px}
+.grupo h3{font-size:24px;font-weight:600;margin-bottom:8px}
+.tbl{background:var(--superficie);border-radius:var(--radius-md);box-shadow:var(--sombra-card);overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.45}
+th{font:600 11.5px/1.3 var(--font-body);letter-spacing:.08em;text-transform:uppercase;color:var(--texto-meta);text-align:left;padding:10px 14px;background:var(--neutro)}
+td{padding:10px 14px;border-top:1px solid var(--linha);vertical-align:top}
+td.n{font:500 15px/1.3 var(--font-mono);color:var(--texto);white-space:nowrap}
+td.h{font:400 13px/1.4 var(--font-mono);color:var(--texto-meta)}
+td b{color:var(--texto);font-weight:600}
+.st{display:inline-block;font:600 11.5px/1 var(--font-body);padding:5px 9px;border-radius:var(--radius-full);white-space:nowrap}
+.st.ok{background:var(--suave-sage);color:var(--texto-sage)}
+.st.at{background:var(--suave-terra);color:var(--acento-texto)}
+.st.ex{background:var(--neutro);color:var(--texto)}
+.passos{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.passos li{background:var(--superficie);border-radius:var(--radius-md);box-shadow:var(--sombra-card);padding:18px 22px}
+.passos h3{font-size:22px;font-weight:600;margin-bottom:4px}
+.passos p{font-size:15px}
+.prox{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.prox span{font:500 13.5px/1.3 var(--font-body);padding:7px 12px;border-radius:var(--radius-full);background:var(--neutro);color:var(--texto)}
+.refs{font-size:13.5px;line-height:1.55;padding-left:18px;color:var(--texto-meta)}
+.refs li{margin-bottom:6px}
+.aviso{border-radius:var(--radius-md);padding:16px 20px;font-size:15px;line-height:1.55;color:var(--texto);background:var(--suave-terra);margin-top:28px}
+.aviso strong{font-weight:700}
+footer{margin-top:40px;padding-block:24px 40px;border-top:1px solid var(--linha);text-align:center}
+footer .assina{font:italic 400 24px/1.3 var(--font-display);color:var(--texto)}
+footer .dados{font-size:13px;color:var(--texto-meta);margin-top:2px}
+@media(max-width:640px){
+  thead{display:none}
+  table,tbody,tr,td{display:block;width:100%}
+  tr{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:12px 14px;border-top:1px solid var(--linha)}
+  tr:first-child{border-top:0}
+  td{border:0;padding:0}
+  td:nth-child(1){grid-column:1}
+  td.n{grid-column:2;grid-row:1;text-align:right}
+  td.h,td.r,td.l{grid-column:1/-1}
+  td.r::before{content:"Referência: ";color:var(--texto-meta)}
+  td.h::before{content:"Antes: "}
+  td.l{margin-top:4px}
+}
+@media print{:root{--fundo:#fff;--superficie:#fff;--sombra-card:none}.barra{display:none}.tbl,.rc,.passos li{border:1px solid var(--linha);break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap barra"><a href="../">← Voltar ao plano</a><button type="button" id="imprimir">Imprimir ou salvar PDF</button></div>
+
+<header class="wrap">
+  <picture><source srcset="../logo-lua-clara.png" media="(prefers-color-scheme: dark)"><img src="../logo-lua.png" alt="Lua Leite Nutricionista" width="200" height="66"></picture>
+  <p class="crn">CRN/DF 16507 · Nutrição para Mentes Diversas</p>
+  <span class="eyebrow">Exames coletados em 02/12/2026 · análise de 30/12/2026</span>
+  <h1>Seus exames de <em>dezembro</em></h1>
+  <p class="sub">Lin, você fez todos os exames que eu pedi. Comparei cada resultado com os seus exames anteriores, de 2023 até outubro de 2026, para enxergar o caminho e não só a foto do dia.</p>
+</header>
+
+<main class="wrap">
+  <div class="sec"><span class="num">01</span><h2>O resumo em <em>quatro cartões</em></h2></div>
+  <div class="res">
+    <article class="rc ok"><small>Ótimo</small><h3>Açúcar no sangue melhorou</h3><p>A glicose em jejum desceu de 98 para 86 mg/dL e a hemoglobina glicada está em 5,4%. Seu corpo usa muito bem a insulina.</p></article>
+    <article class="rc ok"><small>Ótimo</small><h3>Fígado voltou ao normal</h3><p>A TGO, que estava um pouco acima (34), agora está em 27. Todos os outros exames do fígado e do músculo estão bons.</p></article>
+    <article class="rc ok"><small>Ótimo</small><h3>Sem inflamação no sangue</h3><p>PCR de 0,63 mg/L e VHS de 2 mm/h: os dois bem baixos, iguais ao início do ano.</p></article>
+    <article class="rc at"><small>Para cuidar</small><h3>Ácido fólico no limite de baixo</h3><p>4,65 ng/mL. Está dentro da referência, mas perto do corte de 4 ng/mL. Vamos reforçar pela comida e repetir em março.</p></article>
+  </div>
+
+  <div class="sec"><span class="num">02</span><h2>Cada exame, com o seu <em>histórico</em></h2></div>
+  <p class="lead">Na coluna "Antes" estão os seus resultados anteriores, do mais recente para o mais antigo.</p>
+  <div id="tabelas"></div>
+
+  <div class="sec"><span class="num">03</span><h2>O que muda no seu <em>dia a dia</em></h2></div>
+  <ol class="passos">
+    <li><h3>Mais folato no prato</h3><p>Espinafre refogado em pelo menos 4 almoços ou jantares da semana, a laranja de todo dia, morango e abacate nas vitaminas e beterraba nos legumes. Quando a couve for liberada na reintrodução, ela também ajuda muito. Por enquanto, sem suplemento: a homocisteína normal mostra que o corpo está dando conta.</p></li>
+    <li><h3>Ferro: manter o que já está funcionando</h3><p>A ferritina desceu de 101 para 77, mas ainda é um estoque muito bom. Mantenha a carne magra do almoço B pelo menos 2 vezes por semana e a laranja junto das refeições, que ajuda a aproveitar o ferro.</p></li>
+    <li><h3>Creatinina: pode ficar tranquila</h3><p>Ela subiu de 0,64 para 0,76 porque você toma creatina, e uma parte da creatina vira creatinina no sangue. A filtração dos rins está ótima (107). Nos próximos exames, avise ao laboratório e ao médico que usa creatina.</p></li>
+    <li><h3>Seguir com os suplementos</h3><p>Magnésio (2,2) e zinco (101) estão bons. Continue tudo como está no seu plano.</p></li>
+  </ol>
+
+  <div class="sec"><span class="num">04</span><h2>Próximos <em>exames</em></h2></div>
+  <p class="lead">Em <b>março de 2027</b>, cerca de 3 meses depois desta coleta, para ver se a comida e os suplementos fizeram efeito:</p>
+  <div class="prox"><span>Ácido fólico</span><span>Vitamina D (25-OH)</span><span>Vitamina B12</span><span>Ferritina e ferro</span><span>Hemograma</span><span>Homocisteína</span></div>
+  <p class="aviso"><strong>Dica da Lua:</strong> lembra dos pedidos que combinamos para levar aos seus médicos? Eles continuam valendo. Quando tiver as consultas marcadas, me conta para eu acompanhar.</p>
+
+  <div class="sec"><span class="num">05</span><h2>Em que me <em>baseei</em></h2></div>
+  <ol class="refs">
+    <li>Organização Mundial da Saúde. Indicador de folato sérico: deficiência abaixo de 4 ng/mL (10 nmol/L) pelo critério da homocisteína. <a href="https://extranet.who.int/indcat/TemplateView.aspx?id=32">eCatalogue of indicators for micronutrient programmes</a>.</li>
+    <li>Longobardi I, Gualano B, Seguro AC, Roschel H. Is it time for a requiem for creatine supplementation-induced kidney failure? <i>Nutrients</i>. 2023;15(6):1466. <a href="https://pubmed.ncbi.nlm.nih.gov/36986197/">PubMed</a>.</li>
+    <li>Effect of creatine supplementation on kidney function: a systematic review and meta-analysis. <i>BMC Nephrology</i>. 2025;26:622. <a href="https://pubmed.ncbi.nlm.nih.gov/41199218/">PubMed</a>.</li>
+    <li>KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease (cálculo da filtração pela CKD-EPI 2021, usado pelo laboratório).</li>
+    <li>American Diabetes Association. Standards of Care in Diabetes 2026: hemoglobina glicada abaixo de 5,7% é normal.</li>
+    <li>Matthews DR et al. Homeostasis model assessment (HOMA-IR). <i>Diabetologia</i>. 1985;28:412-9.</li>
+  </ol>
+</main>
+
+<footer class="wrap">
+  <p class="assina">Com carinho, Lua</p>
+  <p class="dados">Nutricionista · CRN/DF 16507 · @lualeitenutri</p>
+</footer>
+
+<script>
+{
+/* [exame, resultado 02/12/2026, antes, referência, leitura, status ok|at|ex] */
+const G=[
+ ["Açúcar no sangue",[
+  ["Glicose em jejum","86 mg/dL","98 (dez/25) · 93 · 92 (abr/25)","65 a 100","Desceu e está ótima.","ok"],
+  ["Hemoglobina glicada","5,4%","primeira dosagem","abaixo de 5,7","Média dos últimos 3 meses normal.","ok"],
+  ["Insulina em jejum","3,32 µU/mL","4,97 (abr/25) · 3,52 (jul/23)","2,6 a 24,9","Baixa e estável.","ok"],
+  ["HOMA-IR (cálculo)","0,7","—","abaixo de 2,0","Boa sensibilidade à insulina.","ok"]]],
+ ["Fígado e músculo",[
+  ["TGO","27 U/L","34 (dez/25) · 26 · 21 (out/24)","até 32","Voltou ao normal.","ok"],
+  ["TGP","20 U/L","13 (dez/25) · 15 · 10","até 33","Normal.","ok"],
+  ["Gama-GT","12 U/L","13 (jul/23)","5 a 36","Normal.","ok"],
+  ["Fosfatase alcalina","87 U/L","68 (jul/23)","35 a 104","Normal.","ok"],
+  ["Bilirrubina total","0,47 mg/dL","—","até 0,9","Normal (direta 0,21).","ok"],
+  ["CPK","88 U/L","—","abaixo de 170","Músculo sem sinal de desgaste, mesmo com treino.","ok"]]],
+ ["Rins",[
+  ["Creatinina","0,76 mg/dL","0,64 (dez/25) · 0,58 · 0,65","0,5 a 0,9","Subiu pela creatina, sem sinal de problema nos rins.","ex"],
+  ["Filtração dos rins (TFGe)","107 mL/min","—","acima de 90","Ótima.","ok"],
+  ["Ureia","25,3 mg/dL","28,5 (dez/25) · 28,4 · 33,3","16,6 a 48,5","Normal.","ok"]]],
+ ["Ferro, vitaminas e minerais",[
+  ["Ferro sérico","88 µg/dL","153 (out/26) · 80 (dez/25) · 110 (out/24)","33 a 193","Normal. O ferro sérico varia de um dia para o outro.","ok"],
+  ["Ferritina","77 ng/mL","101 (out/26) · 85 (dez/25) · 94 (abr/25)","13 a 150","Bom estoque, um pouco abaixo de outubro.","ok"],
+  ["Ácido fólico","4,65 ng/mL","primeira dosagem","3,89 a 26,8","Perto do corte de 4 ng/mL da OMS.","at"],
+  ["Homocisteína","9,3 µmol/L","primeira dosagem","abaixo de 15","Normal: o folato ainda está dando conta.","ok"],
+  ["Zinco","101 µg/dL","—","70 a 120","Ótimo.","ok"],
+  ["Magnésio","2,2 mg/dL","—","1,6 a 2,4","Ótimo, com o suplemento.","ok"],
+  ["Cálcio total","9,6 mg/dL","9,2 (jul/23)","8,6 a 10,0","Normal.","ok"],
+  ["Cálcio iônico","1,14 mmol/L","—","1,00 a 1,32","Normal.","ok"]]],
+ ["Inflamação",[
+  ["PCR","0,63 mg/L","0,60 (fev/26)","abaixo de 5","Muito baixa.","ok"],
+  ["VHS","2 mm/h","—","até 19","Muito baixa.","ok"]]],
+ ["Tireoide",[
+  ["TSH","1,03 µUI/mL","1,16 (dez/25) · 1,33 · 3,00 (out/24)","0,27 a 4,20","Normal e estável.","ok"],
+  ["T4 livre","1,27 ng/dL","1,32 (dez/25) · 1,03 · 1,32","0,93 a 1,70","Normal.","ok"],
+  ["T3 livre","2,76 pg/mL","3,05 (dez/25) · 3,07","2,0 a 4,4","Normal.","ok"]]]
+];
+const LBL={ok:"Ótimo",at:"Para cuidar",ex:"Explicado"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("tabelas").innerHTML=G.map(([t,rows])=>`<div class="grupo"><h3>${esc(t)}</h3><div class="tbl"><table><thead><tr><th>Exame</th><th>02/12/2026</th><th>Antes</th><th>Referência</th><th>Leitura</th></tr></thead><tbody>${rows.map(([e,v,a,r,l,s])=>`<tr><td><b>${esc(e)}</b></td><td class="n">${esc(v)}</td><td class="h">${esc(a)}</td><td class="r">${esc(r)}</td><td class="l"><span class="st ${s}">${LBL[s]}</span> ${esc(l)}</td></tr>`).join("")}</tbody></table></div></div>`).join("");
+document.getElementById("imprimir").addEventListener("click",()=>{try{window.print()}catch(e){}});
+}
+</script>
+</body>
+</html>
